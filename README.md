@@ -6,7 +6,7 @@ events of each era. The timeline shows Gregorian and Hijri years. The interface 
 by default, and also in English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian
 and Russian.
 
-It has 685 people and events (414 people, 271 events, up to 2025; 86 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
+It has 715 people and events (414 people, 301 events, up to 2025; 86 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
 events and states in any period (press `/` to jump to it), and a map key whose
 category buttons show or hide each kind of entry.
@@ -257,6 +257,19 @@ category buttons show or hide each kind of entry.
 - **Year search:** typing a year in search offers it first: `1453`, `-44`, `500 BC`, `857 AH`,
   `٨٥٧ هـ`, `500 v. Chr.`, in any of the ten languages and their digits. A plain number is offered as
   a Gregorian year and, when it can be one, a Hijri year.
+- **Date search:** a full date works too: `29 May 1453`, `July 4, 1776`, `1453-05-29`, `29/5/1453`,
+  `٢٩ أيار ١٤٥٣`, `29 мая 1453 г.`, or a Hijri date such as `15 Ramadan 1400` or `17 رمضان 2 هـ`. Month
+  names come from the browser in English, Arabic and the reader's language, plus the common Arabic
+  (Levantine and Egyptian) and Latin spellings of the Hijri months. A date before 15 October 1582 is
+  read as Julian, like the atlas's own days; a Hijri date is worked out by the tabular calendar and then
+  fitted to Umm al-Qura. Picking it moves the timeline to that year and opens *On this day* at that date,
+  the entries of that very day first, with a button back to today.
+- **Help:** the ? button in the header opens a short illustrated guide in nine parts (timeline, map,
+  people and events, cards, map tools, tours and quiz, On this day and favourites, search, languages);
+  on a first visit a note points to it.
+- **Share previews:** the page carries Open Graph and Twitter tags with a 1200×630 picture
+  (`assets/og.jpg`: the globe in 1250 with the title in Arabic and English), so a link shows a card
+  in chats and posts.
 - **Keyboard shortcuts:** ← → move a year (with Shift, ten), `[` `]` the previous or next border
   map, Space plays, `/` searches, `Y` types a year, `+` `−` zoom, `L` the side panel, `F`
   favourites, `N` the night theme, Esc closes, and `?` lists them all. In Arabic, Persian and Urdu
@@ -305,8 +318,12 @@ site doesn't depend on any CDN.
   caliphs: Rashidun, Umayyad, Abbasid, Abbasid in Cairo, Ottoman. Click a band to jump there.
   Border maps fade into each other.
 - **App:** the atlas can be installed on phones and computers, and works offline
-  after the first visit. The page's files and all border maps are saved, plus map tiles you
-  have looked at (up to 1,500). Wikipedia text and pictures need a connection,
+  after the first visit. The page's files are saved at once; 15 seconds after the first map is drawn,
+  and only when the page is quiet, the light world-view copy of every border map (about 4 MB) is saved
+  too. Later visits on a fast connection add the full maps (about 7 MB) and the globe's relief picture,
+  and any map you look at is saved as it loads. Offline, a missing full map falls back to its light
+  copy. Map tiles you have looked at are kept (up to 1,500).
+  Nothing is fetched ahead on a data-saving or 2G connection. Wikipedia text and pictures need a connection,
   except summaries you have already opened.
 - **About:** the ⓘ button in the header explains how to use the atlas and lists every
   source and licence. Each card credits the Wikipedia article its text comes from
@@ -513,7 +530,7 @@ Names taken from Wikipedia are checked against the hand-curated Arabic list; Eng
 match the wrong article (the weather "Hail", NASA...) are listed in `tools/names_skip.json` and stay in
 English. A file `data/names/it.overrides.json` can correct any name by hand.
 
-All 685 descriptions are written in all ten languages. State names are translated wherever
+All 715 descriptions are written in all ten languages. State names are translated wherever
 Wikipedia or the overrides have them. About 1,600 names stay in English in every language:
 these are mostly Native American nations on the 1492–1815 maps, which are proper names.
 

@@ -36,7 +36,7 @@ function score(hay, q) {
 
 export function initSearch({
   input, list, getItems, getPolities, getPlaces = () => [], placeMeta, nameOf, initialOf, spanOf, onPick,
-  parseYear = () => [],
+  parseYear = () => [], parseDate = () => [],
 }) {
   let results = [];
   let active = -1;
@@ -65,7 +65,7 @@ export function initSearch({
 
   function find(raw) {
     // a year ("1453", "857 AH", "500 BC"...) comes first: picking it moves the timeline there
-    const years = parseYear(raw).map((y) => ({ kind: 'year', ...y }));
+    const years = [...parseDate(raw), ...parseYear(raw).map((y) => ({ kind: 'year', ...y }))];
     const q = normalize(raw);
     if (q.length < 2) return years;
     const out = [];
@@ -103,6 +103,11 @@ export function initSearch({
       icon.textContent = '⧗';
       li.querySelector('.sr-name').textContent = r.label;
       li.querySelector('.sr-meta').textContent = t('search.goYear');
+    } else if (r.kind === 'date') {
+      li.classList.add('sr-year', 'sr-date');
+      icon.textContent = '▦';
+      li.querySelector('.sr-name').textContent = r.label;
+      li.querySelector('.sr-meta').textContent = t('search.goDate');
     } else if (r.kind === 'item') {
       const it = r.item;
       li.classList.add(`sr-${it.type}`, `cat-${it.cat}`);
@@ -143,7 +148,7 @@ export function initSearch({
   function render() {
     if (!results.length) {
       const q = normalize(input.value);
-      if (q.length < 2 && !parseYear(input.value).length) { close(); return; }
+      if (q.length < 2 && !parseYear(input.value).length && !parseDate(input.value).length) { close(); return; }
       const li = document.createElement('li');
       li.className = 'sr-empty';
       li.textContent = t('search.none');

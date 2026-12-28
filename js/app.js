@@ -141,7 +141,7 @@ const wantLo = () => viewZoom() <= LO_ZOOM;
 const slowNet = () => Boolean(navigator.connection?.saveData) || /2g|3g/.test(navigator.connection?.effectiveType || '');
 const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 5000 }) : setTimeout(fn, 1500));
 
-async function fetchBorders(snap, { lo = false } = {}) {
+async function fetchBorders(snap, { lo = false, fallback = true } = {}) {
   const key = lo ? `lo/${snap.file}` : snap.file;
   if (borderCache.has(key)) return borderCache.get(key);
   // Local copy first; the pinned CDN copy only if the local file is missing (it has no light copies).
@@ -159,8 +159,9 @@ async function fetchBorders(snap, { lo = false } = {}) {
   const p = get(0).then((gj) => applyCorrections(gj, snap.year));
   borderCache.set(key, p);
   p.catch(() => borderCache.delete(key));
-  // no light copy (or offline without it): the full map will do
-  return lo ? p.catch(() => fetchBorders(snap)) : p;
+  if (!fallback) return p;
+  // no light copy: the full map will do; and offline without the full map, the light copy
+  return p.catch(() => fetchBorders(snap, { lo: !lo, fallback: false }));
 }
 
 // Our label fixes (data/corrections.json) on top of the dataset: names and links only.
@@ -205,7 +206,7 @@ async function updateBorders() {
     // the same year in more detail: keep the open state selected
     const keep = state.borderYear === snap.year && state.open?.kind === 'polity' ? state.open.name : null;
     state.borderYear = snap.year;
-    state.borderLo = lo && gj === await borderCache.get(`lo/${snap.file}`)?.catch(() => null);
+    state.borderLo = gj === await borderCache.get(`lo/${snap.file}`)?.catch(() => null);
     atlas.setBorders(gj);
     state.borderGj = gj;
     globe?.setBorders(gj);
@@ -3252,6 +3253,125 @@ function parseYearQuery(raw) {
   return out.filter(Boolean);
 }
 
+// A day typed in search: "29 May 1453", "1453-05-29", "29/5/1453", "٢٩ أيار ١٤٥٣", "15 Ramadan 1400",
+// "15 رمضان 1400 هـ", "29 мая 1453 г."... Month names come from the browser (in English, Arabic and
+// the reader's language) plus the common Arabic and Latin spellings. A day before 15 October 1582 is
+// read as Julian, like the atlas's own days; a Hijri day is fitted to the Umm al-Qura calendar.
+const normWord = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ـ/g, '')
+  .replace(/[^\p{L}\p{N}]/gu, '');
+const MONTH_EXTRA = {
+  greg: [
+    ['كانون الثاني', 'jan', 'janv'], ['شباط', 'feb', 'fev'], ['آذار', 'mar'], ['نيسان', 'إبريل', 'apr', 'avr'], ['أيار', 'may'],
+    ['حزيران', 'يونيه', 'jun', 'juin'], ['تموز', 'يوليه', 'jul', 'juil'], ['آب', 'aug', 'aout'], ['أيلول', 'sep', 'sept'],
+    ['تشرين الأول', 'oct'], ['تشرين الثاني', 'nov'], ['كانون الأول', 'dec'],
+  ],
+  hijri: [
+    ['muharram', 'moharram', 'muharrem', 'محرم'], ['safar', 'sefer', 'صفر'],
+    ['rabi al-awwal', 'rabi ul-awwal', 'rabi i', 'rabiulevvel', 'ربيع الأول', 'ربيع أول'],
+    ['rabi al-thani', 'rabi al-akhir', 'rabi ul-akhir', 'rabi ii', 'rabiulahir', 'ربيع الثاني', 'ربيع الآخر', 'ربيع ثاني'],
+    ['jumada al-ula', 'jumada al-awwal', 'jumada i', 'cemaziyelevvel', 'جمادى الأولى', 'جمادى الأول', 'جمادى أولى'],
+    ['jumada al-akhirah', 'jumada al-thani', 'jumada ii', 'cemaziyelahir', 'جمادى الآخرة', 'جمادى الثانية', 'جمادى الثاني', 'جمادى آخرة'],
+    ['rajab', 'recep', 'رجب'], ['shaban', 'shaaban', 'sha\'ban', 'saban', 'شعبان'], ['ramadan', 'ramazan', 'ramadhan', 'رمضان'],
+    ['shawwal', 'sevval', 'chawwal', 'شوال'], ['dhu al-qadah', 'dhul qadah', 'dhu al-qidah', 'zilkade', 'ذو القعدة', 'ذي القعدة'],
+    ['dhu al-hijjah', 'dhul hijjah', 'zilhicce', 'ذو الحجة', 'ذي الحجة'],
+  ],
+};
+let monthTable = null; // [[normalized name, 'greg' | 'hijri', month 1-12]], longest first
+function monthNames() {
+  if (monthTable?.lang === lang()) return monthTable.list;
+  const seen = new Map();
+  const add = (name, cal, m) => { const k = normWord(name); if (k.length >= 2 && !seen.has(k)) seen.set(k, [k, cal, m]); };
+  for (const loc of new Set(['en', 'ar', lang()])) {
+    for (let m = 1; m <= 12; m++) {
+      for (const opts of [{ month: 'long' }, { month: 'short' }, { day: 'numeric', month: 'long' }]) {
+        try {
+          const parts = new Intl.DateTimeFormat(loc, { ...opts, timeZone: 'UTC' }).formatToParts(Date.UTC(2001, m - 1, 15));
+          add(parts.find((p) => p.type === 'month').value, 'greg', m);
+        } catch { /* */ }
+      }
+      try { // a day in each Hijri month of 1420 AH
+        const d = new Date(Date.UTC(1999, 3, 17 + Math.round((m - 1) * 29.53) + 12));
+        const parts = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { month: 'long', timeZone: 'UTC' }).formatToParts(d);
+        add(parts.find((p) => p.type === 'month').value, 'hijri', hijriParts(d).m);
+      } catch { /* */ }
+    }
+  }
+  for (const cal of ['greg', 'hijri']) MONTH_EXTRA[cal].forEach((names, i) => names.forEach((n) => add(n, cal, i + 1)));
+  const list = [...seen.values()].sort((a, b) => b[0].length - a[0].length);
+  monthTable = { lang: lang(), list };
+  return list;
+}
+/** The Umm al-Qura date of a day: { y, m, d }. */
+function hijriParts(date) {
+  const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' }).formatToParts(date);
+  const v = (k) => parseInt(parts.find((p) => p.type === k)?.value, 10);
+  return { y: v('year'), m: v('month'), d: v('day') };
+}
+/** A Julian Day number as a day of the atlas's calendar: Julian before 15 Oct 1582, Gregorian after. */
+function jdToDay(jd) {
+  let c; let dd;
+  if (jd < 2299161) { c = jd + 32082; dd = 0; } else {
+    const a = jd + 32044; const b = Math.floor((4 * a + 3) / 146097);
+    c = a - Math.floor(146097 * b / 4); dd = 100 * b;
+  }
+  const d = Math.floor((4 * c + 3) / 1461); const e = c - Math.floor(1461 * d / 4); const m = Math.floor((5 * e + 2) / 153);
+  const day = e - Math.floor((153 * m + 2) / 5) + 1; const month = m + 3 - 12 * Math.floor(m / 10);
+  const astro = dd + d - 4800 + Math.floor(m / 10);
+  return { y: astro <= 0 ? astro - 1 : astro, m: month, d: day };
+}
+const DATE_FILLER = /(^|\s)(de|del|of|the|le|am|den|г|года|yılı|yili|tarihinde|سنة|عام|من)(?=\s|$)/giu;
+function parseDateQuery(raw) {
+  const s = String(raw).trim().replace(/[٠-٩۰-۹]/g, (d) => String(parseNum(d))).replace(/(\d)(st|nd|rd|th|er|e|\.)(?=\s)/giu, '$1');
+  let y; let m; let d; let cal = 'greg'; let mark = '';
+  const iso = s.match(/^(-?\d{1,4})-(\d{1,2})-(\d{1,2})$/);
+  const nums = s.match(/^(\d{1,2})[/.](\d{1,2})[/.](-?\d{1,4})\s*(\D*)$/u);
+  if (iso) { y = Number(iso[1]); m = Number(iso[2]); d = Number(iso[3]); if (y <= 0) y -= 1; } else if (nums) {
+    [d, m, y] = [Number(nums[1]), Number(nums[2]), Number(nums[3])];
+    if (m > 12 && d <= 12) [d, m] = [m, d];
+    mark = normWord(nums[4]);
+  } else {
+    const found = s.match(/\d{1,4}/g);
+    if (!found || found.length !== 2) return [];
+    let a = Number(found[0]); let b = Number(found[1]);
+    if (a > 31) [a, b] = [b, a];
+    if (a < 1 || a > 31) return [];
+    d = a; y = b;
+    const rest = normWord(s.replace(/-?\d{1,4}/g, ' ').replace(DATE_FILLER, ' ').replace(DATE_FILLER, ' '));
+    const hit = monthNames().find(([k]) => rest.startsWith(k) || rest.endsWith(k));
+    if (!hit) return [];
+    [, cal, m] = hit;
+    mark = rest.startsWith(hit[0]) ? rest.slice(hit[0].length) : rest.slice(0, rest.length - hit[0].length);
+  }
+  if (!y || m < 1 || m > 12 || d < 1 || d > 31) return [];
+  const own = (k) => normWord(t(k));
+  const KEYS = { bce: 'era.greg.before', ce: 'era.greg.after', bh: 'era.hijri.before', ah: 'era.hijri.after' };
+  const kind = mark ? (Object.keys(KEYS).find((k) => mark === own(KEYS[k])) || Object.keys(KEYS).find((k) => ERA_MARKS[k].map(normWord).includes(mark))) : null;
+  if (mark && !kind) return [];
+  let day;
+  if (cal === 'hijri' || kind === 'ah' || kind === 'bh') {
+    if (cal !== 'hijri' && !nums) return []; // "29 May 1453 AH" is no date
+    if (kind === 'bh' || kind === 'bce' || y > 1500) return [];
+    // the tabular Hijri day, then fitted to the Umm al-Qura calendar
+    const base = Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d + 1948440 - 385;
+    let jd = null;
+    for (const k of [0, -1, 1, -2, 2]) {
+      const h = hijriParts(new Date((base + k - 2440588) * 86400000));
+      if (h.y === y && h.m === m && h.d === d) { jd = base + k; break; }
+    }
+    if (jd == null) { if (d === 30) return []; jd = base; }
+    day = jdToDay(jd);
+  } else {
+    if (kind === 'bce') y = -Math.abs(y);
+    const back = jdToDay(dayToDate(y, m, d).jd);
+    if (back.y !== y || back.m !== m || back.d !== d) return []; // 30 February, 10 October 1582...
+    day = back;
+  }
+  if (day.y < -3000 || day.y > MAX_YEAR) return [];
+  const key = `${String(day.m).padStart(2, '0')}-${String(day.d).padStart(2, '0')}`;
+  return [{ kind: 'date', year: day.y, key, label: fmtDay(day.y, key) }];
+}
+
 async function pickResult(r) {
   if (r.kind === 'here') {
     const p = r.place;
@@ -3262,6 +3382,13 @@ async function pickResult(r) {
   }
   if (r.kind === 'year') {
     timeline.setYear(r.year, 'jump');
+    return;
+  }
+  if (r.kind === 'date') {
+    timeline.setYear(r.year, 'jump');
+    state.dayPick = { y: r.year, key: r.key };
+    setPanel(true);
+    setPanelTab('day');
     return;
   }
   if (r.kind === 'place') {
@@ -3666,14 +3793,27 @@ function renderDay() {
   const v = dayView();
   $('dayCount').textContent = v.later || !v.list.length ? '' : num(v.list.length);
   if (!$('sidePanel').classList.contains('show-day')) return;
-  const loc = lang();
-  const greg = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(v.date);
-  let hij = '';
-  try { hij = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch { /* no Hijri calendar here */ }
-  $('dayDate').textContent = v.later ? t('day.next', { date: greg }) : `${greg}${hij ? ` · ${hij}` : ''}`;
-  $('dayNone').hidden = !v.later;
+  const chosen = state.dayPick;
+  $('dayBack').hidden = !chosen;
+  let list;
+  if (chosen) {
+    // a day picked in search: that day of the year, the very year first
+    list = dayEntries(chosen.key).sort((a, b) => (b.y === chosen.y) - (a.y === chosen.y));
+    $('dayDate').textContent = fmtDay(chosen.y, chosen.key);
+    $('dayNone').textContent = t('day.pickNone');
+    $('dayNone').hidden = list.length > 0;
+  } else {
+    list = v.list;
+    const loc = lang();
+    const greg = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(v.date);
+    let hij = '';
+    try { hij = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch { /* no Hijri calendar here */ }
+    $('dayDate').textContent = v.later ? t('day.next', { date: greg }) : `${greg}${hij ? ` · ${hij}` : ''}`;
+    $('dayNone').textContent = t('day.none');
+    $('dayNone').hidden = !v.later;
+  }
   const now = new Date().getFullYear();
-  const rows = v.list.map(({ it, y, what }) => {
+  const rows = list.map(({ it, y, what }) => {
     const li = document.createElement('li');
     li.className = `item item-${it.type} cat-${it.cat}`;
     li.dataset.id = it.id;
@@ -3685,7 +3825,9 @@ function renderDay() {
       </button>`;
     const ago = now - y - (y < 0 ? 1 : 0); // there is no year 0
     li.querySelector('.item-name').textContent = pick(it.name);
-    li.querySelector('.item-date').textContent = `${t(`day.${what}${it.woman && (what === 'born' || what === 'died') ? 'W' : ''}`, { year: fmtGreg(y) })} · ${agoText(ago)}`;
+    const exact = chosen && y === chosen.y;
+    if (exact) li.classList.add('is-exact');
+    li.querySelector('.item-date').textContent = `${t(`day.${what}${it.woman && (what === 'born' || what === 'died') ? 'W' : ''}`, { year: fmtGreg(y) })} · ${exact ? t('day.exact') : agoText(ago)}`;
     li.querySelector('.item-type').textContent = t(`type.${it.type}`);
     li.querySelector('.item-glyph').textContent = it.type === 'person' ? initialOf(pick(it.name)) : (CAT_GLYPH[it.cat] || '◆');
     li.querySelector('.item-btn').addEventListener('click', () => openFav({ k: 'i', id: it.id, y }));
@@ -3739,6 +3881,7 @@ function bindFavs() {
   $('tabEra').addEventListener('click', () => setPanelTab('era'));
   $('tabFav').addEventListener('click', () => setPanelTab('fav'));
   $('tabDay').addEventListener('click', () => setPanelTab('day'));
+  $('dayBack').addEventListener('click', () => { state.dayPick = null; renderDay(); $('tabDay').focus(); });
   $('tabEra').parentElement.addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
@@ -4112,6 +4255,7 @@ async function boot() {
     spanOf: (it) => { const sp = itemSpan(it); return state.primaryCal === 'hijri' ? sp.h : sp.g; },
     onPick: (r) => pickResult(r).catch(console.error),
     parseYear: parseYearQuery,
+    parseDate: parseDateQuery,
   });
   renderLegend();
 
@@ -4142,6 +4286,7 @@ async function boot() {
   if (localStorage.getItem('atlas.globe') === '1') state.bordersReady.then(() => whenIdle(() => setGlobe(true)), () => {});
   setupApp();
   setupAbout();
+  setupHelp();
 }
 
 // ------------------------------------------------------------------ sources
@@ -4682,6 +4827,21 @@ function setGlobe(on) {
 
 // ------------------------------------------------------------------ about
 
+function setupHelp() {
+  const dlg = $('helpDlg');
+  $('helpBtn').addEventListener('click', () => { writeStore('atlas.helpSeen', true); dlg.showModal(); });
+  $('helpClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (!$('keysHelp').open && !$('about').open) $('helpBtn').focus(); });
+  $('helpKeys').addEventListener('click', () => { dlg.close(); $('keysHelp').showModal(); });
+  $('helpAbout').addEventListener('click', () => { dlg.close(); $('about').showModal(); });
+  // On a first visit, once: point to the guide (not over a shared link to a card, tour or quiz).
+  if (!readStore('atlas.helpSeen', false) && !/[#&](i|tour|quiz|p|d|c)=/.test(location.hash)) {
+    writeStore('atlas.helpSeen', true);
+    setTimeout(() => toast(t('help.firstVisit')), 2500);
+  }
+}
+
 function setupAbout() {
   const dlg = $('about');
   $('aboutBtn').addEventListener('click', () => dlg.showModal());
@@ -4715,14 +4875,22 @@ function setupApp() {
   if (!('serviceWorker' in navigator)) return;
   navigator.serviceWorker.register('sw.js').then(async () => {
     const reg = await navigator.serviceWorker.ready;
-    // Save every border map for offline use, unless the connection is metered or slow.
+    // Save the border maps for offline use, unless the connection is metered or slow, and only once the
+    // first map is drawn and the page is quiet, so a first visit is not slowed down. The first visit saves
+    // the light world-view copies (about 4 MB); later visits on a fast connection add the full maps
+    // (about 7 MB) and the globe's relief picture. Maps looked at are saved as they load in any case.
     const c = navigator.connection;
     if (c?.saveData || /2g/.test(c?.effectiveType || '')) return;
-    // the light world-view copies first: they are what a visit shows first
-    const urls = ['lo/', ''].flatMap((dir) => state.snapshots.map((s) => new URL(state.borderUrls[0] + dir + s.file, location.href).href));
-    // the globe's relief picture, for the screen size the globe will use
-    urls.push(new URL(Math.min(screen.width, screen.height) > 700 ? 'assets/relief.jpg' : 'assets/relief-2k.jpg', location.href).href);
-    reg.active?.postMessage({ type: 'cache-borders', urls });
+    let visits = 1;
+    try { visits = Number(localStorage.getItem('atlas.visits') || 0) + 1; localStorage.setItem('atlas.visits', String(visits)); } catch { /* */ }
+    const fast = !/3g/.test(c?.effectiveType || '') && c?.type !== 'cellular';
+    setTimeout(() => whenIdle(() => {
+      const dirs = visits > 1 && fast ? ['lo/', ''] : ['lo/'];
+      const urls = dirs.flatMap((dir) => state.snapshots.map((s) => new URL(state.borderUrls[0] + dir + s.file, location.href).href));
+      // the globe's relief picture, for the screen size the globe will use
+      if (visits > 1 && fast) urls.push(new URL(Math.min(screen.width, screen.height) > 700 ? 'assets/relief.jpg' : 'assets/relief-2k.jpg', location.href).href);
+      reg.active?.postMessage({ type: 'cache-borders', urls });
+    }), 15000);
   }).catch((err) => console.warn('service worker', err));
 }
 
