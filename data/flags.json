@@ -1,0 +1,912 @@
+{
+ "_comment": "Flags by era for state cards: Wikimedia Commons files and the years each flag was in use. A state or year with no flag here shows no flag (never a later one).",
+ "lists": [
+  {
+   "id": "ottoman",
+   "match": [
+    "Ottoman Empire",
+    "Ottoman Sultanate"
+   ],
+   "flags": [
+    {
+     "start": 1844,
+     "end": 1922,
+     "file": "Flag of the Ottoman Empire (1844–1922).svg"
+    }
+   ]
+  },
+  {
+   "id": "turkey",
+   "match": [
+    "Turkey",
+    "Republic of Turkey"
+   ],
+   "flags": [
+    {
+     "start": 1923,
+     "end": 2026,
+     "file": "Flag of Turkey.svg"
+    }
+   ]
+  },
+  {
+   "id": "england-uk",
+   "match": [
+    "England",
+    "England and Ireland",
+    "United Kingdom",
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "flags": [
+    {
+     "start": 1277,
+     "end": 1606,
+     "file": "Flag of England.svg"
+    },
+    {
+     "start": 1606,
+     "end": 1801,
+     "file": "Flag of Great Britain (1707–1800).svg"
+    },
+    {
+     "start": 1801,
+     "end": 2026,
+     "file": "Flag of the United Kingdom (3-5).svg"
+    }
+   ]
+  },
+  {
+   "id": "scotland",
+   "match": [
+    "Scotland"
+   ],
+   "flags": [
+    {
+     "start": 1385,
+     "end": 1707,
+     "file": "Flag of Scotland.svg"
+    }
+   ]
+  },
+  {
+   "id": "france",
+   "match": [
+    "France"
+   ],
+   "flags": [
+    {
+     "start": 1365,
+     "end": 1790,
+     "file": "Royal Standard of the King of France.svg"
+    },
+    {
+     "start": 1790,
+     "end": 1794,
+     "file": "Flag of France (1790–1794).svg"
+    },
+    {
+     "start": 1794,
+     "end": 1815,
+     "file": "Flag of France.svg"
+    },
+    {
+     "start": 1815,
+     "end": 1830,
+     "file": "Flag of France (1814–1830).svg"
+    },
+    {
+     "start": 1830,
+     "end": 2026,
+     "file": "Flag of France.svg"
+    }
+   ]
+  },
+  {
+   "id": "spain",
+   "match": [
+    "Spain"
+   ],
+   "flags": [
+    {
+     "start": 1506,
+     "end": 1785,
+     "file": "Flag of Cross of Burgundy.svg"
+    },
+    {
+     "start": 1785,
+     "end": 1931,
+     "file": "Flag of Spain (1785–1873, 1875–1931).svg"
+    },
+    {
+     "start": 1931,
+     "end": 1939,
+     "file": "Flag of the Second Spanish Republic.svg"
+    },
+    {
+     "start": 1945,
+     "end": 1977,
+     "file": "Flag of Spain (1945–1977).svg"
+    },
+    {
+     "start": 1977,
+     "end": 1981,
+     "file": "Flag of Spain (1977–1981).svg"
+    },
+    {
+     "start": 1981,
+     "end": 2026,
+     "file": "Flag of Spain.svg"
+    }
+   ]
+  },
+  {
+   "id": "portugal",
+   "match": [
+    "Portugal"
+   ],
+   "flags": [
+    {
+     "start": 1830,
+     "end": 1910,
+     "file": "Flag of Portugal (1830–1910).svg"
+    },
+    {
+     "start": 1911,
+     "end": 2026,
+     "file": "Flag of Portugal.svg"
+    }
+   ]
+  },
+  {
+   "id": "russia",
+   "match": [
+    "Russian Empire",
+    "Russia",
+    "White Russia",
+    "South Russia"
+   ],
+   "flags": [
+    {
+     "start": 1696,
+     "end": 1858,
+     "file": "Flag of Russia.svg"
+    },
+    {
+     "start": 1858,
+     "end": 1883,
+     "file": "Flag of Russia (1858–1896).svg"
+    },
+    {
+     "start": 1883,
+     "end": 1917,
+     "file": "Flag of Russia.svg"
+    },
+    {
+     "start": 1918,
+     "end": 1922,
+     "file": "Flag of Russia.svg"
+    },
+    {
+     "start": 1991,
+     "end": 2026,
+     "file": "Flag of Russia.svg"
+    }
+   ]
+  },
+  {
+   "id": "ussr",
+   "match": [
+    "USSR"
+   ],
+   "flags": [
+    {
+     "start": 1923,
+     "end": 1991,
+     "file": "Flag of the Soviet Union.svg"
+    }
+   ]
+  },
+  {
+   "id": "prussia",
+   "match": [
+    "Prussia"
+   ],
+   "flags": [
+    {
+     "start": 1803,
+     "end": 1892,
+     "file": "Flag of the Kingdom of Prussia (1803-1892).svg"
+    }
+   ]
+  },
+  {
+   "id": "germany",
+   "match": [
+    "German Empire",
+    "Germany",
+    "West Germany"
+   ],
+   "flags": [
+    {
+     "start": 1871,
+     "end": 1918,
+     "file": "Flag of Germany (1867–1918).svg"
+    },
+    {
+     "start": 1919,
+     "end": 1933,
+     "file": "Flag of Germany.svg"
+    },
+    {
+     "start": 1949,
+     "end": 2026,
+     "file": "Flag of Germany.svg"
+    }
+   ]
+  },
+  {
+   "id": "gdr",
+   "match": [
+    "East Germany"
+   ],
+   "flags": [
+    {
+     "start": 1959,
+     "end": 1990,
+     "file": "Flag of East Germany.svg"
+    }
+   ]
+  },
+  {
+   "id": "hre",
+   "match": [
+    "Holy Roman Empire"
+   ],
+   "flags": [
+    {
+     "start": 1430,
+     "end": 1806,
+     "file": "Banner of the Holy Roman Emperor without haloes (1400-1806).svg"
+    }
+   ]
+  },
+  {
+   "id": "austria",
+   "match": [
+    "Austrian Empire",
+    "Austria Hungary",
+    "Austro-Hungarian Empire",
+    "Austria"
+   ],
+   "flags": [
+    {
+     "start": 1700,
+     "end": 1869,
+     "file": "Flag of the Habsburg Monarchy.svg"
+    },
+    {
+     "start": 1869,
+     "end": 1918,
+     "file": "Ensign of Austro-Hungarian civil fleet (1869-1918).svg"
+    },
+    {
+     "start": 1919,
+     "end": 1938,
+     "file": "Flag of Austria.svg"
+    },
+    {
+     "start": 1945,
+     "end": 2026,
+     "file": "Flag of Austria.svg"
+    }
+   ]
+  },
+  {
+   "id": "netherlands",
+   "match": [
+    "Dutch Republic",
+    "Netherlands"
+   ],
+   "flags": [
+    {
+     "start": 1572,
+     "end": 1630,
+     "file": "Prinsenvlag.svg"
+    },
+    {
+     "start": 1630,
+     "end": 2026,
+     "file": "Flag of the Netherlands.svg"
+    }
+   ]
+  },
+  {
+   "id": "sweden",
+   "match": [
+    "Sweden"
+   ],
+   "flags": [
+    {
+     "start": 1562,
+     "end": 2026,
+     "file": "Flag of Sweden.svg"
+    }
+   ]
+  },
+  {
+   "id": "denmark",
+   "match": [
+    "Denmark",
+    "Denmark-Norway"
+   ],
+   "flags": [
+    {
+     "start": 1370,
+     "end": 2026,
+     "file": "Flag of Denmark.svg"
+    }
+   ]
+  },
+  {
+   "id": "norway",
+   "match": [
+    "Norway"
+   ],
+   "flags": [
+    {
+     "start": 1821,
+     "end": 2026,
+     "file": "Flag of Norway.svg"
+    }
+   ]
+  },
+  {
+   "id": "poland",
+   "match": [
+    "Poland"
+   ],
+   "flags": [
+    {
+     "start": 1919,
+     "end": 2026,
+     "file": "Flag of Poland.svg"
+    }
+   ]
+  },
+  {
+   "id": "lithuania",
+   "match": [
+    "Lithuania"
+   ],
+   "flags": [
+    {
+     "start": 1918,
+     "end": 1940,
+     "file": "Flag of Lithuania.svg"
+    },
+    {
+     "start": 1990,
+     "end": 2026,
+     "file": "Flag of Lithuania.svg"
+    }
+   ]
+  },
+  {
+   "id": "venice",
+   "match": [
+    "Venice"
+   ],
+   "flags": [
+    {
+     "start": 1200,
+     "end": 1797,
+     "file": "Flag of Most Serene Republic of Venice.svg"
+    }
+   ]
+  },
+  {
+   "id": "papal",
+   "match": [
+    "Papal States"
+   ],
+   "flags": [
+    {
+     "start": 1500,
+     "end": 1808,
+     "file": "Flag of the Papal States (pre 1808).svg"
+    },
+    {
+     "start": 1808,
+     "end": 1870,
+     "file": "Flag of the Papal States (1808-1870).svg"
+    }
+   ]
+  },
+  {
+   "id": "japan",
+   "match": [
+    "Japan",
+    "Imperial Japan",
+    "Empire of Japan"
+   ],
+   "flags": [
+    {
+     "start": 1870,
+     "end": 2026,
+     "file": "Flag of Japan.svg"
+    }
+   ]
+  },
+  {
+   "id": "qing",
+   "match": [
+    "Qing Empire"
+   ],
+   "flags": [
+    {
+     "start": 1862,
+     "end": 1889,
+     "file": "Flag of China (1862–1889).svg"
+    },
+    {
+     "start": 1889,
+     "end": 1912,
+     "file": "Flag of China (1889–1912).svg"
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "match": [
+    "China"
+   ],
+   "flags": [
+    {
+     "start": 1928,
+     "end": 1949,
+     "file": "Flag of the Republic of China.svg"
+    },
+    {
+     "start": 1949,
+     "end": 2026,
+     "file": "Flag of the People's Republic of China.svg"
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "match": [
+    "Persia",
+    "Iran"
+   ],
+   "flags": [
+    {
+     "start": 1907,
+     "end": 1933,
+     "file": "State flag of Persia (1907–1933).svg"
+    },
+    {
+     "start": 1933,
+     "end": 1964,
+     "file": "State flag of Iran (1933–1964).svg"
+    },
+    {
+     "start": 1964,
+     "end": 1980,
+     "file": "State flag of Iran (1964–1980).svg"
+    },
+    {
+     "start": 1980,
+     "end": 2026,
+     "file": "Flag of Iran.svg"
+    }
+   ]
+  },
+  {
+   "id": "egypt",
+   "match": [
+    "Egypt"
+   ],
+   "flags": [
+    {
+     "start": 1882,
+     "end": 1914,
+     "file": "Flag of Egypt (1882–1922).svg"
+    },
+    {
+     "start": 1914,
+     "end": 1922,
+     "file": "Flag of Egypt (1882–1922).svg"
+    },
+    {
+     "start": 1922,
+     "end": 1958,
+     "file": "Flag of Egypt (1922-1958).svg"
+    },
+    {
+     "start": 1958,
+     "end": 1972,
+     "file": "Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg"
+    },
+    {
+     "start": 1972,
+     "end": 1984,
+     "file": "Flag of Egypt (1972–1984).svg"
+    },
+    {
+     "start": 1984,
+     "end": 2026,
+     "file": "Flag of Egypt.svg"
+    }
+   ]
+  },
+  {
+   "id": "morocco",
+   "match": [
+    "Morocco"
+   ],
+   "flags": [
+    {
+     "start": 1666,
+     "end": 1915,
+     "file": "Flag of Morocco (1666–1915).svg"
+    },
+    {
+     "start": 1915,
+     "end": 2026,
+     "file": "Flag of Morocco.svg"
+    }
+   ]
+  },
+  {
+   "id": "saudi",
+   "match": [
+    "Saudi Arabia"
+   ],
+   "flags": [
+    {
+     "start": 1938,
+     "end": 1973,
+     "file": "Flag of Saudi Arabia (1938–1973).svg"
+    },
+    {
+     "start": 1973,
+     "end": 2026,
+     "file": "Flag of Saudi Arabia.svg"
+    }
+   ]
+  },
+  {
+   "id": "hejaz",
+   "match": [
+    "Hejaz"
+   ],
+   "flags": [
+    {
+     "start": 1917,
+     "end": 1925,
+     "file": "Flag of Hejaz (1917).svg"
+    }
+   ]
+  },
+  {
+   "id": "usa",
+   "match": [
+    "United States of America",
+    "United States"
+   ],
+   "flags": [
+    {
+     "start": 1777,
+     "end": 1795,
+     "file": "Flag of the United States (1777–1795).svg"
+    },
+    {
+     "start": 1795,
+     "end": 1818,
+     "file": "Flag of the United States (1795–1818).svg"
+    },
+    {
+     "start": 1912,
+     "end": 1959,
+     "file": "Flag of the United States (1912-1959).svg"
+    },
+    {
+     "start": 1960,
+     "end": 2026,
+     "file": "Flag of the United States.svg"
+    }
+   ]
+  },
+  {
+   "id": "mexico",
+   "match": [
+    "Mexico"
+   ],
+   "flags": [
+    {
+     "start": 1968,
+     "end": 2026,
+     "file": "Flag of Mexico.svg"
+    }
+   ]
+  },
+  {
+   "id": "brazil",
+   "match": [
+    "Kingdom of Brazil",
+    "Brazil"
+   ],
+   "flags": [
+    {
+     "start": 1870,
+     "end": 1889,
+     "file": "Flag of Brazil (1870–1889).svg"
+    },
+    {
+     "start": 1889,
+     "end": 1960,
+     "file": "Flag of Brazil (1889–1960).svg"
+    },
+    {
+     "start": 1960,
+     "end": 2026,
+     "file": "Flag of Brazil.svg"
+    }
+   ]
+  },
+  {
+   "id": "italy",
+   "match": [
+    "Kingdom of Italy",
+    "Italy"
+   ],
+   "flags": [
+    {
+     "start": 1861,
+     "end": 1946,
+     "file": "Flag of Italy (1861–1946).svg"
+    },
+    {
+     "start": 1946,
+     "end": 2026,
+     "file": "Flag of Italy.svg"
+    }
+   ]
+  },
+  {
+   "id": "ethiopia",
+   "match": [
+    "Ethiopia"
+   ],
+   "flags": [
+    {
+     "start": 1897,
+     "end": 1936,
+     "file": "Flag of Ethiopia (1897–1974).svg"
+    },
+    {
+     "start": 1941,
+     "end": 1974,
+     "file": "Flag of Ethiopia (1897–1974).svg"
+    },
+    {
+     "start": 1996,
+     "end": 2026,
+     "file": "Flag of Ethiopia.svg"
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "match": [
+    "Korea"
+   ],
+   "flags": [
+    {
+     "start": 1883,
+     "end": 1910,
+     "file": "Flag of Korea (1882–1910).svg"
+    }
+   ]
+  },
+  {
+   "id": "rok",
+   "match": [
+    "Korea, Republic of"
+   ],
+   "flags": [
+    {
+     "start": 1949,
+     "end": 2026,
+     "file": "Flag of South Korea.svg"
+    }
+   ]
+  },
+  {
+   "id": "dprk",
+   "match": [
+    "Korea, Democratic People's Republic of"
+   ],
+   "flags": [
+    {
+     "start": 1948,
+     "end": 2026,
+     "file": "Flag of North Korea (2026–present).svg"
+    }
+   ]
+  },
+  {
+   "id": "siam",
+   "match": [
+    "Siam",
+    "Thailand"
+   ],
+   "flags": [
+    {
+     "start": 1855,
+     "end": 1916,
+     "file": "Flag of Siam (1855).svg"
+    },
+    {
+     "start": 1917,
+     "end": 2026,
+     "file": "Flag of Thailand.svg"
+    }
+   ]
+  },
+  {
+   "id": "greece",
+   "match": [
+    "Greece"
+   ],
+   "flags": [
+    {
+     "start": 1822,
+     "end": 2026,
+     "file": "Flag of Greece.svg"
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "match": [
+    "India"
+   ],
+   "flags": [
+    {
+     "start": 1947,
+     "end": 2026,
+     "file": "Flag of India.svg"
+    }
+   ]
+  },
+  {
+   "id": "raj",
+   "match": [
+    "British Raj"
+   ],
+   "flags": [
+    {
+     "start": 1880,
+     "end": 1947,
+     "file": "British Raj Red Ensign.svg"
+    }
+   ]
+  },
+  {
+   "id": "iraq",
+   "match": [
+    "Iraq"
+   ],
+   "flags": [
+    {
+     "start": 1924,
+     "end": 1959,
+     "file": "Flag of Iraq (1924–1959).svg"
+    },
+    {
+     "start": 2008,
+     "end": 2026,
+     "file": "Flag of Iraq.svg"
+    }
+   ]
+  },
+  {
+   "id": "syria",
+   "match": [
+    "Syria"
+   ],
+   "flags": [
+    {
+     "start": 1945,
+     "end": 1958,
+     "file": "Flag of Syria (1930–1958, 1961–1963).svg"
+    },
+    {
+     "start": 1980,
+     "end": 2026,
+     "file": "Flag of Syria (2025-).svg"
+    }
+   ]
+  },
+  {
+   "id": "tunisia",
+   "match": [
+    "Tunisia"
+   ],
+   "flags": [
+    {
+     "start": 1831,
+     "end": 2026,
+     "file": "Flag of Tunisia.svg"
+    }
+   ]
+  },
+  {
+   "id": "algeria",
+   "match": [
+    "Algeria"
+   ],
+   "flags": [
+    {
+     "start": 1962,
+     "end": 2026,
+     "file": "Flag of Algeria.svg"
+    }
+   ]
+  },
+  {
+   "id": "argentina",
+   "match": [
+    "Argentina"
+   ],
+   "flags": [
+    {
+     "start": 1818,
+     "end": 2026,
+     "file": "Flag of Argentina.svg"
+    }
+   ]
+  },
+  {
+   "id": "chile",
+   "match": [
+    "Chile"
+   ],
+   "flags": [
+    {
+     "start": 1817,
+     "end": 2026,
+     "file": "Flag of Chile.svg"
+    }
+   ]
+  },
+  {
+   "id": "canada",
+   "match": [
+    "Canada"
+   ],
+   "flags": [
+    {
+     "start": 1965,
+     "end": 2026,
+     "file": "Flag of Canada.svg"
+    }
+   ]
+  },
+  {
+   "id": "hawaii",
+   "match": [
+    "Kingdom of Hawaii"
+   ],
+   "flags": [
+    {
+     "start": 1845,
+     "end": 1898,
+     "file": "Flag of Hawaii.svg"
+    }
+   ]
+  }
+ ]
+}

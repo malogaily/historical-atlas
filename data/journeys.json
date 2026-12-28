@@ -1,0 +1,3236 @@
+{
+ "_comment": "Famous journeys and campaigns, drawn up to the current year. Each stop has a year and a place; a stop with a city id takes its name from places.json, and a stop with neither city nor name is a waypoint that only bends the line. Positions are approximate.",
+ "journeys": [
+  {
+   "id": "alexander",
+   "kind": "campaign",
+   "start": -334,
+   "end": -323,
+   "wiki": "Wars of Alexander the Great",
+   "name": {
+    "ar": "حملات الإسكندر الأكبر",
+    "en": "Campaigns of Alexander",
+    "fr": "Campagnes d’Alexandre",
+    "tr": "İskender’in seferleri",
+    "fa": "لشکرکشی‌های اسکندر",
+    "ur": "سکندر کی مہمات",
+    "es": "Campañas de Alejandro",
+    "de": "Feldzüge Alexanders",
+    "id": "Kampanye Aleksander",
+    "ru": "Походы Александра"
+   },
+   "desc": {
+    "ar": "يعبر الإسكندر المقدوني إلى آسيا سنة 334 ق.م، ويهزم دارا الثالث في إسوس وغوغميلا، ويستولي على مصر وفارس ويبلغ نهر السند قبل أن يرفض جيشه المضي. ويموت في بابل سنة 323 ق.م.",
+    "en": "Alexander of Macedon crosses into Asia in 334 BCE, defeats Darius III at Issus and Gaugamela, takes Egypt and Persia and marches as far as the Indus before his army refuses to go on. He dies in Babylon in 323 BCE.",
+    "fr": "Alexandre de Macédoine passe en Asie en 334 av. J.-C., bat Darius III à Issos et à Gaugamèles, prend l’Égypte et la Perse et marche jusqu’à l’Indus, où son armée refuse d’aller plus loin. Il meurt à Babylone en 323 av. J.-C.",
+    "tr": "Makedonyalı İskender MÖ 334’te Asya’ya geçer, III. Dareios’u İssos’ta ve Gavgamela’da yener, Mısır’ı ve İran’ı alır ve ordusu daha ileri gitmeyi reddedene dek İndus’a kadar ilerler. MÖ 323’te Babil’de ölür.",
+    "fa": "اسکندر مقدونی در ۳۳۴ پ.م به آسیا می‌گذرد، داریوش سوم را در ایسوس و گوگمل شکست می‌دهد، مصر و ایران را می‌گیرد و تا سند پیش می‌رود تا سپاهش از ادامه سر باز می‌زند. او در ۳۲۳ پ.م در بابل می‌میرد.",
+    "ur": "مقدونیہ کا سکندر 334 ق م میں ایشیا میں داخل ہوتا ہے، دارا سوم کو ایسس اور گوگامیلا میں شکست دیتا ہے، مصر اور ایران فتح کرتا ہے اور دریائے سندھ تک جاتا ہے، جہاں اس کی فوج آگے بڑھنے سے انکار کر دیتی ہے۔ وہ 323 ق م میں بابل میں فوت ہوتا ہے۔",
+    "es": "Alejandro de Macedonia pasa a Asia en 334 a. C., vence a Darío III en Issos y Gaugamela, toma Egipto y Persia y avanza hasta el Indo, donde su ejército se niega a seguir. Muere en Babilonia en 323 a. C.",
+    "de": "Alexander von Makedonien setzt 334 v. Chr. nach Asien über, besiegt Dareios III. bei Issos und Gaugamela, nimmt Ägypten und Persien ein und zieht bis an den Indus, wo sein Heer sich weigert weiterzugehen. Er stirbt 323 v. Chr. in Babylon.",
+    "id": "Aleksander dari Makedonia menyeberang ke Asia pada 334 SM, mengalahkan Darius III di Issos dan Gaugamela, merebut Mesir dan Persia, dan bergerak sampai Sungai Indus sebelum pasukannya menolak maju. Ia wafat di Babilonia pada 323 SM.",
+    "ru": "Александр Македонский в 334 году до н. э. переправляется в Азию, разбивает Дария III при Иссе и Гавгамелах, завоёвывает Египет и Персию и доходит до Инда, где войско отказывается идти дальше. Он умирает в Вавилоне в 323 году до н. э."
+   },
+   "stops": [
+    {
+     "year": -334,
+     "lat": 40.76,
+     "lng": 22.52,
+     "name": {
+      "ar": "بيلا",
+      "en": "Pella",
+      "fr": "Pella",
+      "tr": "Pella",
+      "fa": "پلا",
+      "ur": "پیلا",
+      "es": "Pela",
+      "de": "Pella",
+      "id": "Pella",
+      "ru": "Пелла"
+     }
+    },
+    {
+     "year": -334,
+     "lat": 40.23,
+     "lng": 27.24,
+     "name": {
+      "ar": "غرانيكوس",
+      "en": "Granicus",
+      "fr": "Granique",
+      "tr": "Granikos",
+      "fa": "گرانیکوس",
+      "ur": "گرانیکس",
+      "es": "Gránico",
+      "de": "Granikos",
+      "id": "Granikos",
+      "ru": "Граник"
+     }
+    },
+    {
+     "year": -333,
+     "lat": 36.84,
+     "lng": 36.2,
+     "name": {
+      "ar": "إسوس",
+      "en": "Issus",
+      "fr": "Issos",
+      "tr": "İssos",
+      "fa": "ایسوس",
+      "ur": "ایسس",
+      "es": "Issos",
+      "de": "Issos",
+      "id": "Issos",
+      "ru": "Исс"
+     }
+    },
+    {
+     "year": -332,
+     "lat": 33.27,
+     "lng": 35.2,
+     "city": "tyre"
+    },
+    {
+     "year": -331,
+     "lat": 31.2,
+     "lng": 29.92,
+     "city": "alexandria"
+    },
+    {
+     "year": -331,
+     "lat": 29.2,
+     "lng": 25.52,
+     "name": {
+      "ar": "واحة سيوة",
+      "en": "Siwa oracle",
+      "fr": "Oasis de Siwa",
+      "tr": "Siwa Vahası",
+      "fa": "واحهٔ سیوه",
+      "ur": "سیوہ نخلستان",
+      "es": "Oráculo de Siwa",
+      "de": "Orakel von Siwa",
+      "id": "Orakel Siwa",
+      "ru": "Оракул Сивы"
+     }
+    },
+    {
+     "year": -331,
+     "lat": 36.36,
+     "lng": 43.25,
+     "name": {
+      "ar": "غوغميلا",
+      "en": "Gaugamela",
+      "fr": "Gaugamèles",
+      "tr": "Gavgamela",
+      "fa": "گوگمل",
+      "ur": "گوگامیلا",
+      "es": "Gaugamela",
+      "de": "Gaugamela",
+      "id": "Gaugamela",
+      "ru": "Гавгамелы"
+     }
+    },
+    {
+     "year": -331,
+     "lat": 32.54,
+     "lng": 44.42,
+     "city": "babylon"
+    },
+    {
+     "year": -330,
+     "lat": 29.93,
+     "lng": 52.89,
+     "name": {
+      "ar": "برسبوليس (تخت جمشيد)",
+      "en": "Persepolis",
+      "fr": "Persépolis",
+      "tr": "Persepolis",
+      "fa": "تخت جمشید",
+      "ur": "پرسیپولس",
+      "es": "Persépolis",
+      "de": "Persepolis",
+      "id": "Persepolis",
+      "ru": "Персеполь"
+     }
+    },
+    {
+     "year": -329,
+     "lat": 36.76,
+     "lng": 66.9,
+     "name": {
+      "ar": "بلخ",
+      "en": "Bactra",
+      "fr": "Bactres",
+      "tr": "Belh",
+      "fa": "بلخ",
+      "ur": "بلخ",
+      "es": "Bactra",
+      "de": "Baktra",
+      "id": "Baktra",
+      "ru": "Бактры"
+     }
+    },
+    {
+     "year": -329,
+     "lat": 39.65,
+     "lng": 66.96,
+     "city": "samarkand"
+    },
+    {
+     "year": -326,
+     "lat": 32.93,
+     "lng": 73.73,
+     "name": {
+      "ar": "نهر جهلم (هيداسبيس)",
+      "en": "Hydaspes",
+      "fr": "Hydaspe",
+      "tr": "Hydaspes",
+      "fa": "هیداسپ (جهلم)",
+      "ur": "دریائے جہلم",
+      "es": "Hidaspes",
+      "de": "Hydaspes",
+      "id": "Hydaspes",
+      "ru": "Гидасп"
+     }
+    },
+    {
+     "year": -325,
+     "lat": 25.9,
+     "lng": 61.5,
+     "name": {
+      "ar": "صحراء جدروسيا (مكران)",
+      "en": "Gedrosian desert",
+      "fr": "Désert de Gédrosie",
+      "tr": "Gedrosya Çölü",
+      "fa": "بیابان گدروزیا (مکران)",
+      "ur": "مکران کا صحرا",
+      "es": "Desierto de Gedrosia",
+      "de": "Gedrosische Wüste",
+      "id": "Gurun Gedrosia",
+      "ru": "Гедросийская пустыня"
+     }
+    },
+    {
+     "year": -324,
+     "lat": 32.19,
+     "lng": 48.25,
+     "name": {
+      "ar": "سوسة (شوش)",
+      "en": "Susa",
+      "fr": "Suse",
+      "tr": "Sus",
+      "fa": "شوش",
+      "ur": "سوسا",
+      "es": "Susa",
+      "de": "Susa",
+      "id": "Susa",
+      "ru": "Сузы"
+     }
+    },
+    {
+     "year": -323,
+     "lat": 32.54,
+     "lng": 44.42,
+     "city": "babylon"
+    }
+   ]
+  },
+  {
+   "id": "hannibal",
+   "kind": "campaign",
+   "start": -218,
+   "end": -216,
+   "wiki": "Hannibal's crossing of the Alps",
+   "name": {
+    "ar": "زحف حنبعل على روما",
+    "en": "Hannibal’s march on Rome",
+    "fr": "La marche d’Hannibal",
+    "tr": "Hannibal’ın Roma seferi",
+    "fa": "لشکرکشی هانیبال به روم",
+    "ur": "ہینیبال کی روم پر یلغار",
+    "es": "La marcha de Aníbal sobre Roma",
+    "de": "Hannibals Zug gegen Rom",
+    "id": "Gerak Hannibal ke Roma",
+    "ru": "Поход Ганнибала на Рим"
+   },
+   "desc": {
+    "ar": "يقود القائد القرطاجي حنبعل جيشًا معه فيلة الحرب من إسبانيا عبر جبال البرانس والألب إلى إيطاليا، ويسحق الجيوش الرومانية في تريبيا وبحيرة تراسيمين وكاناي.",
+    "en": "The Carthaginian general Hannibal leads an army with war elephants from Spain over the Pyrenees and the Alps into Italy, and destroys Roman armies at the Trebia, Lake Trasimene and Cannae.",
+    "fr": "Le général carthaginois Hannibal mène une armée et ses éléphants de guerre d’Espagne en Italie par les Pyrénées et les Alpes, et écrase les armées romaines à la Trébie, au lac Trasimène et à Cannes.",
+    "tr": "Kartacalı komutan Hannibal savaş filleriyle birlikte bir orduyu İspanya’dan Pireneler ve Alpler üzerinden İtalya’ya götürür ve Roma ordularını Trebia’da, Trasimeno Gölü’nde ve Cannae’de yok eder.",
+    "fa": "هانیبال، سردار کارتاژی، سپاهی با فیل‌های جنگی را از اسپانیا از پیرنه و آلپ به ایتالیا می‌برد و سپاهیان روم را در تربیا، دریاچهٔ تراسیمنو و کانای نابود می‌کند.",
+    "ur": "قرطاجنی جرنیل ہینیبال جنگی ہاتھیوں سمیت فوج کو اسپین سے پیرینیز اور الپس پار کرا کے اٹلی لے جاتا ہے اور تریبیا، جھیل تراسیمین اور کینائی میں رومی فوجوں کو تباہ کر دیتا ہے۔",
+    "es": "El general cartaginés Aníbal lleva un ejército con elefantes de guerra desde Hispania, por los Pirineos y los Alpes, hasta Italia, y destruye ejércitos romanos en el Trebia, el lago Trasimeno y Cannas.",
+    "de": "Der karthagische Feldherr Hannibal führt ein Heer mit Kriegselefanten aus Spanien über die Pyrenäen und die Alpen nach Italien und vernichtet römische Heere an der Trebia, am Trasimenischen See und bei Cannae.",
+    "id": "Jenderal Kartago Hannibal memimpin pasukan bergajah perang dari Spanyol melintasi Pirenia dan Alpen ke Italia, dan menghancurkan pasukan Romawi di Trebia, Danau Trasimeno, dan Cannae.",
+    "ru": "Карфагенский полководец Ганнибал ведёт войско с боевыми слонами из Испании через Пиренеи и Альпы в Италию и уничтожает римские армии при Требии, у Тразименского озера и при Каннах."
+   },
+   "stops": [
+    {
+     "year": -218,
+     "lat": 37.6,
+     "lng": -0.99,
+     "name": {
+      "ar": "قرطاجنة الجديدة",
+      "en": "New Carthage",
+      "fr": "Carthagène",
+      "tr": "Yeni Kartaca",
+      "fa": "کارتاژ نو",
+      "ur": "نیا قرطاجنہ",
+      "es": "Cartago Nova",
+      "de": "Carthago Nova",
+      "id": "Kartago Baru",
+      "ru": "Новый Карфаген"
+     }
+    },
+    {
+     "year": -218,
+     "lat": 42.45,
+     "lng": 2.9,
+     "name": {
+      "ar": "جبال البرانس",
+      "en": "Pyrenees",
+      "fr": "Pyrénées",
+      "tr": "Pireneler",
+      "fa": "پیرنه",
+      "ur": "پیرینیز",
+      "es": "Pirineos",
+      "de": "Pyrenäen",
+      "id": "Pirenia",
+      "ru": "Пиренеи"
+     }
+    },
+    {
+     "year": -218,
+     "lat": 43.9,
+     "lng": 4.7,
+     "name": {
+      "ar": "عبور نهر الرون",
+      "en": "Rhône crossing",
+      "fr": "Passage du Rhône",
+      "tr": "Ron geçişi",
+      "fa": "گذر از رود رن",
+      "ur": "دریائے رون کا عبور",
+      "es": "Paso del Ródano",
+      "de": "Überquerung der Rhône",
+      "id": "Penyeberangan Rhône",
+      "ru": "Переправа через Рону"
+     }
+    },
+    {
+     "year": -218,
+     "lat": 45.2,
+     "lng": 6.9,
+     "name": {
+      "ar": "جبال الألب",
+      "en": "Alps",
+      "fr": "Alpes",
+      "tr": "Alpler",
+      "fa": "آلپ",
+      "ur": "الپس",
+      "es": "Alpes",
+      "de": "Alpen",
+      "id": "Alpen",
+      "ru": "Альпы"
+     }
+    },
+    {
+     "year": -218,
+     "lat": 45.05,
+     "lng": 9.6,
+     "name": {
+      "ar": "تريبيا",
+      "en": "Trebia",
+      "fr": "La Trébie",
+      "tr": "Trebia",
+      "fa": "تربیا",
+      "ur": "تریبیا",
+      "es": "Trebia",
+      "de": "Trebia",
+      "id": "Trebia",
+      "ru": "Требия"
+     }
+    },
+    {
+     "year": -217,
+     "lat": 43.17,
+     "lng": 12.1,
+     "name": {
+      "ar": "بحيرة تراسيمين",
+      "en": "Lake Trasimene",
+      "fr": "Lac Trasimène",
+      "tr": "Trasimeno Gölü",
+      "fa": "دریاچهٔ تراسیمنو",
+      "ur": "جھیل تراسیمین",
+      "es": "Lago Trasimeno",
+      "de": "Trasimenischer See",
+      "id": "Danau Trasimeno",
+      "ru": "Тразименское озеро"
+     }
+    },
+    {
+     "year": -216,
+     "lat": 41.3,
+     "lng": 16.13,
+     "name": {
+      "ar": "كاناي",
+      "en": "Cannae",
+      "fr": "Cannes",
+      "tr": "Cannae",
+      "fa": "کانای",
+      "ur": "کینائی",
+      "es": "Cannas",
+      "de": "Cannae",
+      "id": "Cannae",
+      "ru": "Канны"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hijra",
+   "kind": "journey",
+   "start": 622,
+   "end": 622,
+   "wiki": "Hijrah",
+   "name": {
+    "ar": "الهجرة النبوية",
+    "en": "The Hijra",
+    "fr": "L’Hégire",
+    "tr": "Hicret",
+    "fa": "هجرت پیامبر",
+    "ur": "ہجرتِ نبوی",
+    "es": "La hégira",
+    "de": "Die Hidschra",
+    "id": "Hijrah",
+    "ru": "Хиджра"
+   },
+   "desc": {
+    "ar": "في سنة 622 يخرج النبي محمد ﷺ وأبو بكر من مكة، ويختبئان ثلاثة أيام في غار ثور، ثم يسلكان طريقًا قليل الارتياد إلى قباء فالمدينة. ومن هذه الهجرة يبدأ التقويم الهجري.",
+    "en": "In 622 the Prophet Muhammad and Abu Bakr leave Mecca, hide for three days in the cave of Thawr and travel by a little-used route to Quba and Medina. The Islamic calendar counts its years from this emigration.",
+    "fr": "En 622, le Prophète Muhammad et Abou Bakr quittent La Mecque, se cachent trois jours dans la grotte de Thawr et gagnent Quba et Médine par une route peu fréquentée. Le calendrier musulman compte ses années à partir de cette émigration.",
+    "tr": "622’de Hz. Muhammed ve Hz. Ebubekir Mekke’den ayrılır, üç gün Sevr Mağarası’nda saklanır ve az kullanılan bir yoldan Kuba’ya ve Medine’ye gider. Hicri takvim yıllarını bu göçten başlatır.",
+    "fa": "در ۶۲۲ پیامبر اسلام و ابوبکر از مکه بیرون می‌روند، سه روز در غار ثور پنهان می‌شوند و از راهی کم‌رفت‌وآمد به قبا و مدینه می‌رسند. گاه‌شماری هجری سال‌هایش را از این کوچ می‌شمارد.",
+    "ur": "622 میں نبی کریم ﷺ اور حضرت ابوبکرؓ مکہ سے نکلتے ہیں، تین دن غارِ ثور میں چھپے رہتے ہیں اور کم استعمال ہونے والے راستے سے قبا اور مدینہ پہنچتے ہیں۔ ہجری تقویم اپنے سال اسی ہجرت سے گنتی ہے۔",
+    "es": "En 622 el profeta Mahoma y Abu Bakr salen de La Meca, se esconden tres días en la cueva de Thawr y viajan por una ruta poco usada hasta Quba y Medina. El calendario islámico cuenta sus años desde esta emigración.",
+    "de": "622 verlassen der Prophet Mohammed und Abu Bakr Mekka, verstecken sich drei Tage in der Höhle Thaur und reisen auf einem wenig genutzten Weg nach Quba und Medina. Der islamische Kalender zählt seine Jahre von dieser Auswanderung an.",
+    "id": "Pada 622 Nabi Muhammad dan Abu Bakar meninggalkan Mekah, bersembunyi tiga hari di Gua Tsur, dan menempuh jalur yang jarang dilalui ke Quba dan Madinah. Kalender Islam menghitung tahunnya sejak hijrah ini.",
+    "ru": "В 622 году пророк Мухаммад и Абу Бакр покидают Мекку, три дня скрываются в пещере Саур и малоизвестной дорогой добираются до Кубы и Медины. Исламский календарь ведёт счёт лет от этого переселения."
+   },
+   "stops": [
+    {
+     "year": 622,
+     "lat": 21.42,
+     "lng": 39.83,
+     "city": "mecca"
+    },
+    {
+     "year": 622,
+     "lat": 21.38,
+     "lng": 39.85,
+     "name": {
+      "ar": "غار ثور",
+      "en": "Cave of Thawr",
+      "fr": "Grotte de Thawr",
+      "tr": "Sevr Mağarası",
+      "fa": "غار ثور",
+      "ur": "غارِ ثور",
+      "es": "Cueva de Thawr",
+      "de": "Höhle Thaur",
+      "id": "Gua Tsur",
+      "ru": "Пещера Саур"
+     }
+    },
+    {
+     "year": 622,
+     "lat": 22.4,
+     "lng": 39.2
+    },
+    {
+     "year": 622,
+     "lat": 24.44,
+     "lng": 39.62,
+     "name": {
+      "ar": "قباء",
+      "en": "Quba",
+      "fr": "Quba",
+      "tr": "Kuba",
+      "fa": "قبا",
+      "ur": "قبا",
+      "es": "Quba",
+      "de": "Quba",
+      "id": "Quba",
+      "ru": "Куба (Медина)"
+     }
+    },
+    {
+     "year": 622,
+     "lat": 24.47,
+     "lng": 39.61,
+     "city": "medina"
+    }
+   ]
+  },
+  {
+   "id": "marcopolo",
+   "kind": "journey",
+   "start": 1271,
+   "end": 1295,
+   "wiki": "Marco Polo",
+   "name": {
+    "ar": "رحلة ماركو بولو",
+    "en": "Travels of Marco Polo",
+    "fr": "Le voyage de Marco Polo",
+    "tr": "Marco Polo’nun yolculuğu",
+    "fa": "سفر مارکو پولو",
+    "ur": "مارکو پولو کا سفر",
+    "es": "Los viajes de Marco Polo",
+    "de": "Die Reisen Marco Polos",
+    "id": "Perjalanan Marco Polo",
+    "ru": "Путешествия Марко Поло"
+   },
+   "desc": {
+    "ar": "يسافر التاجر البندقي ماركو بولو مع أبيه وعمه عبر فارس وآسيا الوسطى إلى بلاط قوبلاي خان، ويخدمه نحو سبعة عشر عامًا، ثم يعود بحرًا. وقد عرّف كتابه أوروبا بآسيا.",
+    "en": "The Venetian merchant Marco Polo travels with his father and uncle through Persia and Central Asia to the court of Kublai Khan, serves him for some seventeen years and returns by sea. His account made Asia known to Europe.",
+    "fr": "Le marchand vénitien Marco Polo voyage avec son père et son oncle à travers la Perse et l’Asie centrale jusqu’à la cour de Kubilai Khan, le sert quelque dix-sept ans et rentre par la mer. Son récit fit connaître l’Asie à l’Europe.",
+    "tr": "Venedikli tüccar Marco Polo babası ve amcasıyla İran ve Orta Asya üzerinden Kubilay Han’ın sarayına gider, ona on yedi yıl kadar hizmet eder ve deniz yoluyla döner. Anlattıkları Asya’yı Avrupa’ya tanıttı.",
+    "fa": "بازرگان ونیزی مارکو پولو با پدر و عمویش از ایران و آسیای میانه به دربار قوبیلای خان می‌رود، حدود هفده سال به او خدمت می‌کند و از راه دریا بازمی‌گردد. سفرنامه‌اش آسیا را به اروپا شناساند.",
+    "ur": "وینس کا تاجر مارکو پولو اپنے والد اور چچا کے ساتھ ایران اور وسطی ایشیا سے ہوتا ہوا قبلائی خان کے دربار پہنچتا ہے، تقریباً سترہ برس اس کی خدمت کرتا ہے اور سمندر کے راستے لوٹتا ہے۔ اس کے سفرنامے نے یورپ کو ایشیا سے روشناس کرایا۔",
+    "es": "El mercader veneciano Marco Polo viaja con su padre y su tío por Persia y Asia central hasta la corte de Kublai Kan, le sirve unos diecisiete años y regresa por mar. Su relato dio a conocer Asia en Europa.",
+    "de": "Der venezianische Kaufmann Marco Polo reist mit Vater und Onkel durch Persien und Zentralasien an den Hof Kublai Khans, dient ihm rund siebzehn Jahre und kehrt auf dem Seeweg zurück. Sein Bericht machte Asien in Europa bekannt.",
+    "id": "Saudagar Venesia Marco Polo berkelana bersama ayah dan pamannya melalui Persia dan Asia Tengah ke istana Kubilai Khan, mengabdi kepadanya sekitar tujuh belas tahun, lalu pulang lewat laut. Kisahnya memperkenalkan Asia kepada Eropa.",
+    "ru": "Венецианский купец Марко Поло вместе с отцом и дядей проходит через Персию и Среднюю Азию ко двору Хубилая, около семнадцати лет служит ему и возвращается морем. Его рассказ открыл Азию для Европы."
+   },
+   "stops": [
+    {
+     "year": 1271,
+     "lat": 45.44,
+     "lng": 12.33,
+     "city": "venice"
+    },
+    {
+     "year": 1271,
+     "lat": 39.7,
+     "lng": 19.4
+    },
+    {
+     "year": 1271,
+     "lat": 35.8,
+     "lng": 23.0
+    },
+    {
+     "year": 1271,
+     "lat": 32.92,
+     "lng": 35.07,
+     "city": "acre"
+    },
+    {
+     "year": 1271,
+     "lat": 36.77,
+     "lng": 35.79,
+     "name": {
+      "ar": "أياس",
+      "en": "Ayas",
+      "fr": "Ayas",
+      "tr": "Ayas",
+      "fa": "آیاس",
+      "ur": "ایاس",
+      "es": "Ayas",
+      "de": "Ayas",
+      "id": "Ayas",
+      "ru": "Аяс"
+     }
+    },
+    {
+     "year": 1272,
+     "lat": 38.08,
+     "lng": 46.29,
+     "name": {
+      "ar": "تبريز",
+      "en": "Tabriz",
+      "fr": "Tabriz",
+      "tr": "Tebriz",
+      "fa": "تبریز",
+      "ur": "تبریز",
+      "es": "Tabriz",
+      "de": "Täbris",
+      "id": "Tabriz",
+      "ru": "Тебриз"
+     }
+    },
+    {
+     "year": 1272,
+     "lat": 27.1,
+     "lng": 56.45,
+     "city": "hormuz"
+    },
+    {
+     "year": 1273,
+     "lat": 36.76,
+     "lng": 66.9,
+     "name": {
+      "ar": "بلخ",
+      "en": "Balkh",
+      "fr": "Balkh",
+      "tr": "Belh",
+      "fa": "بلخ",
+      "ur": "بلخ",
+      "es": "Balj",
+      "de": "Balch",
+      "id": "Balkh",
+      "ru": "Балх"
+     }
+    },
+    {
+     "year": 1273,
+     "lat": 39.47,
+     "lng": 75.99,
+     "name": {
+      "ar": "كاشغر",
+      "en": "Kashgar",
+      "fr": "Kachgar",
+      "tr": "Kaşgar",
+      "fa": "کاشغر",
+      "ur": "کاشغر",
+      "es": "Kasgar",
+      "de": "Kaschgar",
+      "id": "Kashgar",
+      "ru": "Кашгар"
+     }
+    },
+    {
+     "year": 1275,
+     "lat": 42.36,
+     "lng": 116.18,
+     "name": {
+      "ar": "شانغدو",
+      "en": "Shangdu (Xanadu)",
+      "fr": "Shangdu (Xanadu)",
+      "tr": "Şangdu",
+      "fa": "شانگدو",
+      "ur": "شانگدو",
+      "es": "Shangdu (Xanadú)",
+      "de": "Shangdu (Xanadu)",
+      "id": "Shangdu (Xanadu)",
+      "ru": "Шанду (Ксанаду)"
+     }
+    },
+    {
+     "year": 1275,
+     "lat": 39.9,
+     "lng": 116.4,
+     "city": "beijing"
+    },
+    {
+     "year": 1291,
+     "lat": 24.9,
+     "lng": 118.6,
+     "city": "quanzhou"
+    },
+    {
+     "year": 1292,
+     "lat": 21.5,
+     "lng": 114.5
+    },
+    {
+     "year": 1292,
+     "lat": 13.8,
+     "lng": 109.4,
+     "name": {
+      "ar": "تشامبا",
+      "en": "Champa",
+      "fr": "Champa",
+      "tr": "Çampa",
+      "fa": "چمپا",
+      "ur": "چمپا",
+      "es": "Champa",
+      "de": "Champa",
+      "id": "Champa",
+      "ru": "Тямпа"
+     }
+    },
+    {
+     "year": 1292,
+     "lat": 1.2,
+     "lng": 104.3
+    },
+    {
+     "year": 1292,
+     "lat": 5.1,
+     "lng": 97.3,
+     "name": {
+      "ar": "سومطرة",
+      "en": "Sumatra",
+      "fr": "Sumatra",
+      "tr": "Sumatra",
+      "fa": "سوماترا",
+      "ur": "سماٹرا",
+      "es": "Sumatra",
+      "de": "Sumatra",
+      "id": "Sumatra",
+      "ru": "Суматра"
+     }
+    },
+    {
+     "year": 1293,
+     "lat": 6.9,
+     "lng": 79.9,
+     "name": {
+      "ar": "سرنديب",
+      "en": "Ceylon",
+      "fr": "Ceylan",
+      "tr": "Seylan",
+      "fa": "سراندیب",
+      "ur": "سراندیپ",
+      "es": "Ceilán",
+      "de": "Ceylon",
+      "id": "Sailan",
+      "ru": "Цейлон"
+     }
+    },
+    {
+     "year": 1293,
+     "lat": 27.1,
+     "lng": 56.45,
+     "city": "hormuz"
+    },
+    {
+     "year": 1294,
+     "lat": 38.08,
+     "lng": 46.29,
+     "name": {
+      "ar": "تبريز",
+      "en": "Tabriz",
+      "fr": "Tabriz",
+      "tr": "Tebriz",
+      "fa": "تبریز",
+      "ur": "تبریز",
+      "es": "Tabriz",
+      "de": "Täbris",
+      "id": "Tabriz",
+      "ru": "Тебриз"
+     }
+    },
+    {
+     "year": 1295,
+     "lat": 41.0,
+     "lng": 39.72,
+     "name": {
+      "ar": "طرابزون",
+      "en": "Trebizond",
+      "fr": "Trébizonde",
+      "tr": "Trabzon",
+      "fa": "طرابوزان",
+      "ur": "طرابزون",
+      "es": "Trebisonda",
+      "de": "Trapezunt",
+      "id": "Trebizond",
+      "ru": "Трапезунд"
+     }
+    },
+    {
+     "year": 1295,
+     "lat": 41.01,
+     "lng": 28.95,
+     "city": "constantinople"
+    },
+    {
+     "year": 1295,
+     "lat": 40.2,
+     "lng": 26.3
+    },
+    {
+     "year": 1295,
+     "lat": 36.3,
+     "lng": 23.0
+    },
+    {
+     "year": 1295,
+     "lat": 39.7,
+     "lng": 19.4
+    },
+    {
+     "year": 1295,
+     "lat": 45.44,
+     "lng": 12.33,
+     "city": "venice"
+    }
+   ]
+  },
+  {
+   "id": "ibnbattuta",
+   "kind": "journey",
+   "start": 1325,
+   "end": 1354,
+   "wiki": "Ibn Battuta",
+   "name": {
+    "ar": "رحلة ابن بطوطة",
+    "en": "Travels of Ibn Battuta",
+    "fr": "Les voyages d’Ibn Battûta",
+    "tr": "İbn Battuta’nın seyahati",
+    "fa": "سفرهای ابن بطوطه",
+    "ur": "ابنِ بطوطہ کا سفر",
+    "es": "Los viajes de Ibn Battuta",
+    "de": "Die Reisen Ibn Battutas",
+    "id": "Perjalanan Ibnu Battutah",
+    "ru": "Путешествия Ибн Баттуты"
+   },
+   "desc": {
+    "ar": "يخرج الرحالة المغربي ابن بطوطة من طنجة حاجًّا سنة 1325 ويواصل الترحال قرابة ثلاثين عامًا، في جزيرة العرب وشرق أفريقيا والأناضول وآسيا الوسطى والهند وجزر المالديف والصين، ثم الأندلس ومالي. وتسجّل «رحلته» العالم الإسلامي في عصره.",
+    "en": "The Moroccan traveller Ibn Battuta sets out from Tangier for the Hajj in 1325 and keeps going for almost thirty years, through Arabia, East Africa, Anatolia, Central Asia, India, the Maldives and China, then Al-Andalus and Mali. His Rihla records the Islamic world of his time.",
+    "fr": "Le voyageur marocain Ibn Battûta part de Tanger pour le pèlerinage en 1325 et voyage près de trente ans : Arabie, Afrique de l’Est, Anatolie, Asie centrale, Inde, Maldives et Chine, puis al-Andalus et le Mali. Sa Rihla décrit le monde musulman de son temps.",
+    "tr": "Faslı seyyah İbn Battuta 1325’te hac için Tanca’dan yola çıkar ve neredeyse otuz yıl boyunca Arabistan, Doğu Afrika, Anadolu, Orta Asya, Hindistan, Maldivler ve Çin’i, ardından Endülüs’ü ve Mali’yi dolaşır. Seyahatnamesi çağının İslam dünyasını anlatır.",
+    "fa": "جهانگرد مراکشی ابن بطوطه در ۱۳۲۵ برای حج از طنجه بیرون می‌رود و نزدیک به سی سال در عربستان، شرق آفریقا، آناتولی، آسیای میانه، هند، مالدیو و چین و سپس اندلس و مالی سفر می‌کند. «رحله»اش جهان اسلام روزگارش را ثبت می‌کند.",
+    "ur": "مراکش کا سیاح ابنِ بطوطہ 1325 میں حج کے لیے طنجہ سے نکلتا ہے اور تقریباً تیس سال تک عرب، مشرقی افریقہ، اناطولیہ، وسطی ایشیا، ہندوستان، مالدیپ اور چین، پھر اندلس اور مالی کا سفر کرتا ہے۔ اس کا «رحلہ» اپنے دور کی اسلامی دنیا کا احوال ہے۔",
+    "es": "El viajero marroquí Ibn Battuta sale de Tánger hacia La Meca en 1325 y sigue viajando casi treinta años por Arabia, África oriental, Anatolia, Asia central, la India, las Maldivas y China, y después al-Ándalus y Malí. Su Rihla retrata el mundo islámico de su tiempo.",
+    "de": "Der marokkanische Reisende Ibn Battuta bricht 1325 von Tanger zur Pilgerfahrt auf und reist fast dreißig Jahre weiter, durch Arabien, Ostafrika, Anatolien, Zentralasien, Indien, die Malediven und China, dann al-Andalus und Mali. Seine Rihla schildert die islamische Welt seiner Zeit.",
+    "id": "Pengelana Maroko Ibnu Battutah berangkat dari Tanger untuk berhaji pada 1325 dan terus berkelana hampir tiga puluh tahun, melalui Arabia, Afrika Timur, Anatolia, Asia Tengah, India, Maladewa, dan Tiongkok, lalu al-Andalus dan Mali. Rihla-nya merekam dunia Islam di zamannya.",
+    "ru": "Марокканский путешественник Ибн Баттута выходит из Танжера в хадж в 1325 году и странствует почти тридцать лет — по Аравии, Восточной Африке, Анатолии, Средней Азии, Индии, Мальдивам и Китаю, а затем по аль-Андалусу и Мали. Его «Рихла» запечатлела исламский мир его времени."
+   },
+   "stops": [
+    {
+     "year": 1325,
+     "lat": 35.77,
+     "lng": -5.8,
+     "name": {
+      "ar": "طنجة",
+      "en": "Tangier",
+      "fr": "Tanger",
+      "tr": "Tanca",
+      "fa": "طنجه",
+      "ur": "طنجہ",
+      "es": "Tánger",
+      "de": "Tanger",
+      "id": "Tanger",
+      "ru": "Танжер"
+     }
+    },
+    {
+     "year": 1326,
+     "lat": 31.2,
+     "lng": 29.92,
+     "city": "alexandria"
+    },
+    {
+     "year": 1326,
+     "lat": 30.05,
+     "lng": 31.25,
+     "city": "cairo"
+    },
+    {
+     "year": 1326,
+     "lat": 33.51,
+     "lng": 36.29,
+     "city": "damascus"
+    },
+    {
+     "year": 1326,
+     "lat": 24.47,
+     "lng": 39.61,
+     "city": "medina"
+    },
+    {
+     "year": 1326,
+     "lat": 21.42,
+     "lng": 39.83,
+     "city": "mecca"
+    },
+    {
+     "year": 1327,
+     "lat": 33.31,
+     "lng": 44.36,
+     "city": "baghdad"
+    },
+    {
+     "year": 1327,
+     "lat": 38.08,
+     "lng": 46.29,
+     "name": {
+      "ar": "تبريز",
+      "en": "Tabriz",
+      "fr": "Tabriz",
+      "tr": "Tebriz",
+      "fa": "تبریز",
+      "ur": "تبریز",
+      "es": "Tabriz",
+      "de": "Täbris",
+      "id": "Tabriz",
+      "ru": "Тебриз"
+     }
+    },
+    {
+     "year": 1328,
+     "lat": 21.42,
+     "lng": 39.83,
+     "city": "mecca"
+    },
+    {
+     "year": 1330,
+     "lat": 12.8,
+     "lng": 45.03,
+     "city": "aden"
+    },
+    {
+     "year": 1331,
+     "lat": 11.9,
+     "lng": 52.0
+    },
+    {
+     "year": 1331,
+     "lat": 6.0,
+     "lng": 50.0
+    },
+    {
+     "year": 1331,
+     "lat": 2.05,
+     "lng": 45.32,
+     "city": "mogadishu"
+    },
+    {
+     "year": 1331,
+     "lat": -8.96,
+     "lng": 39.51,
+     "city": "kilwa"
+    },
+    {
+     "year": 1332,
+     "lat": 13.0,
+     "lng": 55.0
+    },
+    {
+     "year": 1332,
+     "lat": 22.6,
+     "lng": 60.0
+    },
+    {
+     "year": 1332,
+     "lat": 27.1,
+     "lng": 56.45,
+     "city": "hormuz"
+    },
+    {
+     "year": 1332,
+     "lat": 37.87,
+     "lng": 32.48,
+     "name": {
+      "ar": "قونية",
+      "en": "Konya",
+      "fr": "Konya",
+      "tr": "Konya",
+      "fa": "قونیه",
+      "ur": "قونیہ",
+      "es": "Konya",
+      "de": "Konya",
+      "id": "Konya",
+      "ru": "Конья"
+     }
+    },
+    {
+     "year": 1333,
+     "lat": 41.01,
+     "lng": 28.95,
+     "city": "constantinople"
+    },
+    {
+     "year": 1333,
+     "lat": 39.77,
+     "lng": 64.42,
+     "city": "bukhara"
+    },
+    {
+     "year": 1334,
+     "lat": 28.61,
+     "lng": 77.21,
+     "city": "delhi"
+    },
+    {
+     "year": 1342,
+     "lat": 11.25,
+     "lng": 75.78,
+     "city": "calicut"
+    },
+    {
+     "year": 1343,
+     "lat": 4.17,
+     "lng": 73.5,
+     "name": {
+      "ar": "جزر المالديف",
+      "en": "Maldives",
+      "fr": "Maldives",
+      "tr": "Maldivler",
+      "fa": "مالدیو",
+      "ur": "مالدیپ",
+      "es": "Maldivas",
+      "de": "Malediven",
+      "id": "Maladewa",
+      "ru": "Мальдивы"
+     }
+    },
+    {
+     "year": 1344,
+     "lat": 6.81,
+     "lng": 80.5,
+     "name": {
+      "ar": "سرنديب",
+      "en": "Ceylon",
+      "fr": "Ceylan",
+      "tr": "Seylan",
+      "fa": "سراندیب",
+      "ur": "سراندیپ",
+      "es": "Ceilán",
+      "de": "Ceylon",
+      "id": "Sailan",
+      "ru": "Цейлон"
+     }
+    },
+    {
+     "year": 1345,
+     "lat": 22.35,
+     "lng": 91.8,
+     "name": {
+      "ar": "البنغال",
+      "en": "Bengal",
+      "fr": "Bengale",
+      "tr": "Bengal",
+      "fa": "بنگال",
+      "ur": "بنگال",
+      "es": "Bengala",
+      "de": "Bengalen",
+      "id": "Benggala",
+      "ru": "Бенгалия"
+     }
+    },
+    {
+     "year": 1345,
+     "lat": 5.1,
+     "lng": 97.3,
+     "name": {
+      "ar": "سومطرة",
+      "en": "Sumatra",
+      "fr": "Sumatra",
+      "tr": "Sumatra",
+      "fa": "سوماترا",
+      "ur": "سماٹرا",
+      "es": "Sumatra",
+      "de": "Sumatra",
+      "id": "Sumatra",
+      "ru": "Суматра"
+     }
+    },
+    {
+     "year": 1345,
+     "lat": 1.2,
+     "lng": 104.3
+    },
+    {
+     "year": 1345,
+     "lat": 10.5,
+     "lng": 109.8
+    },
+    {
+     "year": 1345,
+     "lat": 24.9,
+     "lng": 118.6,
+     "city": "quanzhou"
+    },
+    {
+     "year": 1346,
+     "lat": 10.5,
+     "lng": 109.8
+    },
+    {
+     "year": 1346,
+     "lat": 1.2,
+     "lng": 104.3
+    },
+    {
+     "year": 1346,
+     "lat": 5.8,
+     "lng": 95.0
+    },
+    {
+     "year": 1347,
+     "lat": 11.25,
+     "lng": 75.78,
+     "city": "calicut"
+    },
+    {
+     "year": 1347,
+     "lat": 22.6,
+     "lng": 60.0
+    },
+    {
+     "year": 1347,
+     "lat": 27.1,
+     "lng": 56.45,
+     "city": "hormuz"
+    },
+    {
+     "year": 1348,
+     "lat": 33.31,
+     "lng": 44.36,
+     "city": "baghdad"
+    },
+    {
+     "year": 1348,
+     "lat": 33.51,
+     "lng": 36.29,
+     "city": "damascus"
+    },
+    {
+     "year": 1348,
+     "lat": 21.42,
+     "lng": 39.83,
+     "city": "mecca"
+    },
+    {
+     "year": 1349,
+     "lat": 30.05,
+     "lng": 31.25,
+     "city": "cairo"
+    },
+    {
+     "year": 1349,
+     "lat": 34.06,
+     "lng": -5.0,
+     "city": "fez"
+    },
+    {
+     "year": 1350,
+     "lat": 37.18,
+     "lng": -3.6,
+     "name": {
+      "ar": "غرناطة",
+      "en": "Granada",
+      "fr": "Grenade",
+      "tr": "Gırnata",
+      "fa": "غرناطه",
+      "ur": "غرناطہ",
+      "es": "Granada",
+      "de": "Granada",
+      "id": "Granada",
+      "ru": "Гранада"
+     }
+    },
+    {
+     "year": 1352,
+     "lat": 31.28,
+     "lng": -4.27,
+     "city": "sijilmasa"
+    },
+    {
+     "year": 1352,
+     "lat": 11.38,
+     "lng": -8.38,
+     "name": {
+      "ar": "مالي (نياني)",
+      "en": "Mali (Niani)",
+      "fr": "Mali (Niani)",
+      "tr": "Mali (Niani)",
+      "fa": "مالی (نیانی)",
+      "ur": "مالی (نیانی)",
+      "es": "Malí (Niani)",
+      "de": "Mali (Niani)",
+      "id": "Mali (Niani)",
+      "ru": "Мали (Ниани)"
+     }
+    },
+    {
+     "year": 1353,
+     "lat": 16.77,
+     "lng": -3.0,
+     "city": "timbuktu"
+    },
+    {
+     "year": 1354,
+     "lat": 34.06,
+     "lng": -5.0,
+     "city": "fez"
+    }
+   ]
+  },
+  {
+   "id": "zhenghe-voyages",
+   "kind": "journey",
+   "start": 1405,
+   "end": 1433,
+   "wiki": "Ming treasure voyages",
+   "name": {
+    "ar": "رحلات تشنغ خه",
+    "en": "Voyages of Zheng He",
+    "fr": "Les voyages de Zheng He",
+    "tr": "Zheng He’nin seferleri",
+    "fa": "سفرهای ژنگ هه",
+    "ur": "ژینگ ہے کے سفر",
+    "es": "Los viajes de Zheng He",
+    "de": "Die Fahrten Zheng Hes",
+    "id": "Pelayaran Cheng Ho",
+    "ru": "Плавания Чжэн Хэ"
+   },
+   "desc": {
+    "ar": "بين 1405 و1433 يقود أمير البحر تشنغ خه في عهد أسرة مينغ سبعة أساطيل كبرى من نانجينغ عبر المحيط الهندي إلى الهند وهرمز وجزيرة العرب وشرق أفريقيا، ويُرجَّح أنه مات قرب قاليقوط في الرحلة الأخيرة.",
+    "en": "Between 1405 and 1433 the Ming admiral Zheng He leads seven great fleets from Nanjing across the Indian Ocean to India, Hormuz, Arabia and East Africa. He is thought to have died near Calicut on the last voyage.",
+    "fr": "Entre 1405 et 1433, l’amiral Ming Zheng He conduit sept grandes flottes de Nankin à travers l’océan Indien jusqu’en Inde, à Ormuz, en Arabie et en Afrique de l’Est. Il serait mort près de Calicut lors du dernier voyage.",
+    "tr": "1405 ile 1433 arasında Ming amirali Zheng He Nanjing’den yedi büyük filoyu Hint Okyanusu üzerinden Hindistan’a, Hürmüz’e, Arabistan’a ve Doğu Afrika’ya götürür. Son seferde Kalikut yakınlarında öldüğü sanılır.",
+    "fa": "میان ۱۴۰۵ و ۱۴۳۳ دریاسالار مینگ، ژنگ هه، هفت ناوگان بزرگ را از نانجینگ از اقیانوس هند به هند، هرمز، عربستان و شرق آفریقا می‌برد. گمان می‌رود در آخرین سفر نزدیک کالیکوت درگذشت.",
+    "ur": "1405 سے 1433 کے درمیان منگ امیرالبحر ژینگ ہے سات بڑے بیڑوں کو نانجنگ سے بحرِ ہند کے پار ہندوستان، ہرمز، عرب اور مشرقی افریقہ لے جاتا ہے۔ خیال ہے کہ وہ آخری سفر میں کالی کٹ کے قریب فوت ہوا۔",
+    "es": "Entre 1405 y 1433 el almirante Ming Zheng He dirige siete grandes flotas desde Nankín por el océano Índico hasta la India, Ormuz, Arabia y África oriental. Se cree que murió cerca de Calicut en el último viaje.",
+    "de": "Zwischen 1405 und 1433 führt der Ming-Admiral Zheng He sieben große Flotten von Nanjing über den Indischen Ozean nach Indien, Hormus, Arabien und Ostafrika. Er starb vermutlich auf der letzten Fahrt nahe Kalikut.",
+    "id": "Antara 1405 dan 1433 laksamana Ming Cheng Ho memimpin tujuh armada besar dari Nanjing menyeberangi Samudra Hindia ke India, Hormuz, Arabia, dan Afrika Timur. Ia diduga wafat dekat Kalikut dalam pelayaran terakhir.",
+    "ru": "С 1405 по 1433 год минский адмирал Чжэн Хэ водит семь больших флотов из Нанкина через Индийский океан в Индию, Ормуз, Аравию и Восточную Африку. Считается, что он умер близ Каликута в последнем плавании."
+   },
+   "stops": [
+    {
+     "year": 1405,
+     "lat": 32.06,
+     "lng": 118.79,
+     "name": {
+      "ar": "نانجينغ",
+      "en": "Nanjing",
+      "fr": "Nankin",
+      "tr": "Nankin",
+      "fa": "نانجینگ",
+      "ur": "نانجنگ",
+      "es": "Nankín",
+      "de": "Nanjing",
+      "id": "Nanjing",
+      "ru": "Нанкин"
+     }
+    },
+    {
+     "year": 1405,
+     "lat": 31.3,
+     "lng": 122.2
+    },
+    {
+     "year": 1405,
+     "lat": 23.0,
+     "lng": 117.8
+    },
+    {
+     "year": 1405,
+     "lat": 13.8,
+     "lng": 109.4,
+     "name": {
+      "ar": "تشامبا",
+      "en": "Champa",
+      "fr": "Champa",
+      "tr": "Çampa",
+      "fa": "چمپا",
+      "ur": "چمپا",
+      "es": "Champa",
+      "de": "Champa",
+      "id": "Champa",
+      "ru": "Тямпа"
+     }
+    },
+    {
+     "year": 1405,
+     "lat": 1.2,
+     "lng": 104.2
+    },
+    {
+     "year": 1405,
+     "lat": 2.2,
+     "lng": 102.24,
+     "city": "malacca"
+    },
+    {
+     "year": 1406,
+     "lat": 5.8,
+     "lng": 95.0
+    },
+    {
+     "year": 1406,
+     "lat": 5.6,
+     "lng": 80.6
+    },
+    {
+     "year": 1406,
+     "lat": 7.6,
+     "lng": 77.0
+    },
+    {
+     "year": 1407,
+     "lat": 11.25,
+     "lng": 75.78,
+     "city": "calicut"
+    },
+    {
+     "year": 1414,
+     "lat": 22.6,
+     "lng": 60.0
+    },
+    {
+     "year": 1414,
+     "lat": 25.6,
+     "lng": 57.4
+    },
+    {
+     "year": 1414,
+     "lat": 27.1,
+     "lng": 56.45,
+     "city": "hormuz"
+    },
+    {
+     "year": 1417,
+     "lat": 22.6,
+     "lng": 60.0
+    },
+    {
+     "year": 1417,
+     "lat": 14.5,
+     "lng": 52.0
+    },
+    {
+     "year": 1417,
+     "lat": 12.8,
+     "lng": 45.03,
+     "city": "aden"
+    },
+    {
+     "year": 1417,
+     "lat": 11.9,
+     "lng": 52.0
+    },
+    {
+     "year": 1417,
+     "lat": 6.0,
+     "lng": 50.0
+    },
+    {
+     "year": 1417,
+     "lat": 2.05,
+     "lng": 45.32,
+     "city": "mogadishu"
+    },
+    {
+     "year": 1418,
+     "lat": -3.22,
+     "lng": 40.12,
+     "name": {
+      "ar": "ماليندي",
+      "en": "Malindi",
+      "fr": "Malindi",
+      "tr": "Malindi",
+      "fa": "مالیندی",
+      "ur": "مالندی",
+      "es": "Malindi",
+      "de": "Malindi",
+      "id": "Malindi",
+      "ru": "Малинди"
+     }
+    },
+    {
+     "year": 1433,
+     "lat": 11.25,
+     "lng": 75.78,
+     "city": "calicut"
+    }
+   ]
+  },
+  {
+   "id": "magellan-voyage",
+   "kind": "journey",
+   "start": 1519,
+   "end": 1522,
+   "wiki": "Magellan expedition",
+   "name": {
+    "ar": "رحلة ماجلان وإلكانو",
+    "en": "Magellan–Elcano voyage",
+    "fr": "Le voyage de Magellan et Elcano",
+    "tr": "Macellan–Elcano seferi",
+    "fa": "سفر ماژلان و الکانو",
+    "ur": "میگیلن اور ایلکانو کا سفر",
+    "es": "El viaje de Magallanes y Elcano",
+    "de": "Die Fahrt von Magellan und Elcano",
+    "id": "Pelayaran Magellan–Elcano",
+    "ru": "Плавание Магеллана и Элькано"
+   },
+   "desc": {
+    "ar": "يبحر فرديناند ماجلان غربًا لحساب إسبانيا بخمس سفن، ويكتشف المضيق عند طرف أمريكا الجنوبية ويعبر المحيط الهادئ. ويُقتل في ماكتان سنة 1521، فيعود خوان سيباستيان إلكانو بآخر سفينة، «فيكتوريا»، سنة 1522 في أول رحلة حول العالم.",
+    "en": "Ferdinand Magellan sails west for Spain with five ships, finds the strait at the tip of South America and crosses the Pacific. He is killed at Mactan in 1521; Juan Sebastián Elcano brings the last ship, the Victoria, home in 1522, the first voyage round the world.",
+    "fr": "Fernand de Magellan part vers l’ouest pour l’Espagne avec cinq navires, découvre le détroit à la pointe de l’Amérique du Sud et traverse le Pacifique. Tué à Mactan en 1521, il laisse Juan Sebastián Elcano ramener le dernier navire, la Victoria, en 1522 : le premier tour du monde.",
+    "tr": "Ferdinand Macellan İspanya adına beş gemiyle batıya açılır, Güney Amerika’nın ucundaki boğazı bulur ve Büyük Okyanus’u geçer. 1521’de Mactan’da öldürülür; Juan Sebastián Elcano son gemi Victoria’yı 1522’de geri getirir: dünyanın çevresindeki ilk yolculuk.",
+    "fa": "فردیناند ماژلان با پنج کشتی برای اسپانیا به سوی غرب می‌رود، تنگهٔ نوک آمریکای جنوبی را می‌یابد و از اقیانوس آرام می‌گذرد. او در ۱۵۲۱ در ماکتان کشته می‌شود و خوان سباستیان الکانو آخرین کشتی، ویکتوریا، را در ۱۵۲۲ بازمی‌گرداند: نخستین سفر گرد جهان.",
+    "ur": "فرڈینینڈ میگیلن پانچ جہازوں کے ساتھ اسپین کی خاطر مغرب کی طرف روانہ ہوتا ہے، جنوبی امریکہ کے سرے پر آبنائے ڈھونڈتا ہے اور بحرالکاہل پار کرتا ہے۔ وہ 1521 میں میکتان میں مارا جاتا ہے؛ خوان سیباستیان ایلکانو آخری جہاز وکٹوریا کو 1522 میں واپس لاتا ہے، جو دنیا کے گرد پہلا سفر تھا۔",
+    "es": "Fernando de Magallanes navega hacia el oeste por cuenta de España con cinco barcos, halla el estrecho del extremo de Sudamérica y cruza el Pacífico. Muere en Mactán en 1521; Juan Sebastián Elcano trae de vuelta el último barco, la Victoria, en 1522: la primera vuelta al mundo.",
+    "de": "Ferdinand Magellan segelt im Auftrag Spaniens mit fünf Schiffen nach Westen, findet die Meerenge an der Südspitze Südamerikas und überquert den Pazifik. Er fällt 1521 auf Mactan; Juan Sebastián Elcano bringt 1522 das letzte Schiff, die Victoria, heim – die erste Weltumsegelung.",
+    "id": "Ferdinand Magellan berlayar ke barat untuk Spanyol dengan lima kapal, menemukan selat di ujung Amerika Selatan, dan menyeberangi Pasifik. Ia tewas di Mactan pada 1521; Juan Sebastián Elcano membawa pulang kapal terakhir, Victoria, pada 1522, pelayaran keliling dunia yang pertama.",
+    "ru": "Фернан Магеллан по поручению Испании плывёт на запад с пятью кораблями, находит пролив у южной оконечности Южной Америки и пересекает Тихий океан. Он гибнет на Мактане в 1521 году; Хуан Себастьян Элькано в 1522 году приводит домой последний корабль, «Викторию», — первое кругосветное плавание."
+   },
+   "stops": [
+    {
+     "year": 1519,
+     "lat": 36.78,
+     "lng": -6.35,
+     "name": {
+      "ar": "سانلوكار دي باراميدا",
+      "en": "Sanlúcar de Barrameda",
+      "fr": "Sanlúcar de Barrameda",
+      "tr": "Sanlúcar de Barrameda",
+      "fa": "سانلوکار د بارامدا",
+      "ur": "سانلوکار دے بارامیدا",
+      "es": "Sanlúcar de Barrameda",
+      "de": "Sanlúcar de Barrameda",
+      "id": "Sanlúcar de Barrameda",
+      "ru": "Санлукар-де-Баррамеда"
+     }
+    },
+    {
+     "year": 1519,
+     "lat": 28.1,
+     "lng": -15.4,
+     "name": {
+      "ar": "جزر الكناري",
+      "en": "Canary Islands",
+      "fr": "Îles Canaries",
+      "tr": "Kanarya Adaları",
+      "fa": "جزایر قناری",
+      "ur": "جزائر کناری",
+      "es": "Islas Canarias",
+      "de": "Kanarische Inseln",
+      "id": "Kepulauan Canaria",
+      "ru": "Канарские острова"
+     }
+    },
+    {
+     "year": 1519,
+     "lat": -22.9,
+     "lng": -43.2,
+     "name": {
+      "ar": "ريو دي جانيرو",
+      "en": "Rio de Janeiro",
+      "fr": "Rio de Janeiro",
+      "tr": "Rio de Janeiro",
+      "fa": "ریو دو ژانیرو",
+      "ur": "ریو دی جنیرو",
+      "es": "Río de Janeiro",
+      "de": "Rio de Janeiro",
+      "id": "Rio de Janeiro",
+      "ru": "Рио-де-Жанейро"
+     }
+    },
+    {
+     "year": 1520,
+     "lat": -49.3,
+     "lng": -67.7,
+     "name": {
+      "ar": "سان خوليان",
+      "en": "San Julián",
+      "fr": "San Julián",
+      "tr": "San Julián",
+      "fa": "سان خولیان",
+      "ur": "سان ہولیان",
+      "es": "San Julián",
+      "de": "San Julián",
+      "id": "San Julián",
+      "ru": "Сан-Хулиан"
+     }
+    },
+    {
+     "year": 1520,
+     "lat": -53.5,
+     "lng": -70.9,
+     "name": {
+      "ar": "مضيق ماجلان",
+      "en": "Strait of Magellan",
+      "fr": "Détroit de Magellan",
+      "tr": "Macellan Boğazı",
+      "fa": "تنگهٔ ماژلان",
+      "ur": "آبنائے میگیلن",
+      "es": "Estrecho de Magallanes",
+      "de": "Magellanstraße",
+      "id": "Selat Magellan",
+      "ru": "Магелланов пролив"
+     }
+    },
+    {
+     "year": 1520,
+     "lat": -35.0,
+     "lng": -80.0
+    },
+    {
+     "year": 1521,
+     "lat": 13.44,
+     "lng": 144.79,
+     "name": {
+      "ar": "غوام",
+      "en": "Guam",
+      "fr": "Guam",
+      "tr": "Guam",
+      "fa": "گوام",
+      "ur": "گوام",
+      "es": "Guam",
+      "de": "Guam",
+      "id": "Guam",
+      "ru": "Гуам"
+     }
+    },
+    {
+     "year": 1521,
+     "lat": 10.3,
+     "lng": 123.95,
+     "name": {
+      "ar": "ماكتان (سيبو)",
+      "en": "Mactan (Cebu)",
+      "fr": "Mactan (Cebu)",
+      "tr": "Mactan (Cebu)",
+      "fa": "ماکتان (سبو)",
+      "ur": "میکتان (سیبو)",
+      "es": "Mactán (Cebú)",
+      "de": "Mactan (Cebu)",
+      "id": "Mactan (Cebu)",
+      "ru": "Мактан (Себу)"
+     }
+    },
+    {
+     "year": 1521,
+     "lat": 0.68,
+     "lng": 127.4,
+     "name": {
+      "ar": "تيدوري (جزر الملوك)",
+      "en": "Tidore (Moluccas)",
+      "fr": "Tidore (Moluques)",
+      "tr": "Tidore (Maluku)",
+      "fa": "تیدوره (مولوکا)",
+      "ur": "تیدورے (مولکاس)",
+      "es": "Tidore (Molucas)",
+      "de": "Tidore (Molukken)",
+      "id": "Tidore (Maluku)",
+      "ru": "Тидоре (Молуккские острова)"
+     }
+    },
+    {
+     "year": 1522,
+     "lat": -5.0,
+     "lng": 127.5
+    },
+    {
+     "year": 1522,
+     "lat": -10.2,
+     "lng": 123.6,
+     "name": {
+      "ar": "تيمور",
+      "en": "Timor",
+      "fr": "Timor",
+      "tr": "Timor",
+      "fa": "تیمور",
+      "ur": "تیمور",
+      "es": "Timor",
+      "de": "Timor",
+      "id": "Timor",
+      "ru": "Тимор"
+     }
+    },
+    {
+     "year": 1522,
+     "lat": -35.0,
+     "lng": 20.0,
+     "name": {
+      "ar": "رأس الرجاء الصالح",
+      "en": "Cape of Good Hope",
+      "fr": "Cap de Bonne-Espérance",
+      "tr": "Ümit Burnu",
+      "fa": "دماغهٔ امید نیک",
+      "ur": "راس امید",
+      "es": "Cabo de Buena Esperanza",
+      "de": "Kap der Guten Hoffnung",
+      "id": "Tanjung Harapan",
+      "ru": "Мыс Доброй Надежды"
+     }
+    },
+    {
+     "year": 1522,
+     "lat": 14.9,
+     "lng": -23.5,
+     "name": {
+      "ar": "الرأس الأخضر",
+      "en": "Cape Verde",
+      "fr": "Cap-Vert",
+      "tr": "Yeşil Burun Adaları",
+      "fa": "کیپ ورد",
+      "ur": "کیپ وردے",
+      "es": "Cabo Verde",
+      "de": "Kap Verde",
+      "id": "Tanjung Verde",
+      "ru": "Зелёный Мыс"
+     }
+    },
+    {
+     "year": 1522,
+     "lat": 36.78,
+     "lng": -6.35,
+     "name": {
+      "ar": "سانلوكار دي باراميدا",
+      "en": "Sanlúcar de Barrameda",
+      "fr": "Sanlúcar de Barrameda",
+      "tr": "Sanlúcar de Barrameda",
+      "fa": "سانلوکار د بارامدا",
+      "ur": "سانلوکار دے بارامیدا",
+      "es": "Sanlúcar de Barrameda",
+      "de": "Sanlúcar de Barrameda",
+      "id": "Sanlúcar de Barrameda",
+      "ru": "Санлукар-де-Баррамеда"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonaparte-egypt",
+   "kind": "campaign",
+   "start": 1798,
+   "end": 1799,
+   "wiki": "French invasion of Egypt and Syria",
+   "name": {
+    "ar": "الحملة الفرنسية على مصر والشام",
+    "en": "Bonaparte in Egypt and Syria",
+    "fr": "L’expédition d’Égypte",
+    "tr": "Napolyon’un Mısır ve Suriye seferi",
+    "fa": "لشکرکشی ناپلئون به مصر و شام",
+    "ur": "نپولین کی مصر و شام پر یلغار",
+    "es": "Bonaparte en Egipto y Siria",
+    "de": "Bonaparte in Ägypten und Syrien",
+    "id": "Bonaparte di Mesir dan Suriah",
+    "ru": "Бонапарт в Египте и Сирии"
+   },
+   "desc": {
+    "ar": "يغزو الجنرال بونابرت مصر ويهزم المماليك في معركة الأهرام ويدخل القاهرة، لكن نلسون يدمّر أسطوله في أبي قير. ويفشل زحفه على الشام عند أسوار عكا، فيتسلل عائدًا إلى فرنسا سنة 1799. ومهّد العلماء الذين رافقوه لعلم المصريات الحديث.",
+    "en": "General Bonaparte invades Egypt, defeats the Mamluks at the Battle of the Pyramids and enters Cairo, but Nelson destroys his fleet at Abu Qir. His march into Syria fails before Acre, and in 1799 he slips back to France. The scholars who came with him laid the ground for modern Egyptology.",
+    "fr": "Le général Bonaparte envahit l’Égypte, bat les Mamelouks à la bataille des Pyramides et entre au Caire, mais Nelson détruit sa flotte à Aboukir. Sa marche en Syrie échoue devant Acre et, en 1799, il regagne discrètement la France. Les savants venus avec lui posèrent les bases de l’égyptologie moderne.",
+    "tr": "General Bonapart Mısır’ı işgal eder, Piramitler Muharebesi’nde Memlükleri yener ve Kahire’ye girer, ama Nelson donanmasını Ebukır’da yok eder. Suriye seferi Akka önünde başarısız olur ve 1799’da gizlice Fransa’ya döner. Yanındaki bilginler modern Mısırbilimin temelini attı.",
+    "fa": "ژنرال بناپارت به مصر یورش می‌برد، ممالیک را در نبرد اهرام شکست می‌دهد و به قاهره درمی‌آید، اما نلسون ناوگانش را در ابوقیر نابود می‌کند. لشکرکشی‌اش به شام پشت باروی عکا ناکام می‌ماند و در ۱۷۹۹ پنهانی به فرانسه بازمی‌گردد. دانشمندان همراهش پایهٔ مصرشناسی نو را نهادند.",
+    "ur": "جنرل بوناپارٹ مصر پر حملہ کر کے جنگِ اہرام میں مملوکوں کو شکست دیتا اور قاہرہ میں داخل ہوتا ہے، مگر نیلسن ابو قیر میں اس کا بیڑا تباہ کر دیتا ہے۔ شام پر اس کی یلغار عکا کے سامنے ناکام ہوتی ہے اور 1799 میں وہ چپکے سے فرانس لوٹ جاتا ہے۔ اس کے ساتھ آنے والے علما نے جدید مصریات کی بنیاد رکھی۔",
+    "es": "El general Bonaparte invade Egipto, vence a los mamelucos en la batalla de las Pirámides y entra en El Cairo, pero Nelson destruye su flota en Abukir. Su marcha sobre Siria fracasa ante Acre y en 1799 regresa a escondidas a Francia. Los sabios que lo acompañaron sentaron las bases de la egiptología moderna.",
+    "de": "General Bonaparte fällt in Ägypten ein, schlägt die Mamluken in der Schlacht bei den Pyramiden und zieht in Kairo ein, doch Nelson vernichtet seine Flotte bei Abukir. Sein Zug nach Syrien scheitert vor Akkon, und 1799 kehrt er heimlich nach Frankreich zurück. Die Gelehrten in seinem Gefolge legten den Grund der modernen Ägyptologie.",
+    "id": "Jenderal Bonaparte menyerbu Mesir, mengalahkan Mamluk dalam Pertempuran Piramida, dan memasuki Kairo, tetapi Nelson menghancurkan armadanya di Abu Qir. Gerak majunya ke Suriah gagal di depan Akko, dan pada 1799 ia diam-diam kembali ke Prancis. Para ilmuwan yang ikut bersamanya meletakkan dasar Egiptologi modern.",
+    "ru": "Генерал Бонапарт вторгается в Египет, разбивает мамлюков в битве у пирамид и вступает в Каир, но Нельсон уничтожает его флот при Абукире. Поход в Сирию проваливается под Акрой, и в 1799 году он тайно возвращается во Францию. Учёные, сопровождавшие его, заложили основы современной египтологии."
+   },
+   "stops": [
+    {
+     "year": 1798,
+     "lat": 43.12,
+     "lng": 5.93,
+     "name": {
+      "ar": "طولون",
+      "en": "Toulon",
+      "fr": "Toulon",
+      "tr": "Toulon",
+      "fa": "تولون",
+      "ur": "طولون",
+      "es": "Tolón",
+      "de": "Toulon",
+      "id": "Toulon",
+      "ru": "Тулон"
+     }
+    },
+    {
+     "year": 1798,
+     "lat": 40.0,
+     "lng": 7.9
+    },
+    {
+     "year": 1798,
+     "lat": 37.8,
+     "lng": 11.6
+    },
+    {
+     "year": 1798,
+     "lat": 35.9,
+     "lng": 14.51,
+     "name": {
+      "ar": "مالطة",
+      "en": "Malta",
+      "fr": "Malte",
+      "tr": "Malta",
+      "fa": "مالت",
+      "ur": "مالٹا",
+      "es": "Malta",
+      "de": "Malta",
+      "id": "Malta",
+      "ru": "Мальта"
+     }
+    },
+    {
+     "year": 1798,
+     "lat": 31.2,
+     "lng": 29.92,
+     "city": "alexandria"
+    },
+    {
+     "year": 1798,
+     "lat": 30.07,
+     "lng": 31.2,
+     "name": {
+      "ar": "إمبابة (معركة الأهرام)",
+      "en": "Embabeh (Battle of the Pyramids)",
+      "fr": "Embabeh (bataille des Pyramides)",
+      "tr": "Embabe (Piramitler Muharebesi)",
+      "fa": "امبابه (نبرد اهرام)",
+      "ur": "امبابہ (جنگِ اہرام)",
+      "es": "Imbaba (batalla de las Pirámides)",
+      "de": "Imbaba (Schlacht bei den Pyramiden)",
+      "id": "Imbaba (Pertempuran Piramida)",
+      "ru": "Имбаба (битва у пирамид)"
+     }
+    },
+    {
+     "year": 1798,
+     "lat": 30.05,
+     "lng": 31.25,
+     "city": "cairo"
+    },
+    {
+     "year": 1799,
+     "lat": 31.13,
+     "lng": 33.8,
+     "name": {
+      "ar": "العريش",
+      "en": "El-Arish",
+      "fr": "El-Arich",
+      "tr": "El-Ariş",
+      "fa": "العریش",
+      "ur": "العریش",
+      "es": "El Arish",
+      "de": "El-Arisch",
+      "id": "El-Arish",
+      "ru": "Эль-Ариш"
+     }
+    },
+    {
+     "year": 1799,
+     "lat": 32.05,
+     "lng": 34.75,
+     "name": {
+      "ar": "يافا",
+      "en": "Jaffa",
+      "fr": "Jaffa",
+      "tr": "Yafa",
+      "fa": "یافا",
+      "ur": "یافا",
+      "es": "Jaffa",
+      "de": "Jaffa",
+      "id": "Jaffa",
+      "ru": "Яффа"
+     }
+    },
+    {
+     "year": 1799,
+     "lat": 32.92,
+     "lng": 35.07,
+     "city": "acre"
+    },
+    {
+     "year": 1799,
+     "lat": 30.05,
+     "lng": 31.25,
+     "city": "cairo"
+    },
+    {
+     "year": 1799,
+     "lat": 31.2,
+     "lng": 29.92,
+     "city": "alexandria"
+    },
+    {
+     "year": 1799,
+     "lat": 34.4,
+     "lng": 24.0
+    },
+    {
+     "year": 1799,
+     "lat": 38.0,
+     "lng": 17.0
+    },
+    {
+     "year": 1799,
+     "lat": 39.8,
+     "lng": 12.8
+    },
+    {
+     "year": 1799,
+     "lat": 42.3,
+     "lng": 9.9
+    },
+    {
+     "year": 1799,
+     "lat": 43.43,
+     "lng": 6.74,
+     "name": {
+      "ar": "فريجوس",
+      "en": "Fréjus",
+      "fr": "Fréjus",
+      "tr": "Fréjus",
+      "fa": "فرژوس",
+      "ur": "فریجوس",
+      "es": "Fréjus",
+      "de": "Fréjus",
+      "id": "Fréjus",
+      "ru": "Фрежюс"
+     }
+    }
+   ]
+  },
+  {
+   "id": "xuanzang",
+   "kind": "journey",
+   "start": 629,
+   "end": 645,
+   "wiki": "Xuanzang",
+   "name": {
+    "ar": "رحلة شوان تسانغ إلى الهند",
+    "en": "Xuanzang’s journey to India",
+    "fr": "Le voyage de Xuanzang en Inde",
+    "tr": "Xuanzang’ın Hindistan yolculuğu",
+    "fa": "سفر شوان‌زانگ به هند",
+    "ur": "شوان زانگ کا سفرِ ہند",
+    "es": "El viaje de Xuanzang a la India",
+    "de": "Xuanzangs Reise nach Indien",
+    "id": "Perjalanan Xuanzang ke India",
+    "ru": "Путешествие Сюаньцзана в Индию"
+   },
+   "desc": {
+    "ar": "يغادر الراهب الصيني شوان تسانغ مدينة تشانغآن سنة 629، رغم منع الإمبراطور، بحثًا عن الكتب البوذية في الهند. يدرس سنوات في نالاندا ويجوب الهند طولًا وعرضًا، ثم يعود سنة 645 بأكثر من 600 نص قضى بقية حياته في ترجمتها.",
+    "en": "The Chinese monk Xuanzang leaves Chang’an in 629, against the emperor’s ban, to find Buddhist scriptures in India. He studies at Nalanda for years, travels the length of India and comes home in 645 with over 600 texts, which he spends the rest of his life translating.",
+    "fr": "Le moine chinois Xuanzang quitte Chang’an en 629, malgré l’interdiction de l’empereur, pour chercher les écritures bouddhiques en Inde. Il étudie des années à Nalanda, parcourt l’Inde et rentre en 645 avec plus de 600 textes, qu’il traduit jusqu’à sa mort.",
+    "tr": "Çinli keşiş Xuanzang, imparatorun yasağına rağmen 629’da Budist metinlerini bulmak için Chang’an’dan Hindistan’a yola çıkar. Yıllarca Nalanda’da okur, Hindistan’ı baştan başa dolaşır ve 645’te 600’ü aşkın metinle döner; ömrünün geri kalanını onları çevirmekle geçirir.",
+    "fa": "راهب چینی شوان‌زانگ در ۶۲۹، با وجود منع امپراتور، برای یافتن متون بودایی از چانگ‌آن راهی هند می‌شود. سال‌ها در نالاندا درس می‌خواند، سراسر هند را می‌گردد و در ۶۴۵ با بیش از ۶۰۰ متن بازمی‌گردد و باقی عمر را به ترجمهٔ آن‌ها می‌گذراند.",
+    "ur": "چینی راہب شوان زانگ 629 میں شہنشاہ کی ممانعت کے باوجود بدھ مت کی کتابوں کی تلاش میں چانگ آن سے ہندوستان روانہ ہوتا ہے۔ وہ برسوں نالندہ میں پڑھتا ہے، پورے ہندوستان کا سفر کرتا ہے اور 645 میں 600 سے زیادہ متون لے کر لوٹتا ہے، جن کے ترجمے میں باقی عمر گزار دیتا ہے۔",
+    "es": "El monje chino Xuanzang sale de Chang'an en 629, desafiando la prohibición del emperador, en busca de escrituras budistas en la India. Estudia años en Nalanda, recorre la India de punta a punta y vuelve en 645 con más de 600 textos, que pasa el resto de su vida traduciendo.",
+    "de": "Der chinesische Mönch Xuanzang verlässt 629 gegen das Verbot des Kaisers Chang’an, um in Indien buddhistische Schriften zu suchen. Er studiert jahrelang in Nalanda, bereist ganz Indien und kehrt 645 mit über 600 Texten heim, deren Übersetzung er den Rest seines Lebens widmet.",
+    "id": "Biksu Tiongkok Xuanzang meninggalkan Chang’an pada 629, melanggar larangan kaisar, untuk mencari kitab Buddha di India. Ia belajar bertahun-tahun di Nalanda, menjelajahi seluruh India, dan pulang pada 645 membawa lebih dari 600 naskah, yang ia terjemahkan sepanjang sisa hidupnya.",
+    "ru": "Китайский монах Сюаньцзан в 629 году, вопреки запрету императора, покидает Чанъань, чтобы найти буддийские писания в Индии. Он годами учится в Наланде, проходит всю Индию и в 645 году возвращается с более чем 600 текстами, переводу которых посвящает остаток жизни."
+   },
+   "stops": [
+    {
+     "year": 629,
+     "lat": 34.26,
+     "lng": 108.94,
+     "city": "changan"
+    },
+    {
+     "year": 629,
+     "lat": 37.93,
+     "lng": 102.64,
+     "name": {
+      "ar": "ليانغتشو",
+      "en": "Liangzhou",
+      "fr": "Liangzhou",
+      "tr": "Liangzhou",
+      "fa": "لیانگ‌جو",
+      "ur": "لیانگ ژو",
+      "es": "Liangzhou",
+      "de": "Liangzhou",
+      "id": "Liangzhou",
+      "ru": "Лянчжоу"
+     }
+    },
+    {
+     "year": 630,
+     "lat": 42.85,
+     "lng": 89.53,
+     "name": {
+      "ar": "قوتشو (طرفان)",
+      "en": "Gaochang (Turfan)",
+      "fr": "Gaochang (Tourfan)",
+      "tr": "Gaochang (Turfan)",
+      "fa": "گائوچانگ (تورفان)",
+      "ur": "گاؤچانگ (ترفان)",
+      "es": "Gaochang (Turfán)",
+      "de": "Gaochang (Turfan)",
+      "id": "Gaochang (Turpan)",
+      "ru": "Гаочан (Турфан)"
+     }
+    },
+    {
+     "year": 630,
+     "lat": 41.72,
+     "lng": 82.96,
+     "name": {
+      "ar": "كوتشا",
+      "en": "Kucha",
+      "fr": "Koutcha",
+      "tr": "Kuça",
+      "fa": "کوچا",
+      "ur": "کوچا",
+      "es": "Kucha",
+      "de": "Kutscha",
+      "id": "Kucha",
+      "ru": "Куча"
+     }
+    },
+    {
+     "year": 630,
+     "lat": 42.8,
+     "lng": 75.2,
+     "name": {
+      "ar": "سوياب",
+      "en": "Suyab",
+      "fr": "Suyab",
+      "tr": "Suyab",
+      "fa": "سویاب",
+      "ur": "سویاب",
+      "es": "Suyab",
+      "de": "Suyab",
+      "id": "Suyab",
+      "ru": "Суяб"
+     }
+    },
+    {
+     "year": 630,
+     "lat": 39.65,
+     "lng": 66.96,
+     "city": "samarkand"
+    },
+    {
+     "year": 630,
+     "lat": 36.76,
+     "lng": 66.9,
+     "name": {
+      "ar": "بلخ",
+      "en": "Balkh",
+      "fr": "Balkh",
+      "tr": "Belh",
+      "fa": "بلخ",
+      "ur": "بلخ",
+      "es": "Balj",
+      "de": "Balch",
+      "id": "Balkh",
+      "ru": "Балх"
+     }
+    },
+    {
+     "year": 630,
+     "lat": 34.82,
+     "lng": 67.83,
+     "name": {
+      "ar": "باميان",
+      "en": "Bamiyan",
+      "fr": "Bâmiyân",
+      "tr": "Bamiyan",
+      "fa": "بامیان",
+      "ur": "بامیان",
+      "es": "Bamiyán",
+      "de": "Bamiyan",
+      "id": "Bamiyan",
+      "ru": "Бамиан"
+     }
+    },
+    {
+     "year": 631,
+     "lat": 34.01,
+     "lng": 71.58,
+     "name": {
+      "ar": "غندهارا (بيشاور)",
+      "en": "Gandhara (Peshawar)",
+      "fr": "Gandhara (Peshawar)",
+      "tr": "Gandhara (Peşaver)",
+      "fa": "گندارا (پیشاور)",
+      "ur": "گندھارا (پشاور)",
+      "es": "Gandhara (Peshawar)",
+      "de": "Gandhara (Peschawar)",
+      "id": "Gandhara (Peshawar)",
+      "ru": "Гандхара (Пешавар)"
+     }
+    },
+    {
+     "year": 631,
+     "lat": 34.08,
+     "lng": 74.8,
+     "name": {
+      "ar": "كشمير",
+      "en": "Kashmir",
+      "fr": "Cachemire",
+      "tr": "Keşmir",
+      "fa": "کشمیر",
+      "ur": "کشمیر",
+      "es": "Cachemira",
+      "de": "Kaschmir",
+      "id": "Kashmir",
+      "ru": "Кашмир"
+     }
+    },
+    {
+     "year": 633,
+     "lat": 25.14,
+     "lng": 85.44,
+     "name": {
+      "ar": "نالاندا",
+      "en": "Nalanda",
+      "fr": "Nâlandâ",
+      "tr": "Nalanda",
+      "fa": "نالاندا",
+      "ur": "نالندہ",
+      "es": "Nalanda",
+      "de": "Nalanda",
+      "id": "Nalanda",
+      "ru": "Наланда"
+     }
+    },
+    {
+     "year": 640,
+     "lat": 12.83,
+     "lng": 79.7,
+     "name": {
+      "ar": "كانشيبورام",
+      "en": "Kanchipuram",
+      "fr": "Kanchipuram",
+      "tr": "Kançipuram",
+      "fa": "کانچی‌پورم",
+      "ur": "کانچی پورم",
+      "es": "Kanchipuram",
+      "de": "Kanchipuram",
+      "id": "Kanchipuram",
+      "ru": "Канчипурам"
+     }
+    },
+    {
+     "year": 642,
+     "lat": 25.14,
+     "lng": 85.44,
+     "name": {
+      "ar": "العودة إلى نالاندا",
+      "en": "Back at Nalanda",
+      "fr": "Retour à Nâlandâ",
+      "tr": "Nalanda’ya dönüş",
+      "fa": "بازگشت به نالاندا",
+      "ur": "نالندہ واپسی",
+      "es": "De vuelta en Nalanda",
+      "de": "Zurück in Nalanda",
+      "id": "Kembali di Nalanda",
+      "ru": "Снова в Наланде"
+     }
+    },
+    {
+     "year": 643,
+     "lat": 27.05,
+     "lng": 79.92,
+     "name": {
+      "ar": "قنوج، بلاط هارشا",
+      "en": "Kannauj, Harsha’s court",
+      "fr": "Kannauj, cour de Harsha",
+      "tr": "Kannauj, Harşa’nın sarayı",
+      "fa": "کنوج، دربار هرشا",
+      "ur": "قنوج، ہرش کا دربار",
+      "es": "Kanauj, la corte de Harsha",
+      "de": "Kannauj, Harshas Hof",
+      "id": "Kannauj, istana Harsha",
+      "ru": "Канаудж, двор Харши"
+     }
+    },
+    {
+     "year": 643,
+     "lat": 34.0,
+     "lng": 71.5
+    },
+    {
+     "year": 644,
+     "lat": 37.2,
+     "lng": 75.2
+    },
+    {
+     "year": 644,
+     "lat": 37.11,
+     "lng": 79.93,
+     "name": {
+      "ar": "ختن",
+      "en": "Khotan",
+      "fr": "Khotan",
+      "tr": "Hotan",
+      "fa": "ختن",
+      "ur": "ختن",
+      "es": "Jotán",
+      "de": "Khotan",
+      "id": "Khotan",
+      "ru": "Хотан"
+     }
+    },
+    {
+     "year": 645,
+     "lat": 40.14,
+     "lng": 94.66,
+     "name": {
+      "ar": "دونهوانغ",
+      "en": "Dunhuang",
+      "fr": "Dunhuang",
+      "tr": "Dunhuang",
+      "fa": "دون‌هوانگ",
+      "ur": "دونہوانگ",
+      "es": "Dunhuang",
+      "de": "Dunhuang",
+      "id": "Dunhuang",
+      "ru": "Дуньхуан"
+     }
+    },
+    {
+     "year": 645,
+     "lat": 34.26,
+     "lng": 108.94,
+     "name": {
+      "ar": "العودة إلى تشانغآن",
+      "en": "Home in Chang’an",
+      "fr": "Retour à Chang’an",
+      "tr": "Chang’an’a dönüş",
+      "fa": "بازگشت به چانگ‌آن",
+      "ur": "چانگ آن واپسی",
+      "es": "De vuelta en Chang'an",
+      "de": "Wieder in Chang’an",
+      "id": "Pulang ke Chang’an",
+      "ru": "Возвращение в Чанъань"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ibnfadlan",
+   "kind": "journey",
+   "start": 921,
+   "end": 922,
+   "wiki": "Ahmad ibn Fadlan",
+   "name": {
+    "ar": "رحلة ابن فضلان",
+    "en": "Ibn Fadlan’s journey to the Volga",
+    "fr": "Le voyage d’Ibn Fadlân",
+    "tr": "İbn Fadlan’ın İtil yolculuğu",
+    "fa": "سفر ابن فضلان",
+    "ur": "ابن فضلان کا سفر",
+    "es": "El viaje de Ibn Fadlán al Volga",
+    "de": "Ibn Fadlans Reise an die Wolga",
+    "id": "Perjalanan Ibnu Fadlan ke Volga",
+    "ru": "Путешествие Ибн Фадлана на Волгу"
+   },
+   "desc": {
+    "ar": "سنة 921 يبعث الخليفة العباسي المقتدر سفارة إلى ملك بلغار الفولغا الذي طلب من يعلّم قومه الإسلام. ويدوّن كاتبها أحمد بن فضلان رحلته عبر آسيا الوسطى ووصفه للترك والروس الذين لقيهم في الطريق.",
+    "en": "In 921 the Abbasid caliph al-Muqtadir sends an embassy to the king of the Volga Bulgars, who has asked for teachers of Islam. Its secretary, Ahmad ibn Fadlan, writes an account of the journey across Central Asia and of the Turks and Rus he meets on the way.",
+    "fr": "En 921, le calife abbasside al-Muqtadir envoie une ambassade au roi des Bulgares de la Volga, qui a demandé des maîtres pour enseigner l’islam. Son secrétaire, Ahmad ibn Fadlân, raconte la traversée de l’Asie centrale et les Turcs et les Rus rencontrés en chemin.",
+    "tr": "Abbasi halifesi Muktedir 921’de, İslam’ı öğretecek kişiler isteyen İtil Bulgarları hükümdarına bir elçilik gönderir. Elçiliğin kâtibi Ahmed bin Fadlan, Orta Asya’dan geçen yolculuğu ve yolda karşılaştığı Türkleri ve Rusları anlatır.",
+    "fa": "در ۹۲۱ خلیفهٔ عباسی، مقتدر، سفارتی نزد پادشاه بلغارهای ولگا می‌فرستد که آموزگاران اسلام خواسته بود. دبیر این سفارت، احمد بن فضلان، شرح سفر از آسیای میانه و ترکان و روس‌هایی را که در راه دید می‌نویسد.",
+    "ur": "921 میں عباسی خلیفہ مقتدر وولگا کے بلغاروں کے بادشاہ کے پاس ایک سفارت بھیجتا ہے، جس نے اسلام سکھانے والے مانگے تھے۔ اس کا کاتب احمد بن فضلان وسطی ایشیا کے سفر اور راستے میں ملنے والے ترکوں اور روسیوں کا حال لکھتا ہے۔",
+    "es": "En 921 el califa abasí al-Muqtadir envía una embajada al rey de los búlgaros del Volga, que ha pedido maestros del islam. Su secretario, Ahmad ibn Fadlán, escribe un relato del viaje por Asia central y de los turcos y rus que encuentra en el camino.",
+    "de": "921 schickt der Abbasidenkalif al-Muqtadir eine Gesandtschaft zum König der Wolgabulgaren, der um Lehrer des Islam gebeten hat. Ihr Sekretär Ahmad ibn Fadlan schreibt einen Bericht über die Reise durch Zentralasien und über die Türken und Rus, denen er unterwegs begegnet.",
+    "id": "Pada 921 Khalifah Abbasiyah al-Muqtadir mengirim utusan kepada raja Bulgar Volga, yang meminta guru agama Islam. Sekretarisnya, Ahmad bin Fadlan, menulis kisah perjalanan melintasi Asia Tengah dan tentang orang Turk dan Rus yang ia temui di jalan.",
+    "ru": "В 921 году аббасидский халиф аль-Муктадир отправляет посольство к царю волжских булгар, который просил прислать учителей ислама. Секретарь посольства Ахмад ибн Фадлан описывает путь через Среднюю Азию и встреченных в дороге тюрок и русов."
+   },
+   "stops": [
+    {
+     "year": 921,
+     "lat": 33.31,
+     "lng": 44.36,
+     "city": "baghdad"
+    },
+    {
+     "year": 921,
+     "lat": 34.8,
+     "lng": 48.51,
+     "name": {
+      "ar": "همذان",
+      "en": "Hamadan",
+      "fr": "Hamadan",
+      "tr": "Hemedan",
+      "fa": "همدان",
+      "ur": "ہمدان",
+      "es": "Hamadán",
+      "de": "Hamadan",
+      "id": "Hamadan",
+      "ru": "Хамадан"
+     }
+    },
+    {
+     "year": 921,
+     "lat": 35.59,
+     "lng": 51.43,
+     "name": {
+      "ar": "الري",
+      "en": "Rayy",
+      "fr": "Ray",
+      "tr": "Rey",
+      "fa": "ری",
+      "ur": "رے",
+      "es": "Rayy",
+      "de": "Rey",
+      "id": "Rayy",
+      "ru": "Рей"
+     }
+    },
+    {
+     "year": 921,
+     "lat": 36.21,
+     "lng": 58.8,
+     "city": "nishapur"
+    },
+    {
+     "year": 921,
+     "lat": 37.66,
+     "lng": 62.19,
+     "city": "merv"
+    },
+    {
+     "year": 921,
+     "lat": 39.77,
+     "lng": 64.42,
+     "city": "bukhara"
+    },
+    {
+     "year": 921,
+     "lat": 42.33,
+     "lng": 59.15,
+     "name": {
+      "ar": "الجرجانية (خوارزم)",
+      "en": "Gurganj (Khwarazm)",
+      "fr": "Gourgandj (Khwarezm)",
+      "tr": "Gürgenç (Harezm)",
+      "fa": "گرگانج (خوارزم)",
+      "ur": "گرگانج (خوارزم)",
+      "es": "Gurganj (Jorezm)",
+      "de": "Gurgandsch (Choresmien)",
+      "id": "Gurganj (Khwarazm)",
+      "ru": "Гургандж (Хорезм)"
+     }
+    },
+    {
+     "year": 922,
+     "lat": 44.8,
+     "lng": 56.0
+    },
+    {
+     "year": 922,
+     "lat": 51.2,
+     "lng": 51.4,
+     "name": {
+      "ar": "نهر جايخ",
+      "en": "Yaik (Ural) river",
+      "fr": "Fleuve Iaïk (Oural)",
+      "tr": "Yayık (Ural) Nehri",
+      "fa": "رود یائیک (اورال)",
+      "ur": "دریائے یائک (یورال)",
+      "es": "Río Yaik (Ural)",
+      "de": "Fluss Jaik (Ural)",
+      "id": "Sungai Yaik (Ural)",
+      "ru": "Река Яик (Урал)"
+     }
+    },
+    {
+     "year": 922,
+     "lat": 54.98,
+     "lng": 49.06,
+     "city": "bulghar"
+    }
+   ]
+  },
+  {
+   "id": "mansamusa-hajj",
+   "kind": "journey",
+   "start": 1324,
+   "end": 1325,
+   "wiki": "Mansa Musa",
+   "name": {
+    "ar": "حج منسا موسى",
+    "en": "Mansa Musa’s pilgrimage",
+    "fr": "Le pèlerinage de Mansa Moussa",
+    "tr": "Mansa Musa’nın hac yolculuğu",
+    "fa": "حج منسا موسی",
+    "ur": "منسا موسیٰ کا حج",
+    "es": "La peregrinación de Mansa Musa",
+    "de": "Die Pilgerfahrt Mansa Musas",
+    "id": "Perjalanan haji Mansa Musa",
+    "ru": "Паломничество Мансы Мусы"
+   },
+   "desc": {
+    "ar": "يعبر منسا موسى ملك مالي الصحراء إلى مكة سنة 1324 في قافلة هائلة، ويُنفق في القاهرة من الذهب ما أرخص سعره فيها سنوات. ويعود بعلماء وبالمعماري الذي بنى جامع جينغيريبر في تمبكتو.",
+    "en": "Mansa Musa, king of Mali, crosses the Sahara to Mecca in 1324 with a huge caravan. He gives away so much gold in Cairo that its price there falls for years. He comes home with scholars and the architect who builds the Djinguereber mosque in Timbuktu.",
+    "fr": "Mansa Moussa, roi du Mali, traverse le Sahara jusqu’à La Mecque en 1324 avec une immense caravane. Il distribue tant d’or au Caire que son cours y baisse pendant des années. Il revient avec des savants et l’architecte de la mosquée Djingareyber de Tombouctou.",
+    "tr": "Mali kralı Mansa Musa 1324’te devasa bir kervanla Sahra’yı geçip Mekke’ye gider. Kahire’de o kadar çok altın dağıtır ki altının fiyatı orada yıllarca düşer. Âlimlerle ve Timbuktu’daki Cingereber Camii’ni yapacak mimarla döner.",
+    "fa": "منسا موسی، پادشاه مالی، در ۱۳۲۴ با کاروانی عظیم از صحرا می‌گذرد و به مکه می‌رود. در قاهره چندان زر می‌بخشد که بهای آن سال‌ها پایین می‌ماند. او با دانشمندان و معماری بازمی‌گردد که مسجد جینگربر تیمبوکتو را می‌سازد.",
+    "ur": "مالی کا بادشاہ منسا موسیٰ 1324 میں ایک بہت بڑے قافلے کے ساتھ صحرا پار کر کے مکہ جاتا ہے۔ قاہرہ میں وہ اتنا سونا بانٹتا ہے کہ برسوں وہاں اس کی قیمت گری رہتی ہے۔ وہ علما اور اس معمار کو ساتھ لاتا ہے جس نے ٹمبکٹو کی جنگریبر مسجد بنائی۔",
+    "es": "Mansa Musa, rey de Malí, cruza el Sáhara hacia La Meca en 1324 con una enorme caravana. Regala tanto oro en El Cairo que su precio allí cae durante años. Vuelve con sabios y con el arquitecto que construye la mezquita de Djinguereber en Tombuctú.",
+    "de": "Mansa Musa, König von Mali, durchquert 1324 mit einer riesigen Karawane die Sahara nach Mekka. In Kairo verschenkt er so viel Gold, dass dessen Preis dort jahrelang fällt. Er kehrt mit Gelehrten und dem Baumeister zurück, der in Timbuktu die Djinguereber-Moschee errichtet.",
+    "id": "Mansa Musa, raja Mali, menyeberangi Sahara ke Mekah pada 1324 dengan kafilah raksasa. Ia membagikan begitu banyak emas di Kairo sehingga harganya di sana jatuh selama bertahun-tahun. Ia pulang bersama para ulama dan arsitek yang membangun Masjid Djinguereber di Timbuktu.",
+    "ru": "Манса Муса, царь Мали, в 1324 году пересекает Сахару на пути в Мекку с огромным караваном. В Каире он раздаёт столько золота, что цена на него там падает на годы. Он возвращается с учёными и зодчим, построившим мечеть Джингеребер в Тимбукту."
+   },
+   "stops": [
+    {
+     "year": 1324,
+     "lat": 11.38,
+     "lng": -8.38,
+     "name": {
+      "ar": "نياني",
+      "en": "Niani",
+      "fr": "Niani",
+      "tr": "Niani",
+      "fa": "نیانی",
+      "ur": "نیانی",
+      "es": "Niani",
+      "de": "Niani",
+      "id": "Niani",
+      "ru": "Ниани"
+     }
+    },
+    {
+     "year": 1324,
+     "lat": 17.3,
+     "lng": -7.03,
+     "name": {
+      "ar": "ولاتة",
+      "en": "Walata",
+      "fr": "Oualata",
+      "tr": "Velata",
+      "fa": "ولاته",
+      "ur": "ولاتہ",
+      "es": "Walata",
+      "de": "Walata",
+      "id": "Walata",
+      "ru": "Валата"
+     }
+    },
+    {
+     "year": 1324,
+     "lat": 27.87,
+     "lng": -0.29,
+     "name": {
+      "ar": "توات",
+      "en": "Tuat",
+      "fr": "Touat",
+      "tr": "Tuat",
+      "fa": "توات",
+      "ur": "توات",
+      "es": "Tuat",
+      "de": "Tuat",
+      "id": "Tuat",
+      "ru": "Туат"
+     }
+    },
+    {
+     "year": 1324,
+     "lat": 24.96,
+     "lng": 10.17,
+     "name": {
+      "ar": "غات",
+      "en": "Ghat",
+      "fr": "Ghat",
+      "tr": "Gat",
+      "fa": "غات",
+      "ur": "غات",
+      "es": "Ghat",
+      "de": "Ghat",
+      "id": "Ghat",
+      "ru": "Гат"
+     }
+    },
+    {
+     "year": 1324,
+     "lat": 30.04,
+     "lng": 31.24,
+     "city": "cairo"
+    },
+    {
+     "year": 1324,
+     "lat": 21.42,
+     "lng": 39.83,
+     "city": "mecca"
+    },
+    {
+     "year": 1324,
+     "lat": 24.47,
+     "lng": 39.61,
+     "city": "medina"
+    },
+    {
+     "year": 1325,
+     "lat": 30.04,
+     "lng": 31.24,
+     "name": {
+      "ar": "العودة إلى القاهرة",
+      "en": "Back in Cairo",
+      "fr": "Retour au Caire",
+      "tr": "Kahire’ye dönüş",
+      "fa": "بازگشت به قاهره",
+      "ur": "قاہرہ واپسی",
+      "es": "De vuelta en El Cairo",
+      "de": "Zurück in Kairo",
+      "id": "Kembali di Kairo",
+      "ru": "Снова в Каире"
+     }
+    },
+    {
+     "year": 1325,
+     "lat": 22.0,
+     "lng": 15.0
+    },
+    {
+     "year": 1325,
+     "lat": 16.27,
+     "lng": -0.04,
+     "name": {
+      "ar": "غاو",
+      "en": "Gao",
+      "fr": "Gao",
+      "tr": "Gao",
+      "fa": "گائو",
+      "ur": "گاؤ",
+      "es": "Gao",
+      "de": "Gao",
+      "id": "Gao",
+      "ru": "Гао"
+     }
+    },
+    {
+     "year": 1325,
+     "lat": 16.77,
+     "lng": -3.0,
+     "city": "timbuktu"
+    },
+    {
+     "year": 1325,
+     "lat": 11.38,
+     "lng": -8.38,
+     "name": {
+      "ar": "العودة إلى نياني",
+      "en": "Home in Niani",
+      "fr": "Retour à Niani",
+      "tr": "Niani’ye dönüş",
+      "fa": "بازگشت به نیانی",
+      "ur": "نیانی واپسی",
+      "es": "De vuelta en Niani",
+      "de": "Wieder in Niani",
+      "id": "Pulang ke Niani",
+      "ru": "Возвращение в Ниани"
+     }
+    }
+   ]
+  },
+  {
+   "id": "genghis",
+   "kind": "campaign",
+   "start": 1206,
+   "end": 1227,
+   "wiki": "Genghis Khan",
+   "name": {
+    "ar": "حملات جنكيز خان",
+    "en": "Campaigns of Genghis Khan",
+    "fr": "Campagnes de Gengis Khan",
+    "tr": "Cengiz Han’ın seferleri",
+    "fa": "لشکرکشی‌های چنگیز خان",
+    "ur": "چنگیز خان کی مہمات",
+    "es": "Campañas de Gengis Kan",
+    "de": "Feldzüge Dschingis Khans",
+    "id": "Kampanye Jenghis Khan",
+    "ru": "Походы Чингисхана"
+   },
+   "desc": {
+    "ar": "بعد أن نُودي به جنكيز خان على نهر أونون سنة 1206، يغزو تيموجين مملكة شيا الغربية، ويأخذ عاصمة جين جونغدو سنة 1215، ثم يدمّر الدولة الخوارزمية بين سنتي 1219 و1221 من أترار إلى نهر السند. ويموت سنة 1227 وهو يحاصر شيا الغربية من جديد.",
+    "en": "Proclaimed Genghis Khan on the Onon in 1206, Temüjin attacks Western Xia, takes the Jin capital Zhongdu in 1215 and in 1219–1221 destroys the Khwarazmian Empire, from Otrar to the Indus. He dies in 1227 while besieging Western Xia again.",
+    "fr": "Proclamé Gengis Khan sur l’Onon en 1206, Temüdjin attaque les Xia occidentaux, prend Zhongdu, capitale des Jin, en 1215 et détruit en 1219–1221 l’empire du Khwarezm, d’Otrar à l’Indus. Il meurt en 1227 en assiégeant de nouveau les Xia.",
+    "tr": "1206’da Onon kıyısında Cengiz Han ilan edilen Temuçin, Batı Xia’ya saldırır, 1215’te Jin başkenti Zhongdu’yu alır ve 1219–1221’de Otrar’dan İndus’a Harezmşahlar Devleti’ni yıkar. 1227’de Batı Xia’yı yeniden kuşatırken ölür.",
+    "fa": "تموچین که در ۱۲۰۶ در کنار رود اونون چنگیز خان خوانده شد، به شیای غربی می‌تازد، در ۱۲۱۵ پایتخت جین، جونگ‌دو، را می‌گیرد و در ۱۲۱۹ تا ۱۲۲۱ دولت خوارزمشاهیان را از اترار تا سند ویران می‌کند. او در ۱۲۲۷ هنگام محاصرهٔ دوبارهٔ شیای غربی می‌میرد.",
+    "ur": "1206 میں دریائے اونون پر چنگیز خان کہلانے والا تموجن مغربی شیا پر حملہ کرتا ہے، 1215 میں جن کا دار الحکومت ژونگدو لے لیتا ہے اور 1219 سے 1221 تک اترار سے سندھ تک خوارزمی سلطنت کو تباہ کر دیتا ہے۔ وہ 1227 میں مغربی شیا کا دوبارہ محاصرہ کرتے ہوئے مر جاتا ہے۔",
+    "es": "Proclamado Gengis Kan junto al Onón en 1206, Temuyín ataca a los Xia occidentales, toma Zhongdu, capital de los Jin, en 1215 y en 1219–1221 destruye el Imperio corasmio, de Otrar al Indo. Muere en 1227 mientras asedia de nuevo a los Xia occidentales.",
+    "de": "1206 am Onon zum Dschingis Khan ausgerufen, greift Temüdschin die Westliche Xia an, nimmt 1215 die Jin-Hauptstadt Zhongdu ein und zerstört 1219–1221 das Choresm-Reich, von Otrar bis zum Indus. Er stirbt 1227 während einer erneuten Belagerung der Westlichen Xia.",
+    "id": "Dinobatkan sebagai Jenghis Khan di tepi Sungai Onon pada 1206, Temujin menyerang Xia Barat, merebut ibu kota Jin, Zhongdu, pada 1215, dan pada 1219–1221 menghancurkan Kekaisaran Khwarazmia, dari Otrar hingga Indus. Ia wafat pada 1227 saat kembali mengepung Xia Barat.",
+    "ru": "Провозглашённый Чингисханом на Ононе в 1206 году, Темучин нападает на Западное Ся, в 1215 году берёт цзиньскую столицу Чжунду, а в 1219–1221 годах уничтожает державу Хорезмшахов — от Отрара до Инда. Он умирает в 1227 году во время новой осады Западного Ся."
+   },
+   "stops": [
+    {
+     "year": 1206,
+     "lat": 48.9,
+     "lng": 110.6,
+     "name": {
+      "ar": "نهر أونون: إعلان تيموجين خانًا",
+      "en": "Onon river: Temüjin proclaimed khan",
+      "fr": "L’Onon : Temüdjin proclamé khan",
+      "tr": "Onon Nehri: Temuçin han ilan edilir",
+      "fa": "رود اونون: خان شدن تموچین",
+      "ur": "دریائے اونون: تموجن خان بنا",
+      "es": "Río Onón: Temuyín es proclamado kan",
+      "de": "Fluss Onon: Temüdschin wird zum Khan ausgerufen",
+      "id": "Sungai Onon: Temujin dinobatkan sebagai khan",
+      "ru": "Река Онон: Темучин провозглашён ханом"
+     }
+    },
+    {
+     "year": 1209,
+     "lat": 38.47,
+     "lng": 106.27,
+     "name": {
+      "ar": "شيا الغربية",
+      "en": "Western Xia",
+      "fr": "Xia occidentaux",
+      "tr": "Batı Xia",
+      "fa": "شیای غربی",
+      "ur": "مغربی شیا",
+      "es": "Xia occidental",
+      "de": "Westliche Xia",
+      "id": "Xia Barat",
+      "ru": "Западное Ся"
+     }
+    },
+    {
+     "year": 1215,
+     "lat": 39.9,
+     "lng": 116.4,
+     "name": {
+      "ar": "جونغدو (بكين)",
+      "en": "Zhongdu (Beijing)",
+      "fr": "Zhongdu (Pékin)",
+      "tr": "Zhongdu (Pekin)",
+      "fa": "جونگ‌دو (پکن)",
+      "ur": "ژونگدو (بیجنگ)",
+      "es": "Zhongdu (Pekín)",
+      "de": "Zhongdu (Peking)",
+      "id": "Zhongdu (Beijing)",
+      "ru": "Чжунду (Пекин)"
+     }
+    },
+    {
+     "year": 1218,
+     "lat": 47.2,
+     "lng": 102.8
+    },
+    {
+     "year": 1219,
+     "lat": 42.85,
+     "lng": 68.3,
+     "name": {
+      "ar": "أترار",
+      "en": "Otrar",
+      "fr": "Otrar",
+      "tr": "Otrar",
+      "fa": "اترار",
+      "ur": "اترار",
+      "es": "Otrar",
+      "de": "Otrar",
+      "id": "Otrar",
+      "ru": "Отрар"
+     }
+    },
+    {
+     "year": 1220,
+     "lat": 39.77,
+     "lng": 64.42,
+     "city": "bukhara"
+    },
+    {
+     "year": 1220,
+     "lat": 39.65,
+     "lng": 66.96,
+     "city": "samarkand"
+    },
+    {
+     "year": 1221,
+     "lat": 42.33,
+     "lng": 59.15,
+     "name": {
+      "ar": "الجرجانية",
+      "en": "Urgench",
+      "fr": "Ourguentch",
+      "tr": "Gürgenç",
+      "fa": "گرگانج",
+      "ur": "گرگانج",
+      "es": "Urgench",
+      "de": "Urgentsch",
+      "id": "Urgench",
+      "ru": "Ургенч"
+     }
+    },
+    {
+     "year": 1221,
+     "lat": 37.66,
+     "lng": 62.19,
+     "city": "merv"
+    },
+    {
+     "year": 1221,
+     "lat": 36.21,
+     "lng": 58.8,
+     "city": "nishapur"
+    },
+    {
+     "year": 1221,
+     "lat": 36.76,
+     "lng": 66.9,
+     "name": {
+      "ar": "بلخ",
+      "en": "Balkh",
+      "fr": "Balkh",
+      "tr": "Belh",
+      "fa": "بلخ",
+      "ur": "بلخ",
+      "es": "Balj",
+      "de": "Balch",
+      "id": "Balkh",
+      "ru": "Балх"
+     }
+    },
+    {
+     "year": 1221,
+     "lat": 32.97,
+     "lng": 71.55,
+     "name": {
+      "ar": "معركة نهر السند",
+      "en": "Battle of the Indus",
+      "fr": "Bataille de l’Indus",
+      "tr": "İndus Muharebesi",
+      "fa": "نبرد سند",
+      "ur": "جنگِ سندھ",
+      "es": "Batalla del Indo",
+      "de": "Schlacht am Indus",
+      "id": "Pertempuran Indus",
+      "ru": "Битва на Инде"
+     }
+    },
+    {
+     "year": 1223,
+     "lat": 39.0,
+     "lng": 68.5
+    },
+    {
+     "year": 1225,
+     "lat": 47.2,
+     "lng": 102.8
+    },
+    {
+     "year": 1227,
+     "lat": 35.6,
+     "lng": 106.2,
+     "name": {
+      "ar": "وفاته أثناء حصار شيا",
+      "en": "Death during the Xia siege",
+      "fr": "Mort pendant le siège des Xia",
+      "tr": "Xia kuşatmasında ölümü",
+      "fa": "مرگ در محاصرهٔ شیا",
+      "ur": "شیا کے محاصرے میں موت",
+      "es": "Muerte durante el asedio de Xia",
+      "de": "Tod während der Belagerung der Xia",
+      "id": "Wafat saat pengepungan Xia",
+      "ru": "Смерть во время осады Ся"
+     }
+    }
+   ]
+  },
+  {
+   "id": "columbus",
+   "kind": "journey",
+   "start": 1492,
+   "end": 1493,
+   "wiki": "Voyages of Christopher Columbus",
+   "name": {
+    "ar": "رحلة كولومبوس الأولى",
+    "en": "Columbus’s first voyage",
+    "fr": "Le premier voyage de Colomb",
+    "tr": "Kolomb’un ilk yolculuğu",
+    "fa": "نخستین سفر کلمب",
+    "ur": "کولمبس کا پہلا سفر",
+    "es": "El primer viaje de Colón",
+    "de": "Die erste Reise des Kolumbus",
+    "id": "Pelayaran pertama Columbus",
+    "ru": "Первое плавание Колумба"
+   },
+   "desc": {
+    "ar": "يبحر كريستوفر كولومبوس غربًا باسم قشتالة ليبلغ آسيا، فيغادر بالوس في أغسطس 1492 بثلاث سفن وينزل في جزر البهاما في أكتوبر. ويستكشف كوبا وهيسبانيولا ويفقد هناك سفينته سانتا ماريا، ثم يعود إلى إسبانيا في مارس 1493.",
+    "en": "Sailing west for Castile to reach Asia, Christopher Columbus leaves Palos in August 1492 with three ships and lands in the Bahamas in October. He explores Cuba and Hispaniola, loses the Santa María there and is back in Spain in March 1493.",
+    "fr": "Cherchant l’Asie par l’ouest pour la Castille, Christophe Colomb quitte Palos en août 1492 avec trois navires et aborde aux Bahamas en octobre. Il explore Cuba et Hispaniola, y perd la Santa María et rentre en Espagne en mars 1493.",
+    "tr": "Kastilya adına batıdan Asya’ya ulaşmak isteyen Kristof Kolomb, Ağustos 1492’de üç gemiyle Palos’tan ayrılır ve Ekim’de Bahamalar’a çıkar. Küba’yı ve Hispanyola’yı keşfeder, Santa María’yı orada kaybeder ve Mart 1493’te İspanya’ya döner.",
+    "fa": "کریستف کلمب برای رسیدن به آسیا از راه غرب، به نام کاستیل، در اوت ۱۴۹۲ با سه کشتی از پالوس به راه می‌افتد و در اکتبر به باهاما می‌رسد. کوبا و هیسپانیولا را می‌گردد، کشتی سانتا ماریا را آنجا از دست می‌دهد و در مارس ۱۴۹۳ به اسپانیا بازمی‌گردد.",
+    "ur": "کاسٹیل کی خاطر مغرب کی طرف سے ایشیا پہنچنے کے لیے کرسٹوفر کولمبس اگست 1492 میں تین جہازوں کے ساتھ پالوس سے روانہ ہوتا ہے اور اکتوبر میں بہاماس پر اترتا ہے۔ وہ کیوبا اور ہسپانیولا دیکھتا ہے، وہاں سانتا ماریا کھو دیتا ہے اور مارچ 1493 میں اسپین لوٹ آتا ہے۔",
+    "es": "Navegando hacia el oeste por cuenta de Castilla para llegar a Asia, Cristóbal Colón sale de Palos en agosto de 1492 con tres barcos y desembarca en las Bahamas en octubre. Explora Cuba y La Española, pierde allí la Santa María y está de vuelta en España en marzo de 1493.",
+    "de": "Im Auftrag Kastiliens segelt Christoph Kolumbus nach Westen, um Asien zu erreichen: Er verlässt Palos im August 1492 mit drei Schiffen und landet im Oktober auf den Bahamas. Er erkundet Kuba und Hispaniola, verliert dort die Santa María und ist im März 1493 zurück in Spanien.",
+    "id": "Berlayar ke barat untuk Kastilia demi mencapai Asia, Christopher Columbus meninggalkan Palos pada Agustus 1492 dengan tiga kapal dan mendarat di Bahama pada Oktober. Ia menjelajahi Kuba dan Hispaniola, kehilangan Santa María di sana, dan kembali ke Spanyol pada Maret 1493.",
+    "ru": "Плывя на запад по поручению Кастилии, чтобы достичь Азии, Христофор Колумб в августе 1492 года выходит из Палоса с тремя кораблями и в октябре высаживается на Багамах. Он исследует Кубу и Эспаньолу, теряет там «Санта-Марию» и в марте 1493 года возвращается в Испанию."
+   },
+   "stops": [
+    {
+     "year": 1492,
+     "lat": 37.23,
+     "lng": -6.89,
+     "name": {
+      "ar": "بالوس",
+      "en": "Palos",
+      "fr": "Palos",
+      "tr": "Palos",
+      "fa": "پالوس",
+      "ur": "پالوس",
+      "es": "Palos",
+      "de": "Palos",
+      "id": "Palos",
+      "ru": "Палос"
+     }
+    },
+    {
+     "year": 1492,
+     "lat": 28.09,
+     "lng": -17.11,
+     "name": {
+      "ar": "لا غوميرا، جزر الكناري",
+      "en": "La Gomera, Canary Islands",
+      "fr": "La Gomera, Canaries",
+      "tr": "La Gomera, Kanarya Adaları",
+      "fa": "لا گومرا، جزایر قناری",
+      "ur": "لا گومیرا، جزائر کناری",
+      "es": "La Gomera, islas Canarias",
+      "de": "La Gomera, Kanarische Inseln",
+      "id": "La Gomera, Kepulauan Canaria",
+      "ru": "Гомера, Канарские острова"
+     }
+    },
+    {
+     "year": 1492,
+     "lat": 27.0,
+     "lng": -45.0
+    },
+    {
+     "year": 1492,
+     "lat": 24.06,
+     "lng": -74.53,
+     "name": {
+      "ar": "سان سلفادور: أول نزول",
+      "en": "San Salvador: first landfall",
+      "fr": "San Salvador : premier débarquement",
+      "tr": "San Salvador: ilk karaya çıkış",
+      "fa": "سان سالوادور: نخستین خشکی",
+      "ur": "سان سلواڈور: پہلا ساحل",
+      "es": "San Salvador: primera tierra",
+      "de": "San Salvador: erste Landung",
+      "id": "San Salvador: pendaratan pertama",
+      "ru": "Сан-Сальвадор: первая земля"
+     }
+    },
+    {
+     "year": 1492,
+     "lat": 21.1,
+     "lng": -75.95,
+     "name": {
+      "ar": "كوبا",
+      "en": "Cuba",
+      "fr": "Cuba",
+      "tr": "Küba",
+      "fa": "کوبا",
+      "ur": "کیوبا",
+      "es": "Cuba",
+      "de": "Kuba",
+      "id": "Kuba",
+      "ru": "Куба"
+     }
+    },
+    {
+     "year": 1492,
+     "lat": 19.77,
+     "lng": -72.1,
+     "name": {
+      "ar": "هيسبانيولا: لا نافيداد",
+      "en": "Hispaniola: La Navidad",
+      "fr": "Hispaniola : La Navidad",
+      "tr": "Hispanyola: La Navidad",
+      "fa": "هیسپانیولا: لا ناویداد",
+      "ur": "ہسپانیولا: لا ناویداد",
+      "es": "La Española: La Navidad",
+      "de": "Hispaniola: La Navidad",
+      "id": "Hispaniola: La Navidad",
+      "ru": "Эспаньола: Ла-Навидад"
+     }
+    },
+    {
+     "year": 1493,
+     "lat": 36.0,
+     "lng": -45.0
+    },
+    {
+     "year": 1493,
+     "lat": 36.97,
+     "lng": -25.1,
+     "name": {
+      "ar": "جزر الأزور",
+      "en": "Azores",
+      "fr": "Açores",
+      "tr": "Azorlar",
+      "fa": "آزور",
+      "ur": "ازورس",
+      "es": "Azores",
+      "de": "Azoren",
+      "id": "Azores",
+      "ru": "Азорские острова"
+     }
+    },
+    {
+     "year": 1493,
+     "lat": 38.72,
+     "lng": -9.14,
+     "name": {
+      "ar": "لشبونة",
+      "en": "Lisbon",
+      "fr": "Lisbonne",
+      "tr": "Lizbon",
+      "fa": "لیسبون",
+      "ur": "لزبن",
+      "es": "Lisboa",
+      "de": "Lissabon",
+      "id": "Lisboa",
+      "ru": "Лиссабон"
+     }
+    },
+    {
+     "year": 1493,
+     "lat": 37.23,
+     "lng": -6.89,
+     "name": {
+      "ar": "العودة إلى بالوس",
+      "en": "Back in Palos",
+      "fr": "Retour à Palos",
+      "tr": "Palos’a dönüş",
+      "fa": "بازگشت به پالوس",
+      "ur": "پالوس واپسی",
+      "es": "De vuelta en Palos",
+      "de": "Zurück in Palos",
+      "id": "Kembali di Palos",
+      "ru": "Снова в Палосе"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vascodagama",
+   "kind": "journey",
+   "start": 1497,
+   "end": 1499,
+   "wiki": "Vasco da Gama",
+   "name": {
+    "ar": "رحلة فاسكو دا غاما إلى الهند",
+    "en": "Vasco da Gama’s voyage to India",
+    "fr": "Le voyage de Vasco de Gama vers l’Inde",
+    "tr": "Vasco da Gama’nın Hindistan yolculuğu",
+    "fa": "سفر واسکو دا گاما به هند",
+    "ur": "واسکو دا گاما کا سفرِ ہند",
+    "es": "El viaje de Vasco da Gama a la India",
+    "de": "Vasco da Gamas Fahrt nach Indien",
+    "id": "Pelayaran Vasco da Gama ke India",
+    "ru": "Плавание Васко да Гамы в Индию"
+   },
+   "desc": {
+    "ar": "يبحر فاسكو دا غاما من لشبونة سنة 1497، فيدور حول رأس الرجاء الصالح، ثم يعبر المحيط الهندي إلى قاليقوط في مايو 1498 بمرشد أخذه من ماليندي. إنه أول طريق بحري من أوروبا إلى الهند، وقد مات أكثر من نصف رجاله قبل عودته سنة 1499.",
+    "en": "Vasco da Gama sails from Lisbon in 1497, rounds the Cape of Good Hope and, with a pilot taken on at Malindi, crosses the Indian Ocean to Calicut in May 1498. It is the first sea route from Europe to India; more than half his men die before he is home in 1499.",
+    "fr": "Vasco de Gama part de Lisbonne en 1497, double le cap de Bonne-Espérance et, avec un pilote pris à Malindi, traverse l’océan Indien jusqu’à Calicut en mai 1498. C’est la première route maritime d’Europe vers l’Inde ; plus de la moitié de ses hommes meurent avant son retour en 1499.",
+    "tr": "Vasco da Gama 1497’de Lizbon’dan yola çıkar, Ümit Burnu’nu dolaşır ve Malindi’de aldığı bir kılavuzla Hint Okyanusu’nu geçerek Mayıs 1498’de Kalikut’a varır. Bu, Avrupa’dan Hindistan’a ilk deniz yoludur; 1499’da dönene dek adamlarının yarısından fazlası ölür.",
+    "fa": "واسکو دا گاما در ۱۴۹۷ از لیسبون راه می‌افتد، دماغهٔ امید نیک را دور می‌زند و با راهنمایی که در مالیندی گرفت، در مه ۱۴۹۸ از اقیانوس هند به کالیکوت می‌رسد. این نخستین راه دریایی اروپا به هند است؛ پیش از بازگشتش در ۱۴۹۹ بیش از نیمی از همراهانش می‌میرند.",
+    "ur": "واسکو دا گاما 1497 میں لزبن سے روانہ ہوتا ہے، راس امید کا چکر لگاتا ہے اور مالندی سے لیے گئے رہنما کے ساتھ بحرِ ہند پار کر کے مئی 1498 میں کالی کٹ پہنچتا ہے۔ یہ یورپ سے ہندوستان کا پہلا سمندری راستہ ہے؛ 1499 میں واپسی تک اس کے آدھے سے زیادہ آدمی مر جاتے ہیں۔",
+    "es": "Vasco da Gama zarpa de Lisboa en 1497, rodea el cabo de Buena Esperanza y, con un piloto embarcado en Malindi, cruza el océano Índico hasta Calicut en mayo de 1498. Es la primera ruta marítima de Europa a la India; más de la mitad de sus hombres mueren antes de volver en 1499.",
+    "de": "Vasco da Gama segelt 1497 von Lissabon ab, umrundet das Kap der Guten Hoffnung und überquert mit einem in Malindi angeheuerten Lotsen den Indischen Ozean bis Kalikut, das er im Mai 1498 erreicht. Es ist der erste Seeweg von Europa nach Indien; mehr als die Hälfte seiner Männer stirbt, bevor er 1499 heimkehrt.",
+    "id": "Vasco da Gama berlayar dari Lisboa pada 1497, mengitari Tanjung Harapan, dan dengan mualim yang naik kapal di Malindi menyeberangi Samudra Hindia hingga Kalikut pada Mei 1498. Itulah jalur laut pertama dari Eropa ke India; lebih dari separuh awaknya tewas sebelum ia pulang pada 1499.",
+    "ru": "Васко да Гама выходит из Лиссабона в 1497 году, огибает мыс Доброй Надежды и с лоцманом, взятым в Малинди, пересекает Индийский океан до Каликута в мае 1498 года. Это первый морской путь из Европы в Индию; больше половины его людей гибнут до возвращения домой в 1499 году."
+   },
+   "stops": [
+    {
+     "year": 1497,
+     "lat": 38.72,
+     "lng": -9.14,
+     "name": {
+      "ar": "لشبونة",
+      "en": "Lisbon",
+      "fr": "Lisbonne",
+      "tr": "Lizbon",
+      "fa": "لیسبون",
+      "ur": "لزبن",
+      "es": "Lisboa",
+      "de": "Lissabon",
+      "id": "Lisboa",
+      "ru": "Лиссабон"
+     }
+    },
+    {
+     "year": 1497,
+     "lat": 14.92,
+     "lng": -23.51,
+     "name": {
+      "ar": "الرأس الأخضر",
+      "en": "Cape Verde",
+      "fr": "Cap-Vert",
+      "tr": "Yeşil Burun",
+      "fa": "کیپ ورد",
+      "ur": "کیپ ورڈی",
+      "es": "Cabo Verde",
+      "de": "Kap Verde",
+      "id": "Tanjung Verde",
+      "ru": "Зелёный Мыс"
+     }
+    },
+    {
+     "year": 1497,
+     "lat": -15.0,
+     "lng": -25.0
+    },
+    {
+     "year": 1497,
+     "lat": -32.7,
+     "lng": 18.0,
+     "name": {
+      "ar": "خليج سانت هيلينا",
+      "en": "St Helena Bay",
+      "fr": "Baie de Sainte-Hélène",
+      "tr": "St Helena Körfezi",
+      "fa": "خلیج سنت هلنا",
+      "ur": "سینٹ ہیلینا خلیج",
+      "es": "Bahía de Santa Elena",
+      "de": "St.-Helena-Bucht",
+      "id": "Teluk St Helena",
+      "ru": "Бухта Святой Елены"
+     }
+    },
+    {
+     "year": 1497,
+     "lat": -34.36,
+     "lng": 18.47,
+     "name": {
+      "ar": "رأس الرجاء الصالح",
+      "en": "Cape of Good Hope",
+      "fr": "Cap de Bonne-Espérance",
+      "tr": "Ümit Burnu",
+      "fa": "دماغهٔ امید نیک",
+      "ur": "راس امید",
+      "es": "Cabo de Buena Esperanza",
+      "de": "Kap der Guten Hoffnung",
+      "id": "Tanjung Harapan",
+      "ru": "Мыс Доброй Надежды"
+     }
+    },
+    {
+     "year": 1497,
+     "lat": -34.18,
+     "lng": 22.14,
+     "name": {
+      "ar": "خليج موسل",
+      "en": "Mossel Bay",
+      "fr": "Baie de Mossel",
+      "tr": "Mossel Körfezi",
+      "fa": "خلیج ماسل",
+      "ur": "موسل خلیج",
+      "es": "Mossel Bay",
+      "de": "Mosselbucht",
+      "id": "Teluk Mossel",
+      "ru": "Моссел-Бей"
+     }
+    },
+    {
+     "year": 1498,
+     "lat": -30.0,
+     "lng": 32.5
+    },
+    {
+     "year": 1498,
+     "lat": -15.03,
+     "lng": 40.73,
+     "name": {
+      "ar": "جزيرة موزمبيق",
+      "en": "Mozambique Island",
+      "fr": "Île de Mozambique",
+      "tr": "Mozambik Adası",
+      "fa": "جزیرهٔ موزامبیک",
+      "ur": "جزیرہ موزمبیق",
+      "es": "Isla de Mozambique",
+      "de": "Ilha de Moçambique",
+      "id": "Pulau Mozambik",
+      "ru": "Остров Мозамбик"
+     }
+    },
+    {
+     "year": 1498,
+     "lat": -4.04,
+     "lng": 39.67,
+     "name": {
+      "ar": "ممباسا",
+      "en": "Mombasa",
+      "fr": "Mombasa",
+      "tr": "Mombasa",
+      "fa": "مومباسا",
+      "ur": "ممباسا",
+      "es": "Mombasa",
+      "de": "Mombasa",
+      "id": "Mombasa",
+      "ru": "Момбаса"
+     }
+    },
+    {
+     "year": 1498,
+     "lat": -3.22,
+     "lng": 40.12,
+     "name": {
+      "ar": "ماليندي",
+      "en": "Malindi",
+      "fr": "Malindi",
+      "tr": "Malindi",
+      "fa": "مالیندی",
+      "ur": "مالندی",
+      "es": "Malindi",
+      "de": "Malindi",
+      "id": "Malindi",
+      "ru": "Малинди"
+     }
+    },
+    {
+     "year": 1498,
+     "lat": 11.25,
+     "lng": 75.78,
+     "city": "calicut"
+    },
+    {
+     "year": 1499,
+     "lat": -3.22,
+     "lng": 40.12,
+     "name": {
+      "ar": "العودة إلى ماليندي",
+      "en": "Back at Malindi",
+      "fr": "Retour à Malindi",
+      "tr": "Malindi’ye dönüş",
+      "fa": "بازگشت به مالیندی",
+      "ur": "مالندی واپسی",
+      "es": "De vuelta en Malindi",
+      "de": "Zurück in Malindi",
+      "id": "Kembali di Malindi",
+      "ru": "Снова в Малинди"
+     }
+    },
+    {
+     "year": 1499,
+     "lat": -13.0,
+     "lng": 43.0
+    },
+    {
+     "year": 1499,
+     "lat": -30.0,
+     "lng": 32.5
+    },
+    {
+     "year": 1499,
+     "lat": -35.5,
+     "lng": 19.0
+    },
+    {
+     "year": 1499,
+     "lat": 0.0,
+     "lng": -20.0
+    },
+    {
+     "year": 1499,
+     "lat": 38.72,
+     "lng": -9.14,
+     "name": {
+      "ar": "العودة إلى لشبونة",
+      "en": "Home in Lisbon",
+      "fr": "Retour à Lisbonne",
+      "tr": "Lizbon’a dönüş",
+      "fa": "بازگشت به لیسبون",
+      "ur": "لزبن واپسی",
+      "es": "De vuelta en Lisboa",
+      "de": "Wieder in Lissabon",
+      "id": "Pulang ke Lisboa",
+      "ru": "Возвращение в Лиссабон"
+     }
+    }
+   ]
+  },
+  {
+   "id": "napoleon-russia",
+   "kind": "campaign",
+   "start": 1812,
+   "end": 1812,
+   "wiki": "French invasion of Russia",
+   "name": {
+    "ar": "غزو نابليون لروسيا",
+    "en": "Napoleon’s invasion of Russia",
+    "fr": "La campagne de Russie",
+    "tr": "Napolyon’un Rusya seferi",
+    "fa": "لشکرکشی ناپلئون به روسیه",
+    "ur": "نپولین کا روس پر حملہ",
+    "es": "La invasión napoleónica de Rusia",
+    "de": "Napoleons Russlandfeldzug",
+    "id": "Invasi Napoleon ke Rusia",
+    "ru": "Нашествие Наполеона на Россию"
+   },
+   "desc": {
+    "ar": "في يونيو 1812 يعبر نابليون نهر نيمن بأكثر من 450 ألف رجل، فينتصر في بورودينو ويدخل موسكو وهي تحترق، لكن القيصر يرفض الصلح. ويقضي الانسحاب في الشتاء الروسي وعبور نهر بيريزينا على الجيش الكبير.",
+    "en": "In June 1812 Napoleon crosses the Niemen with over 450,000 men. He wins at Borodino and enters a burning Moscow, but the tsar will not make peace. The retreat through the Russian winter and the crossing of the Berezina destroy the Grande Armée.",
+    "fr": "En juin 1812, Napoléon franchit le Niémen avec plus de 450 000 hommes. Il l’emporte à la Moskova et entre dans Moscou en flammes, mais le tsar refuse la paix. La retraite dans l’hiver russe et le passage de la Bérézina anéantissent la Grande Armée.",
+    "tr": "Napolyon Haziran 1812’de 450.000’i aşkın askerle Neman’ı geçer. Borodino’da kazanır ve yanan Moskova’ya girer, ama çar barışa yanaşmaz. Rus kışında geri çekiliş ve Berezina geçişi Büyük Ordu’yu yok eder.",
+    "fa": "ناپلئون در ژوئن ۱۸۱۲ با بیش از ۴۵۰ هزار سپاهی از رود نیمن می‌گذرد. در بورودینو پیروز می‌شود و به مسکوی سوزان درمی‌آید، اما تزار تن به صلح نمی‌دهد. عقب‌نشینی در زمستان روسیه و گذر از رود برزینا ارتش بزرگ را نابود می‌کند.",
+    "ur": "جون 1812 میں نپولین ساڑھے چار لاکھ سے زیادہ سپاہیوں کے ساتھ دریائے نیمن پار کرتا ہے۔ وہ بورودینو میں جیتتا ہے اور جلتے ہوئے ماسکو میں داخل ہوتا ہے، مگر زار صلح نہیں کرتا۔ روسی سردی میں پسپائی اور دریائے بیریزینا کی گزرگاہ گرینڈ آرمی کو تباہ کر دیتی ہے۔",
+    "es": "En junio de 1812 Napoleón cruza el Niemen con más de 450 000 hombres. Vence en Borodinó y entra en un Moscú en llamas, pero el zar no firma la paz. La retirada en pleno invierno ruso y el paso del Berézina destruyen la Grande Armée.",
+    "de": "Im Juni 1812 überschreitet Napoleon mit über 450.000 Mann die Memel. Er siegt bei Borodino und zieht in das brennende Moskau ein, doch der Zar schließt keinen Frieden. Der Rückzug durch den russischen Winter und der Übergang über die Beresina vernichten die Grande Armée.",
+    "id": "Pada Juni 1812 Napoleon menyeberangi Sungai Neman dengan lebih dari 450.000 prajurit. Ia menang di Borodino dan memasuki Moskwa yang terbakar, tetapi tsar menolak berdamai. Mundur di tengah musim dingin Rusia dan penyeberangan Sungai Berezina menghancurkan Grande Armée.",
+    "ru": "В июне 1812 года Наполеон переходит Неман с более чем 450 000 солдат. Он побеждает при Бородине и входит в горящую Москву, но царь не идёт на мир. Отступление сквозь русскую зиму и переправа через Березину губят Великую армию."
+   },
+   "stops": [
+    {
+     "year": 1812,
+     "lat": 54.9,
+     "lng": 23.9,
+     "name": {
+      "ar": "عبور نهر نيمن عند كوفنو",
+      "en": "Crossing the Niemen at Kovno",
+      "fr": "Passage du Niémen à Kovno",
+      "tr": "Kovno’da Neman geçişi",
+      "fa": "گذر از نیمن در کوونو",
+      "ur": "کوونو میں دریائے نیمن پار",
+      "es": "Paso del Niemen en Kovno",
+      "de": "Übergang über die Memel bei Kowno",
+      "id": "Menyeberangi Neman di Kovno",
+      "ru": "Переправа через Неман у Ковно"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.69,
+     "lng": 25.28,
+     "name": {
+      "ar": "فيلنا",
+      "en": "Vilna",
+      "fr": "Vilna",
+      "tr": "Vilna",
+      "fa": "ویلنا",
+      "ur": "ولنا",
+      "es": "Vilna",
+      "de": "Wilna",
+      "id": "Vilnius",
+      "ru": "Вильна"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 55.19,
+     "lng": 30.2,
+     "name": {
+      "ar": "فيتبسك",
+      "en": "Vitebsk",
+      "fr": "Vitebsk",
+      "tr": "Vitebsk",
+      "fa": "ویتبسک",
+      "ur": "وٹبسک",
+      "es": "Vítebsk",
+      "de": "Witebsk",
+      "id": "Vitebsk",
+      "ru": "Витебск"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.78,
+     "lng": 32.04,
+     "name": {
+      "ar": "سمولينسك",
+      "en": "Smolensk",
+      "fr": "Smolensk",
+      "tr": "Smolensk",
+      "fa": "اسمولنسک",
+      "ur": "سمولینسک",
+      "es": "Smolensko",
+      "de": "Smolensk",
+      "id": "Smolensk",
+      "ru": "Смоленск"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 55.52,
+     "lng": 35.82,
+     "name": {
+      "ar": "معركة بورودينو",
+      "en": "Battle of Borodino",
+      "fr": "Bataille de la Moskova",
+      "tr": "Borodino Muharebesi",
+      "fa": "نبرد بورودینو",
+      "ur": "جنگِ بورودینو",
+      "es": "Batalla de Borodinó",
+      "de": "Schlacht bei Borodino",
+      "id": "Pertempuran Borodino",
+      "ru": "Бородинское сражение"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 55.76,
+     "lng": 37.62,
+     "city": "moscow"
+    },
+    {
+     "year": 1812,
+     "lat": 55.01,
+     "lng": 36.46,
+     "name": {
+      "ar": "مالوياروسلافيتس",
+      "en": "Maloyaroslavets",
+      "fr": "Maloïaroslavets",
+      "tr": "Maloyaroslavets",
+      "fa": "مالویاروسلاوتس",
+      "ur": "مالویاروسلاویتس",
+      "es": "Maloyaroslávets",
+      "de": "Malojaroslawez",
+      "id": "Maloyaroslavets",
+      "ru": "Малоярославец"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.78,
+     "lng": 32.04,
+     "name": {
+      "ar": "العودة عبر سمولينسك",
+      "en": "Back through Smolensk",
+      "fr": "Retour par Smolensk",
+      "tr": "Smolensk’ten geri",
+      "fa": "بازگشت از اسمولنسک",
+      "ur": "سمولینسک سے واپسی",
+      "es": "De vuelta por Smolensko",
+      "de": "Zurück durch Smolensk",
+      "id": "Kembali lewat Smolensk",
+      "ru": "Обратно через Смоленск"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.32,
+     "lng": 28.35,
+     "name": {
+      "ar": "عبور نهر بيريزينا",
+      "en": "Crossing the Berezina",
+      "fr": "Passage de la Bérézina",
+      "tr": "Berezina geçişi",
+      "fa": "گذر از برزینا",
+      "ur": "دریائے بیریزینا پار",
+      "es": "Paso del Berézina",
+      "de": "Übergang über die Beresina",
+      "id": "Menyeberangi Berezina",
+      "ru": "Переправа через Березину"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.69,
+     "lng": 25.28,
+     "name": {
+      "ar": "فيلنا",
+      "en": "Vilna",
+      "fr": "Vilna",
+      "tr": "Vilna",
+      "fa": "ویلنا",
+      "ur": "ولنا",
+      "es": "Vilna",
+      "de": "Wilna",
+      "id": "Vilnius",
+      "ru": "Вильна"
+     }
+    },
+    {
+     "year": 1812,
+     "lat": 54.9,
+     "lng": 23.9,
+     "name": {
+      "ar": "العودة عبر نيمن",
+      "en": "Back over the Niemen",
+      "fr": "Retour sur le Niémen",
+      "tr": "Neman’dan geri",
+      "fa": "بازگشت از نیمن",
+      "ur": "نیمن پار واپسی",
+      "es": "De vuelta al otro lado del Niemen",
+      "de": "Zurück über die Memel",
+      "id": "Kembali menyeberangi Neman",
+      "ru": "Обратно за Неман"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "الأطلس التاريخي · Historical Atlas",
+  "short_name": "الأطلس",
+  "description": "خريطة العالم عبر الزمن: الدول والحضارات والشخصيات والأحداث · The world through time: states, civilizations, people and events",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d1711",
+  "theme_color": "#1d1711",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

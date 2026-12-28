@@ -1,0 +1,789 @@
+{
+ "_comment": "A short overview of each era, shown at the top of the side panel. An era runs from `from` up to (not including) `to`; the last one includes its end. Years: negative = BCE.",
+ "eras": [
+  {
+   "from": -3000,
+   "to": -2500,
+   "title": {
+    "ar": "المدن الأولى والكتابة",
+    "en": "The first cities and writing",
+    "fr": "Les premières villes et l’écriture",
+    "tr": "İlk kentler ve yazı",
+    "fa": "نخستین شهرها و خط",
+    "ur": "پہلے شہر اور تحریر",
+    "es": "Las primeras ciudades y la escritura",
+    "de": "Die ersten Städte und die Schrift",
+    "id": "Kota pertama dan tulisan",
+    "ru": "Первые города и письменность"
+   },
+   "text": {
+    "ar": "في سومر ومصر ظهرت أولى المدن والممالك، واخترع الناس الكتابة المسمارية والهيروغليفية. وفي وادي السند والصين بدأت حضارات زراعية كبرى.",
+    "en": "In Sumer and Egypt the first cities and kingdoms appeared, and people invented cuneiform and hieroglyphs. Great farming cultures grew in the Indus valley and China.",
+    "fr": "À Sumer et en Égypte naissent les premières villes et royaumes, avec l’invention du cunéiforme et des hiéroglyphes. De grandes cultures agricoles se développent dans la vallée de l’Indus et en Chine.",
+    "tr": "Sümer ve Mısır'da ilk kentler ve krallıklar doğdu; çivi yazısı ve hiyeroglif icat edildi. İndus vadisinde ve Çin'de büyük tarım kültürleri gelişti.",
+    "fa": "در سومر و مصر نخستین شهرها و پادشاهی‌ها پدید آمد و خط میخی و هیروگلیف ابداع شد. در درهٔ سند و چین فرهنگ‌های بزرگ کشاورزی رشد کردند.",
+    "ur": "سومر اور مصر میں پہلے شہر اور سلطنتیں وجود میں آئیں اور میخی اور ہیروغلیفی تحریر ایجاد ہوئی۔ وادیٔ سندھ اور چین میں بڑی زرعی تہذیبیں پروان چڑھیں۔",
+    "es": "En Sumer y Egipto surgieron las primeras ciudades y reinos, y se inventaron el cuneiforme y los jeroglíficos. En el valle del Indo y en China crecieron grandes culturas agrícolas.",
+    "de": "In Sumer und Ägypten entstanden die ersten Städte und Reiche, dazu Keilschrift und Hieroglyphen. Im Industal und in China wuchsen große Bauernkulturen.",
+    "id": "Di Sumeria dan Mesir muncul kota dan kerajaan pertama, serta ditemukan aksara paku dan hieroglif. Budaya pertanian besar tumbuh di lembah Indus dan Tiongkok.",
+    "ru": "В Шумере и Египте возникли первые города и царства, появились клинопись и иероглифы. В долине Инда и в Китае росли крупные земледельческие культуры."
+   }
+  },
+  {
+   "from": -2500,
+   "to": -2000,
+   "title": {
+    "ar": "عصر الأهرام والإمبراطورية الأولى",
+    "en": "Pyramids and the first empire",
+    "fr": "Les pyramides et le premier empire",
+    "tr": "Piramitler ve ilk imparatorluk",
+    "fa": "هرم‌ها و نخستین امپراتوری",
+    "ur": "اہرام اور پہلی سلطنت",
+    "es": "Las pirámides y el primer imperio",
+    "de": "Pyramiden und das erste Reich",
+    "id": "Piramida dan kekaisaran pertama",
+    "ru": "Пирамиды и первая империя"
+   },
+   "text": {
+    "ar": "بنى المصريون أهرام الجيزة، ووحّد سرجون الأكدي مدن الرافدين في أول إمبراطورية معروفة. وازدهرت مدن السند مثل موهينجو دارو.",
+    "en": "Egyptians built the pyramids of Giza, and Sargon of Akkad united the cities of Mesopotamia in the first known empire. Indus cities such as Mohenjo-daro flourished.",
+    "fr": "Les Égyptiens bâtissent les pyramides de Gizeh et Sargon d’Akkad unit les cités de Mésopotamie dans le premier empire connu. Les cités de l’Indus, comme Mohenjo-daro, prospèrent.",
+    "tr": "Mısırlılar Gize piramitlerini yaptı; Akadlı Sargon Mezopotamya kentlerini bilinen ilk imparatorlukta birleştirdi. Mohenjo-daro gibi İndus kentleri parladı.",
+    "fa": "مصریان هرم‌های جیزه را ساختند و سارگون اکدی شهرهای میان‌رودان را در نخستین امپراتوری شناخته‌شده یکی کرد. شهرهای سند مانند موهنجودارو شکوفا شدند.",
+    "ur": "مصریوں نے جیزہ کے اہرام بنائے اور اکاد کے سارگون نے میسوپوٹیمیا کے شہروں کو پہلی معلوم سلطنت میں جوڑا۔ موہنجو داڑو جیسے سندھی شہر خوب پھلے پھولے۔",
+    "es": "Los egipcios levantaron las pirámides de Guiza y Sargón de Acad unió las ciudades de Mesopotamia en el primer imperio conocido. Florecieron ciudades del Indo como Mohenjo-daro.",
+    "de": "Die Ägypter bauten die Pyramiden von Gizeh, Sargon von Akkad einte Mesopotamiens Städte im ersten bekannten Großreich. Indusstädte wie Mohenjo-Daro blühten.",
+    "id": "Bangsa Mesir membangun piramida Giza, dan Sargon dari Akkad menyatukan kota-kota Mesopotamia dalam kekaisaran pertama yang dikenal. Kota-kota Indus seperti Mohenjo-daro berjaya.",
+    "ru": "Египтяне построили пирамиды Гизы, а Саргон Аккадский объединил города Месопотамии в первую известную империю. Процветали города Инда, такие как Мохенджо-Даро."
+   }
+  },
+  {
+   "from": -2000,
+   "to": -1600,
+   "title": {
+    "ar": "بابل والمملكة الوسطى",
+    "en": "Babylon and the Middle Kingdom",
+    "fr": "Babylone et le Moyen Empire",
+    "tr": "Babil ve Orta Krallık",
+    "fa": "بابل و پادشاهی میانه",
+    "ur": "بابل اور وسطی سلطنت",
+    "es": "Babilonia y el Reino Medio",
+    "de": "Babylon und das Mittlere Reich",
+    "id": "Babilonia dan Kerajaan Pertengahan",
+    "ru": "Вавилон и Среднее царство"
+   },
+   "text": {
+    "ar": "وضع حمورابي شريعته في بابل، وعاشت مصر عصر المملكة الوسطى. وانتشرت التجارة بين الرافدين والأناضول وبحر إيجة حيث ازدهرت كريت المينوية.",
+    "en": "Hammurabi set down his laws in Babylon while Egypt lived through its Middle Kingdom. Trade linked Mesopotamia, Anatolia and the Aegean, where Minoan Crete flourished.",
+    "fr": "Hammurabi fixe ses lois à Babylone tandis que l’Égypte vit son Moyen Empire. Le commerce relie la Mésopotamie, l’Anatolie et l’Égée, où fleurit la Crète minoenne.",
+    "tr": "Hammurabi yasalarını Babil'de yazdırdı, Mısır Orta Krallık dönemini yaşadı. Ticaret Mezopotamya, Anadolu ve Minos Girit'inin parladığı Ege'yi birbirine bağladı.",
+    "fa": "حمورابی قانون‌هایش را در بابل نگاشت و مصر دوران پادشاهی میانه را گذراند. بازرگانی میان‌رودان، آناتولی و دریای اژه را که کرت مینوسی در آن شکوفا بود به هم پیوند داد.",
+    "ur": "حمورابی نے بابل میں اپنے قوانین لکھوائے جبکہ مصر میں وسطی سلطنت کا دور تھا۔ تجارت نے میسوپوٹیمیا، اناطولیہ اور بحیرۂ ایجیئن کو جوڑا جہاں مینوی کریٹ پھلا پھولا۔",
+    "es": "Hammurabi fijó sus leyes en Babilonia mientras Egipto vivía su Reino Medio. El comercio unía Mesopotamia, Anatolia y el Egeo, donde florecía la Creta minoica.",
+    "de": "Hammurabi ließ in Babylon seine Gesetze aufzeichnen, Ägypten erlebte das Mittlere Reich. Handel verband Mesopotamien, Anatolien und die Ägäis, wo das minoische Kreta blühte.",
+    "id": "Hammurabi menetapkan hukumnya di Babilonia, sementara Mesir mengalami masa Kerajaan Pertengahan. Perdagangan menghubungkan Mesopotamia, Anatolia, dan Laut Aegea, tempat Kreta Minoa berjaya.",
+    "ru": "Хаммурапи записал свои законы в Вавилоне, а Египет переживал Среднее царство. Торговля связывала Месопотамию, Анатолию и Эгеиду, где процветал минойский Крит."
+   }
+  },
+  {
+   "from": -1600,
+   "to": -1200,
+   "title": {
+    "ar": "عصر الإمبراطوريات البرونزية",
+    "en": "Bronze Age empires",
+    "fr": "Les empires de l’âge du bronze",
+    "tr": "Tunç Çağı imparatorlukları",
+    "fa": "امپراتوری‌های عصر مفرغ",
+    "ur": "کانسی دور کی سلطنتیں",
+    "es": "Imperios de la Edad del Bronce",
+    "de": "Reiche der Bronzezeit",
+    "id": "Kekaisaran Zaman Perunggu",
+    "ru": "Империи бронзового века"
+   },
+   "text": {
+    "ar": "بلغت مصر ذروة قوتها في المملكة الحديثة وتنافست مع الحيثيين حتى معركة قادش. وفي الصين حكمت أسرة شانغ وتركت أقدم الكتابات الصينية.",
+    "en": "Egypt reached the height of its power in the New Kingdom and fought the Hittites up to the battle of Kadesh. In China the Shang ruled and left the oldest Chinese writing.",
+    "fr": "L’Égypte atteint son apogée au Nouvel Empire et affronte les Hittites jusqu’à la bataille de Qadesh. En Chine règnent les Shang, qui laissent les plus anciens écrits chinois.",
+    "tr": "Mısır Yeni Krallık'ta gücünün doruğuna çıktı ve Kadeş Savaşı'na dek Hititlerle çekişti. Çin'de Shang hanedanı hüküm sürdü ve en eski Çince yazıları bıraktı.",
+    "fa": "مصر در پادشاهی نو به اوج قدرت رسید و تا نبرد قادش با هیتی‌ها جنگید. در چین دودمان شانگ فرمان راند و کهن‌ترین نوشته‌های چینی را بر جا گذاشت.",
+    "ur": "مصر نئی سلطنت میں اپنی طاقت کے عروج پر پہنچا اور قادش کی جنگ تک حتیوں سے لڑتا رہا۔ چین میں شانگ خاندان کی حکومت تھی جس نے قدیم ترین چینی تحریریں چھوڑیں۔",
+    "es": "Egipto alcanzó su apogeo en el Reino Nuevo y se enfrentó a los hititas hasta la batalla de Qadesh. En China gobernaron los Shang, que dejaron la escritura china más antigua.",
+    "de": "Ägypten erreichte im Neuen Reich den Gipfel seiner Macht und rang mit den Hethitern bis zur Schlacht von Kadesch. In China herrschten die Shang und hinterließen die ältesten chinesischen Schriften.",
+    "id": "Mesir mencapai puncak kekuatannya pada Kerajaan Baru dan berperang dengan bangsa Het hingga pertempuran Kadesh. Di Tiongkok Dinasti Shang berkuasa dan meninggalkan tulisan Tionghoa tertua.",
+    "ru": "Египет достиг вершины могущества в эпоху Нового царства и воевал с хеттами вплоть до битвы при Кадеше. В Китае правила династия Шан, оставившая древнейшие китайские надписи."
+   }
+  },
+  {
+   "from": -1200,
+   "to": -800,
+   "title": {
+    "ar": "الانهيار والبدايات الجديدة",
+    "en": "Collapse and new beginnings",
+    "fr": "Effondrement et renouveau",
+    "tr": "Çöküş ve yeni başlangıçlar",
+    "fa": "فروپاشی و آغازهای نو",
+    "ur": "زوال اور نئی شروعات",
+    "es": "Colapso y nuevos comienzos",
+    "de": "Zusammenbruch und Neubeginn",
+    "id": "Keruntuhan dan awal baru",
+    "ru": "Крушение и новые начала"
+   },
+   "text": {
+    "ar": "انهارت كثير من ممالك العصر البرونزي حول المتوسط نحو 1200 ق.م. ثم نشر الفينيقيون أبجديتهم وتجارتهم في البحر، وحكمت أسرة جو في الصين.",
+    "en": "Around 1200 BCE many Bronze Age kingdoms around the Mediterranean fell. Afterwards the Phoenicians spread their alphabet and trade across the sea, and the Zhou ruled China.",
+    "fr": "Vers 1200 av. J.-C., de nombreux royaumes de l’âge du bronze s’effondrent autour de la Méditerranée. Puis les Phéniciens diffusent leur alphabet et leur commerce, et les Zhou règnent sur la Chine.",
+    "tr": "MÖ 1200 dolaylarında Akdeniz çevresindeki pek çok Tunç Çağı krallığı yıkıldı. Ardından Fenikeliler alfabelerini ve ticaretlerini denize yaydı, Çin'de Zhou hanedanı hüküm sürdü.",
+    "fa": "حدود ۱۲۰۰ پ.م بسیاری از پادشاهی‌های عصر مفرغ پیرامون مدیترانه فرو ریختند. سپس فنیقی‌ها الفبا و بازرگانی خود را در دریا گستردند و دودمان ژو بر چین فرمان راند.",
+    "ur": "تقریباً 1200 ق م میں بحیرۂ روم کے گرد کانسی دور کی بہت سی سلطنتیں ڈھے گئیں۔ پھر فینیقیوں نے سمندر پار اپنی ابجد اور تجارت پھیلائی اور چین میں ژو خاندان کی حکومت رہی۔",
+    "es": "Hacia 1200 a. C. cayeron muchos reinos de la Edad del Bronce en torno al Mediterráneo. Después, los fenicios difundieron su alfabeto y su comercio por el mar, y los Zhou gobernaron China.",
+    "de": "Um 1200 v. Chr. gingen viele bronzezeitliche Reiche rund ums Mittelmeer unter. Danach verbreiteten die Phönizier ihr Alphabet und ihren Handel über das Meer, und in China herrschten die Zhou.",
+    "id": "Sekitar 1200 SM banyak kerajaan Zaman Perunggu di sekitar Laut Tengah runtuh. Sesudahnya bangsa Fenisia menyebarkan alfabet dan perdagangan mereka, dan Dinasti Zhou memerintah Tiongkok.",
+    "ru": "Около 1200 года до н. э. рухнули многие царства бронзового века вокруг Средиземноморья. Затем финикийцы разнесли по морю свой алфавит и торговлю, а в Китае правила династия Чжоу."
+   }
+  },
+  {
+   "from": -800,
+   "to": -500,
+   "title": {
+    "ar": "آشور والإغريق وعصر الحكماء",
+    "en": "Assyria, the Greeks and the age of sages",
+    "fr": "L’Assyrie, les Grecs et l’âge des sages",
+    "tr": "Asur, Yunanlar ve bilgeler çağı",
+    "fa": "آشور، یونانیان و عصر فرزانگان",
+    "ur": "آشور، یونانی اور داناؤں کا دور",
+    "es": "Asiria, los griegos y la era de los sabios",
+    "de": "Assyrien, die Griechen und das Zeitalter der Weisen",
+    "id": "Asiria, Yunani, dan zaman para bijak",
+    "ru": "Ассирия, греки и эпоха мудрецов"
+   },
+   "text": {
+    "ar": "سيطرت آشور ثم بابل الجديدة على الشرق الأدنى، وانتشرت المدن الإغريقية حول المتوسط. وفي هذا العصر عاش بوذا وكونفوشيوس.",
+    "en": "Assyria and then New Babylon dominated the Near East, while Greek cities spread around the Mediterranean. The Buddha and Confucius lived in this age.",
+    "fr": "L’Assyrie puis la Nouvelle Babylone dominent le Proche-Orient, tandis que les cités grecques essaiment autour de la Méditerranée. Bouddha et Confucius vivent à cette époque.",
+    "tr": "Önce Asur, sonra Yeni Babil Yakın Doğu'ya egemen oldu; Yunan kentleri Akdeniz çevresine yayıldı. Buda ve Konfüçyüs bu çağda yaşadı.",
+    "fa": "آشور و سپس بابل نو بر خاور نزدیک چیره شدند و شهرهای یونانی پیرامون مدیترانه گسترش یافتند. بودا و کنفوسیوس در همین روزگار زیستند.",
+    "ur": "پہلے آشور اور پھر نیا بابل مشرقِ قریب پر چھائے رہے اور یونانی شہر بحیرۂ روم کے گرد پھیل گئے۔ بدھ اور کنفیوشس اسی دور میں ہوئے۔",
+    "es": "Asiria y después la Nueva Babilonia dominaron el Próximo Oriente, mientras las ciudades griegas se extendían por el Mediterráneo. Buda y Confucio vivieron en esta época.",
+    "de": "Assyrien und dann das Neubabylonische Reich beherrschten den Vorderen Orient, griechische Städte breiteten sich ums Mittelmeer aus. Buddha und Konfuzius lebten in dieser Zeit.",
+    "id": "Asiria lalu Babilonia Baru menguasai Timur Dekat, sementara kota-kota Yunani menyebar di sekitar Laut Tengah. Buddha dan Konfusius hidup pada masa ini.",
+    "ru": "Ближним Востоком владели Ассирия, а затем Нововавилонское царство; греческие города расселялись по Средиземноморью. В эту эпоху жили Будда и Конфуций."
+   }
+  },
+  {
+   "from": -500,
+   "to": -323,
+   "title": {
+    "ar": "فارس الأخمينية واليونان الكلاسيكية",
+    "en": "Achaemenid Persia and classical Greece",
+    "fr": "La Perse achéménide et la Grèce classique",
+    "tr": "Ahameniş Persleri ve klasik Yunan",
+    "fa": "ایران هخامنشی و یونان کلاسیک",
+    "ur": "ہخامنشی فارس اور کلاسیکی یونان",
+    "es": "La Persia aqueménida y la Grecia clásica",
+    "de": "Das Perserreich und das klassische Griechenland",
+    "id": "Persia Akhemeniyah dan Yunani klasik",
+    "ru": "Ахеменидская Персия и классическая Греция"
+   },
+   "text": {
+    "ar": "حكمت الإمبراطورية الأخمينية من السند إلى مصر، وصدّتها أثينا وإسبرطة في الحروب الفارسية. ثم اجتاح الإسكندر المقدوني الإمبراطورية كلها.",
+    "en": "The Achaemenid Empire ruled from the Indus to Egypt, and Athens and Sparta held it off in the Persian Wars. Then Alexander of Macedon conquered the whole empire.",
+    "fr": "L’Empire achéménide règne de l’Indus à l’Égypte ; Athènes et Sparte le repoussent lors des guerres médiques. Puis Alexandre de Macédoine conquiert tout l’empire.",
+    "tr": "Ahameniş İmparatorluğu İndus'tan Mısır'a uzanıyordu; Atina ve Sparta onu Pers Savaşları'nda durdurdu. Sonra Makedonyalı İskender imparatorluğun tamamını fethetti.",
+    "fa": "شاهنشاهی هخامنشی از سند تا مصر را در دست داشت و آتن و اسپارت در جنگ‌های ایران و یونان در برابرش ایستادند. سپس اسکندر مقدونی سراسر شاهنشاهی را گشود.",
+    "ur": "ہخامنشی سلطنت سندھ سے مصر تک پھیلی تھی اور فارسی جنگوں میں ایتھنز اور سپارٹا نے اسے روکا۔ پھر مقدونیہ کے سکندر نے پوری سلطنت فتح کر لی۔",
+    "es": "El Imperio aqueménida gobernaba del Indo a Egipto, y Atenas y Esparta lo frenaron en las guerras médicas. Luego Alejandro de Macedonia conquistó todo el imperio.",
+    "de": "Das Achämenidenreich reichte vom Indus bis Ägypten; Athen und Sparta hielten es in den Perserkriegen auf. Dann eroberte Alexander von Makedonien das ganze Reich.",
+    "id": "Kekaisaran Akhemeniyah memerintah dari Indus hingga Mesir, dan Athena serta Sparta menahannya dalam Perang Persia. Lalu Aleksander dari Makedonia menaklukkan seluruh kekaisaran.",
+    "ru": "Держава Ахеменидов простиралась от Инда до Египта; Афины и Спарта отразили её в Греко-персидских войнах. Затем Александр Македонский завоевал всю империю."
+   }
+  },
+  {
+   "from": -323,
+   "to": -200,
+   "title": {
+    "ar": "العالم الهلنستي وأوائل الإمبراطوريات الكبرى",
+    "en": "The Hellenistic world and great unifiers",
+    "fr": "Le monde hellénistique et les grands unificateurs",
+    "tr": "Helenistik dünya ve büyük birleştiriciler",
+    "fa": "جهان هلنیستی و یکپارچه‌سازان بزرگ",
+    "ur": "ہیلینی دنیا اور بڑے متحد کرنے والے",
+    "es": "El mundo helenístico y los grandes unificadores",
+    "de": "Die hellenistische Welt und große Einiger",
+    "id": "Dunia Helenistik dan para pemersatu besar",
+    "ru": "Эллинистический мир и великие объединители"
+   },
+   "text": {
+    "ar": "تقاسم قادة الإسكندر إمبراطوريته، وصارت الإسكندرية مركزًا للعلم. ووحّد أشوكا معظم الهند، ووحّد تشين شي هوانغ الصين.",
+    "en": "Alexander's generals divided his empire, and Alexandria became a centre of learning. Ashoka united most of India and Qin Shi Huang united China.",
+    "fr": "Les généraux d’Alexandre se partagent son empire et Alexandrie devient un foyer du savoir. Ashoka unifie la majeure partie de l’Inde et Qin Shi Huang unifie la Chine.",
+    "tr": "İskender'in komutanları imparatorluğunu paylaştı, İskenderiye bir bilim merkezi oldu. Aşoka Hindistan'ın çoğunu, Qin Shi Huang ise Çin'i birleştirdi.",
+    "fa": "سرداران اسکندر قلمرو او را میان خود بخش کردند و اسکندریه کانون دانش شد. آشوکا بیشتر هند و چین‌شی‌هوانگ چین را یکپارچه کردند.",
+    "ur": "سکندر کے جرنیلوں نے اس کی سلطنت بانٹ لی اور اسکندریہ علم کا مرکز بنا۔ اشوک نے ہندوستان کے بیشتر حصے اور چن شی ہوانگ نے چین کو متحد کیا۔",
+    "es": "Los generales de Alejandro se repartieron su imperio y Alejandría se convirtió en un centro del saber. Ashoka unió la mayor parte de la India y Qin Shi Huang unificó China.",
+    "de": "Alexanders Feldherren teilten sein Reich, Alexandria wurde ein Zentrum der Gelehrsamkeit. Ashoka einte den größten Teil Indiens, Qin Shi Huang einte China.",
+    "id": "Para jenderal Aleksander membagi kekaisarannya, dan Aleksandria menjadi pusat ilmu. Ashoka menyatukan sebagian besar India dan Qin Shi Huang menyatukan Tiongkok.",
+    "ru": "Полководцы Александра разделили его державу, а Александрия стала центром учёности. Ашока объединил большую часть Индии, а Цинь Шихуанди — Китай."
+   }
+  },
+  {
+   "from": -200,
+   "to": 1,
+   "title": {
+    "ar": "صعود روما وأسرة هان",
+    "en": "The rise of Rome and the Han",
+    "fr": "L’essor de Rome et des Han",
+    "tr": "Roma'nın ve Han'ın yükselişi",
+    "fa": "برآمدن روم و هان",
+    "ur": "روم اور ہان کا عروج",
+    "es": "El ascenso de Roma y de los Han",
+    "de": "Der Aufstieg Roms und der Han",
+    "id": "Kebangkitan Roma dan Han",
+    "ru": "Возвышение Рима и Хань"
+   },
+   "text": {
+    "ar": "انتصرت روما على قرطاج وبسطت سلطانها على المتوسط، وحكمت أسرة هان الصين وفتحت طريق الحرير. وبين الإمبراطوريتين قامت دولة الفرث.",
+    "en": "Rome defeated Carthage and took control of the Mediterranean, while the Han ruled China and opened the Silk Road. Between the two empires stood Parthia.",
+    "fr": "Rome vainc Carthage et prend le contrôle de la Méditerranée, tandis que les Han gouvernent la Chine et ouvrent la route de la soie. Entre les deux se dresse l’empire parthe.",
+    "tr": "Roma Kartaca'yı yenip Akdeniz'e hâkim oldu; Han hanedanı Çin'i yönetip İpek Yolu'nu açtı. İki imparatorluğun arasında Partlar vardı.",
+    "fa": "روم کارتاژ را شکست داد و بر مدیترانه چیره شد و دودمان هان بر چین فرمان راند و راه ابریشم را گشود. میان این دو امپراتوری، اشکانیان بودند.",
+    "ur": "روم نے قرطاجنہ کو شکست دے کر بحیرۂ روم پر قبضہ کیا جبکہ ہان خاندان نے چین پر حکومت کی اور شاہراہِ ریشم کھولی۔ دونوں سلطنتوں کے بیچ پارتھی سلطنت تھی۔",
+    "es": "Roma venció a Cartago y dominó el Mediterráneo, mientras los Han gobernaban China y abrían la Ruta de la Seda. Entre ambos imperios se alzaba Partia.",
+    "de": "Rom besiegte Karthago und beherrschte das Mittelmeer, während die Han China regierten und die Seidenstraße öffneten. Zwischen beiden Reichen lag das Partherreich.",
+    "id": "Roma mengalahkan Kartago dan menguasai Laut Tengah, sementara Dinasti Han memerintah Tiongkok dan membuka Jalur Sutra. Di antara kedua kekaisaran itu berdiri Partia.",
+    "ru": "Рим победил Карфаген и овладел Средиземноморьем, а династия Хань правила Китаем и открыла Шёлковый путь. Между двумя империями лежала Парфия."
+   }
+  },
+  {
+   "from": 1,
+   "to": 200,
+   "title": {
+    "ar": "السلام الروماني وطريق الحرير",
+    "en": "The Roman peace and the Silk Road",
+    "fr": "La paix romaine et la route de la soie",
+    "tr": "Roma barışı ve İpek Yolu",
+    "fa": "صلح رومی و راه ابریشم",
+    "ur": "رومی امن اور شاہراہِ ریشم",
+    "es": "La paz romana y la Ruta de la Seda",
+    "de": "Der römische Friede und die Seidenstraße",
+    "id": "Damai Romawi dan Jalur Sutra",
+    "ru": "Римский мир и Шёлковый путь"
+   },
+   "text": {
+    "ar": "بلغت روما أوسع حدودها وعمّ السلام الروماني أرجاءها، وانتشرت المسيحية في مدنها. وربط طريق الحرير بين روما والفرث والكوشان والصين.",
+    "en": "Rome reached its widest borders under the Pax Romana, and Christianity spread through its cities. The Silk Road linked Rome, Parthia, the Kushans and Han China.",
+    "fr": "Rome atteint sa plus grande étendue sous la Pax Romana et le christianisme se diffuse dans ses villes. La route de la soie relie Rome, les Parthes, les Kouchans et la Chine des Han.",
+    "tr": "Roma, Pax Romana döneminde en geniş sınırlarına ulaştı; Hristiyanlık kentlerine yayıldı. İpek Yolu Roma'yı, Partları, Kuşanları ve Han Çini'ni birbirine bağladı.",
+    "fa": "روم در دوران صلح رومی به گسترده‌ترین مرزهایش رسید و مسیحیت در شهرهایش پراکنده شد. راه ابریشم روم، اشکانیان، کوشانیان و چین هان را به هم پیوند داد.",
+    "ur": "پاکس رومانا کے دور میں روم اپنی وسیع ترین سرحدوں تک پہنچا اور مسیحیت اس کے شہروں میں پھیلی۔ شاہراہِ ریشم نے روم، پارتھیوں، کشانوں اور ہان چین کو جوڑا۔",
+    "es": "Roma alcanzó su máxima extensión bajo la Pax Romana y el cristianismo se difundió por sus ciudades. La Ruta de la Seda unía Roma, Partia, los kushanas y la China Han.",
+    "de": "Unter der Pax Romana erreichte Rom seine größte Ausdehnung, das Christentum verbreitete sich in seinen Städten. Die Seidenstraße verband Rom, die Parther, die Kuschan und Han-China.",
+    "id": "Romawi mencapai wilayah terluasnya pada masa Pax Romana, dan agama Kristen menyebar di kota-kotanya. Jalur Sutra menghubungkan Roma, Partia, Kushan, dan Tiongkok Han.",
+    "ru": "В эпоху Pax Romana Рим достиг наибольших границ, а христианство распространялось по его городам. Шёлковый путь связывал Рим, Парфию, Кушан и ханьский Китай."
+   }
+  },
+  {
+   "from": 200,
+   "to": 400,
+   "title": {
+    "ar": "الساسانيون والغوبتا وتحول روما",
+    "en": "Sasanians, Guptas and a changing Rome",
+    "fr": "Sassanides, Gupta et une Rome qui change",
+    "tr": "Sasaniler, Guptalar ve değişen Roma",
+    "fa": "ساسانیان، گوپتاها و دگرگونی روم",
+    "ur": "ساسانی، گپت اور بدلتا روم",
+    "es": "Sasánidas, Guptas y una Roma que cambia",
+    "de": "Sassaniden, Guptas und ein Rom im Wandel",
+    "id": "Sasaniyah, Gupta, dan Roma yang berubah",
+    "ru": "Сасаниды, Гупты и меняющийся Рим"
+   },
+   "text": {
+    "ar": "قامت الدولة الساسانية في إيران، وازدهرت الهند في عصر الغوبتا الذهبي. واعتنقت روما المسيحية في عهد قسطنطين ونقلت عاصمتها إلى القسطنطينية.",
+    "en": "The Sasanian Empire rose in Iran and India enjoyed the golden age of the Guptas. Under Constantine Rome turned Christian and moved its capital to Constantinople.",
+    "fr": "L’Empire sassanide naît en Iran et l’Inde connaît l’âge d’or des Gupta. Sous Constantin, Rome devient chrétienne et transfère sa capitale à Constantinople.",
+    "tr": "İran'da Sasani İmparatorluğu doğdu, Hindistan Gupta altın çağını yaşadı. Konstantin döneminde Roma Hristiyanlığa geçti ve başkentini Konstantinopolis'e taşıdı.",
+    "fa": "شاهنشاهی ساسانی در ایران برآمد و هند عصر زرین گوپتاها را گذراند. روم در روزگار کنستانتین مسیحی شد و پایتختش را به قسطنطنیه برد.",
+    "ur": "ایران میں ساسانی سلطنت ابھری اور ہندوستان میں گپت خاندان کا سنہری دور آیا۔ قسطنطین کے عہد میں روم نے مسیحیت اپنائی اور دارالحکومت قسطنطنیہ منتقل کیا۔",
+    "es": "El Imperio sasánida surgió en Irán y la India vivió la edad de oro de los Gupta. Con Constantino, Roma se hizo cristiana y trasladó su capital a Constantinopla.",
+    "de": "In Iran entstand das Sassanidenreich, Indien erlebte das goldene Zeitalter der Gupta. Unter Konstantin wurde Rom christlich und verlegte seine Hauptstadt nach Konstantinopel.",
+    "id": "Kekaisaran Sasaniyah bangkit di Iran dan India menikmati zaman keemasan Gupta. Di bawah Konstantinus, Roma menjadi Kristen dan memindahkan ibu kotanya ke Konstantinopel.",
+    "ru": "В Иране возникла держава Сасанидов, Индия переживала золотой век Гуптов. При Константине Рим принял христианство и перенёс столицу в Константинополь."
+   }
+  },
+  {
+   "from": 400,
+   "to": 600,
+   "title": {
+    "ar": "سقوط روما الغربية وعصر جستنيان",
+    "en": "The fall of western Rome and Justinian",
+    "fr": "La chute de Rome en Occident et Justinien",
+    "tr": "Batı Roma'nın çöküşü ve Justinianus",
+    "fa": "فروپاشی روم غربی و یوستینیانوس",
+    "ur": "مغربی روم کا زوال اور جسٹینین",
+    "es": "La caída de Roma occidental y Justiniano",
+    "de": "Der Fall Westroms und Justinian",
+    "id": "Runtuhnya Romawi Barat dan Yustinianus",
+    "ru": "Падение Западного Рима и Юстиниан"
+   },
+   "text": {
+    "ar": "سقطت روما الغربية أمام القبائل الجرمانية وبقيت بيزنطة في الشرق، وأعاد جستنيان فتح جزء من الغرب. وتنازعت بيزنطة وفارس الساسانية، وحكمت أكسوم البحر الأحمر.",
+    "en": "Western Rome fell to Germanic peoples while Byzantium lived on in the east, and Justinian won back part of the west. Byzantium and Sasanian Persia fought, and Aksum ruled the Red Sea.",
+    "fr": "L’Occident romain tombe sous les peuples germaniques tandis que Byzance survit à l’est ; Justinien reconquiert une partie de l’Ouest. Byzance et la Perse sassanide s’affrontent, et Aksoum domine la mer Rouge.",
+    "tr": "Batı Roma Germen halklarına yenildi, Bizans doğuda yaşamayı sürdürdü ve Justinianus batının bir kısmını geri aldı. Bizans ile Sasani İranı savaştı, Aksum Kızıldeniz'e egemen oldu.",
+    "fa": "روم غربی به دست قوم‌های ژرمن افتاد و بیزانس در شرق پایدار ماند و یوستینیانوس بخشی از غرب را بازپس گرفت. بیزانس و ایران ساسانی با هم جنگیدند و اکسوم بر دریای سرخ فرمان راند.",
+    "ur": "مغربی روم جرمن قبائل کے ہاتھوں گرا جبکہ بازنطینی سلطنت مشرق میں قائم رہی اور جسٹینین نے مغرب کا کچھ حصہ واپس لیا۔ بازنطینی اور ساسانی فارس لڑتے رہے اور اکسوم بحیرۂ احمر پر حاوی رہا۔",
+    "es": "La Roma occidental cayó ante los pueblos germánicos mientras Bizancio perduraba en Oriente, y Justiniano recuperó parte del oeste. Bizancio y la Persia sasánida se enfrentaron, y Aksum dominó el mar Rojo.",
+    "de": "Westrom fiel an germanische Völker, Byzanz bestand im Osten fort, und Justinian gewann einen Teil des Westens zurück. Byzanz und das Sassanidenreich kämpften, Aksum beherrschte das Rote Meer.",
+    "id": "Romawi Barat jatuh ke tangan bangsa Jermanik sementara Bizantium bertahan di timur, dan Yustinianus merebut kembali sebagian barat. Bizantium dan Persia Sasaniyah berperang, dan Aksum menguasai Laut Merah.",
+    "ru": "Западная Римская империя пала под ударами германцев, а Византия устояла на востоке, и Юстиниан вернул часть запада. Византия воевала с сасанидским Ираном, а Аксум господствовал на Красном море."
+   }
+  },
+  {
+   "from": 600,
+   "to": 700,
+   "title": {
+    "ar": "ظهور الإسلام",
+    "en": "The rise of Islam",
+    "fr": "L’essor de l’islam",
+    "tr": "İslam'ın doğuşu",
+    "fa": "برآمدن اسلام",
+    "ur": "اسلام کا ظہور",
+    "es": "El nacimiento del islam",
+    "de": "Der Aufstieg des Islam",
+    "id": "Kebangkitan Islam",
+    "ru": "Возникновение ислама"
+   },
+   "text": {
+    "ar": "بُعث النبي محمد ﷺ في مكة، وبعد الهجرة توحدت الجزيرة العربية. ثم فتح الخلفاء الراشدون والأمويون الشام والعراق ومصر وفارس، وقامت أسرة تانغ في الصين.",
+    "en": "The Prophet Muhammad preached in Mecca, and after the Hijra Arabia was united. The Rashidun and Umayyad caliphs then took Syria, Iraq, Egypt and Persia, while the Tang rose in China.",
+    "fr": "Le prophète Mahomet prêche à La Mecque et, après l’Hégire, l’Arabie s’unit. Les califes rashidun puis omeyyades prennent la Syrie, l’Irak, l’Égypte et la Perse, tandis que les Tang s’imposent en Chine.",
+    "tr": "Hz. Muhammed Mekke'de tebliğe başladı; hicretten sonra Arabistan birleşti. Ardından Raşid ve Emevi halifeleri Suriye, Irak, Mısır ve İran'ı aldı; Çin'de Tang hanedanı yükseldi.",
+    "fa": "پیامبر اسلام در مکه به دعوت پرداخت و پس از هجرت عربستان یکپارچه شد. سپس خلفای راشدین و امویان شام، عراق، مصر و ایران را گشودند و دودمان تانگ در چین برآمد.",
+    "ur": "نبی اکرم ﷺ نے مکہ میں دعوت دی اور ہجرت کے بعد جزیرہ نمائے عرب متحد ہوا۔ پھر خلفائے راشدین اور امویوں نے شام، عراق، مصر اور فارس فتح کیے اور چین میں تانگ خاندان ابھرا۔",
+    "es": "El profeta Mahoma predicó en La Meca y, tras la Hégira, Arabia quedó unida. Después los califas ortodoxos y omeyas tomaron Siria, Irak, Egipto y Persia, mientras los Tang surgían en China.",
+    "de": "Der Prophet Mohammed predigte in Mekka, nach der Hidschra wurde Arabien geeint. Dann eroberten die rechtgeleiteten und die umayyadischen Kalifen Syrien, den Irak, Ägypten und Persien, während in China die Tang aufstiegen.",
+    "id": "Nabi Muhammad berdakwah di Mekah, dan setelah Hijrah Jazirah Arab bersatu. Lalu Khulafaur Rasyidin dan Umayyah menaklukkan Suriah, Irak, Mesir, dan Persia, sementara Dinasti Tang bangkit di Tiongkok.",
+    "ru": "Пророк Мухаммад проповедовал в Мекке, а после хиджры Аравия объединилась. Затем праведные халифы и Омейяды овладели Сирией, Ираком, Египтом и Персией, а в Китае утвердилась династия Тан."
+   }
+  },
+  {
+   "from": 700,
+   "to": 800,
+   "title": {
+    "ar": "من الأمويين إلى العباسيين",
+    "en": "From the Umayyads to the Abbasids",
+    "fr": "Des Omeyyades aux Abbassides",
+    "tr": "Emevilerden Abbasilere",
+    "fa": "از امویان تا عباسیان",
+    "ur": "امویوں سے عباسیوں تک",
+    "es": "De los omeyas a los abasíes",
+    "de": "Von den Umayyaden zu den Abbasiden",
+    "id": "Dari Umayyah ke Abbasiyah",
+    "ru": "От Омейядов к Аббасидам"
+   },
+   "text": {
+    "ar": "امتدت الدولة الأموية من الأندلس إلى السند، ثم قامت الدولة العباسية وبنت بغداد. وفي أوروبا وحّد شارلمان معظم الغرب.",
+    "en": "The Umayyad caliphate stretched from al-Andalus to Sindh; then the Abbasids took power and built Baghdad. In Europe Charlemagne united most of the west.",
+    "fr": "Le califat omeyyade s’étend d’al-Andalus au Sind ; puis les Abbassides prennent le pouvoir et fondent Bagdad. En Europe, Charlemagne unit la plus grande partie de l’Occident.",
+    "tr": "Emevi hilafeti Endülüs'ten Sind'e uzandı; sonra Abbasiler iktidarı alıp Bağdat'ı kurdu. Avrupa'da Şarlman batının çoğunu birleştirdi.",
+    "fa": "خلافت اموی از اندلس تا سند گسترده بود؛ سپس عباسیان به قدرت رسیدند و بغداد را ساختند. در اروپا شارلمانی بیشتر غرب را یکپارچه کرد.",
+    "ur": "اموی خلافت اندلس سے سندھ تک پھیلی تھی؛ پھر عباسیوں نے اقتدار سنبھالا اور بغداد بسایا۔ یورپ میں شارلیمین نے مغرب کے بیشتر حصے کو متحد کیا۔",
+    "es": "El califato omeya se extendía de al-Ándalus al Sind; después los abasíes tomaron el poder y fundaron Bagdad. En Europa, Carlomagno unió la mayor parte del occidente.",
+    "de": "Das Kalifat der Umayyaden reichte von al-Andalus bis Sindh; dann übernahmen die Abbasiden die Macht und gründeten Bagdad. In Europa einte Karl der Große den größten Teil des Westens.",
+    "id": "Kekhalifahan Umayyah membentang dari al-Andalus hingga Sindh; lalu Abbasiyah berkuasa dan membangun Bagdad. Di Eropa Karel Agung menyatukan sebagian besar barat.",
+    "ru": "Омейядский халифат простирался от аль-Андалуса до Синда; затем власть взяли Аббасиды и построили Багдад. В Европе Карл Великий объединил большую часть Запада."
+   }
+  },
+  {
+   "from": 800,
+   "to": 900,
+   "title": {
+    "ar": "العصر الذهبي لبغداد",
+    "en": "Baghdad's golden age",
+    "fr": "L’âge d’or de Bagdad",
+    "tr": "Bağdat'ın altın çağı",
+    "fa": "عصر زرین بغداد",
+    "ur": "بغداد کا سنہری دور",
+    "es": "La edad de oro de Bagdad",
+    "de": "Bagdads goldenes Zeitalter",
+    "id": "Zaman keemasan Bagdad",
+    "ru": "Золотой век Багдада"
+   },
+   "text": {
+    "ar": "ازدهرت بغداد بالترجمة والعلم في بيت الحكمة، وكتب الخوارزمي في الجبر. وفي الشمال أغار الفايكنغ على أوروبا، وكانت قرطبة الأموية من أكبر مدن العالم.",
+    "en": "Baghdad thrived on translation and science in the House of Wisdom, where al-Khwarizmi wrote on algebra. Vikings raided Europe from the north, and Umayyad Córdoba was among the world's great cities.",
+    "fr": "Bagdad prospère grâce à la traduction et aux sciences de la Maison de la sagesse, où al-Khwârizmî écrit sur l’algèbre. Les Vikings razzient l’Europe et Cordoue l’omeyyade compte parmi les grandes villes du monde.",
+    "tr": "Bağdat, Harizmi'nin cebir üzerine yazdığı Beytü'l-Hikme'deki çeviri ve bilimle parladı. Vikingler kuzeyden Avrupa'ya akın etti, Emevi Kurtuba'sı dünyanın büyük kentlerinden biriydi.",
+    "fa": "بغداد با ترجمه و دانش در بیت‌الحکمه شکوفا شد و خوارزمی در آنجا دربارهٔ جبر نوشت. وایکینگ‌ها از شمال به اروپا تاختند و قرطبهٔ اموی از شهرهای بزرگ جهان بود.",
+    "ur": "بیت الحکمہ میں ترجمے اور علم سے بغداد چمکا جہاں خوارزمی نے الجبرا پر لکھا۔ شمال سے وائکنگز نے یورپ پر یلغار کی اور اموی قرطبہ دنیا کے بڑے شہروں میں تھا۔",
+    "es": "Bagdad prosperó con la traducción y la ciencia de la Casa de la Sabiduría, donde al-Juarismi escribió sobre álgebra. Los vikingos asaltaban Europa desde el norte y la Córdoba omeya era una de las grandes ciudades del mundo.",
+    "de": "Bagdad blühte durch Übersetzung und Wissenschaft im Haus der Weisheit, wo al-Chwarizmi über Algebra schrieb. Wikinger überfielen Europa von Norden, das umayyadische Córdoba gehörte zu den großen Städten der Welt.",
+    "id": "Bagdad berjaya lewat penerjemahan dan ilmu di Baitul Hikmah, tempat al-Khawarizmi menulis tentang aljabar. Bangsa Viking menyerbu Eropa dari utara, dan Kordoba Umayyah termasuk kota besar dunia.",
+    "ru": "Багдад процветал благодаря переводам и наукам Дома мудрости, где аль-Хорезми писал об алгебре. Викинги совершали набеги на Европу с севера, а омейядская Кордова была одним из великих городов мира."
+   }
+  },
+  {
+   "from": 900,
+   "to": 1000,
+   "title": {
+    "ar": "خلافات متعددة",
+    "en": "Many caliphates",
+    "fr": "Plusieurs califats",
+    "tr": "Birden çok hilafet",
+    "fa": "خلافت‌های چندگانه",
+    "ur": "کئی خلافتیں",
+    "es": "Varios califatos",
+    "de": "Mehrere Kalifate",
+    "id": "Banyak kekhalifahan",
+    "ru": "Несколько халифатов"
+   },
+   "text": {
+    "ar": "قامت الخلافة الفاطمية وبنت القاهرة، وأعلن عبد الرحمن الناصر الخلافة في قرطبة. وقامت أسرة سونغ في الصين، وازدهرت مملكة غانا بتجارة الذهب.",
+    "en": "The Fatimid caliphate rose and founded Cairo, and Abd al-Rahman III proclaimed a caliphate in Córdoba. The Song came to power in China, and the kingdom of Ghana grew rich on gold.",
+    "fr": "Le califat fatimide naît et fonde Le Caire, et Abd al-Rahman III proclame un califat à Cordoue. Les Song prennent le pouvoir en Chine et le royaume du Ghana s’enrichit grâce à l’or.",
+    "tr": "Fatımi hilafeti kuruldu ve Kahire'yi inşa etti; III. Abdurrahman Kurtuba'da hilafet ilan etti. Çin'de Song hanedanı başa geçti, Gana Krallığı altınla zenginleşti.",
+    "fa": "خلافت فاطمی برآمد و قاهره را بنیان نهاد و عبدالرحمان سوم در قرطبه خلافت اعلام کرد. دودمان سونگ در چین به قدرت رسید و پادشاهی غانا با طلا ثروتمند شد.",
+    "ur": "فاطمی خلافت قائم ہوئی اور قاہرہ بسایا، اور عبدالرحمٰن سوم نے قرطبہ میں خلافت کا اعلان کیا۔ چین میں سونگ خاندان برسرِ اقتدار آیا اور سلطنتِ گھانا سونے سے مالا مال ہوئی۔",
+    "es": "Surgió el califato fatimí, que fundó El Cairo, y Abderramán III proclamó un califato en Córdoba. Los Song llegaron al poder en China y el reino de Ghana se enriqueció con el oro.",
+    "de": "Das Kalifat der Fatimiden entstand und gründete Kairo, Abd ar-Rahman III. rief in Córdoba ein Kalifat aus. In China kamen die Song an die Macht, das Reich Ghana wurde durch Gold reich.",
+    "id": "Kekhalifahan Fatimiyah berdiri dan mendirikan Kairo, dan Abdurrahman III memproklamasikan kekhalifahan di Kordoba. Dinasti Song berkuasa di Tiongkok, dan Kerajaan Ghana makmur berkat emas.",
+    "ru": "Возник Фатимидский халифат, основавший Каир, а Абд ар-Рахман III провозгласил халифат в Кордове. В Китае к власти пришла династия Сун, а царство Гана разбогатело на золоте."
+   }
+  },
+  {
+   "from": 1000,
+   "to": 1100,
+   "title": {
+    "ar": "السلاجقة وبداية الحروب الصليبية",
+    "en": "The Seljuks and the first crusade",
+    "fr": "Les Seldjoukides et la première croisade",
+    "tr": "Selçuklular ve ilk Haçlı Seferi",
+    "fa": "سلجوقیان و نخستین جنگ صلیبی",
+    "ur": "سلجوق اور پہلی صلیبی جنگ",
+    "es": "Los selyúcidas y la primera cruzada",
+    "de": "Die Seldschuken und der erste Kreuzzug",
+    "id": "Seljuk dan Perang Salib pertama",
+    "ru": "Сельджуки и первый крестовый поход"
+   },
+   "text": {
+    "ar": "دخل السلاجقة بغداد وهزموا بيزنطة في ملاذكرد، وكتب ابن سينا والبيروني أعظم مؤلفاتهما. وفي آخر القرن انطلقت الحملة الصليبية الأولى.",
+    "en": "The Seljuks entered Baghdad and beat Byzantium at Manzikert, while Ibn Sina and al-Biruni wrote their greatest works. At the century's end the First Crusade set out.",
+    "fr": "Les Seldjoukides entrent à Bagdad et battent Byzance à Manzikert, tandis qu’Avicenne et al-Biruni écrivent leurs grandes œuvres. À la fin du siècle part la première croisade.",
+    "tr": "Selçuklular Bağdat'a girdi ve Malazgirt'te Bizans'ı yendi; İbn Sina ve Biruni en büyük eserlerini yazdı. Yüzyılın sonunda Birinci Haçlı Seferi başladı.",
+    "fa": "سلجوقیان به بغداد درآمدند و بیزانس را در ملازگرد شکست دادند و ابن‌سینا و بیرونی بزرگ‌ترین آثارشان را نوشتند. در پایان سده نخستین جنگ صلیبی آغاز شد.",
+    "ur": "سلجوق بغداد میں داخل ہوئے اور ملازگرد میں بازنطینیوں کو ہرایا، جبکہ ابن سینا اور البیرونی نے اپنی عظیم تصانیف لکھیں۔ صدی کے آخر میں پہلی صلیبی جنگ شروع ہوئی۔",
+    "es": "Los selyúcidas entraron en Bagdad y vencieron a Bizancio en Manzikert, mientras Avicena y al-Biruni escribían sus grandes obras. A finales del siglo partió la primera cruzada.",
+    "de": "Die Seldschuken zogen in Bagdad ein und schlugen Byzanz bei Manzikert, Avicenna und al-Biruni schrieben ihre großen Werke. Am Ende des Jahrhunderts brach der Erste Kreuzzug auf.",
+    "id": "Bangsa Seljuk memasuki Bagdad dan mengalahkan Bizantium di Manzikert, sementara Ibnu Sina dan al-Biruni menulis karya terbesar mereka. Di akhir abad, Perang Salib Pertama dimulai.",
+    "ru": "Сельджуки вошли в Багдад и разбили Византию при Манцикерте, а Ибн Сина и аль-Бируни создали свои главные труды. В конце века выступил Первый крестовый поход."
+   }
+  },
+  {
+   "from": 1100,
+   "to": 1200,
+   "title": {
+    "ar": "عصر صلاح الدين",
+    "en": "The age of Saladin",
+    "fr": "L’époque de Saladin",
+    "tr": "Selahaddin çağı",
+    "fa": "روزگار صلاح‌الدین",
+    "ur": "صلاح الدین کا دور",
+    "es": "La época de Saladino",
+    "de": "Das Zeitalter Saladins",
+    "id": "Zaman Salahuddin",
+    "ru": "Эпоха Саладина"
+   },
+   "text": {
+    "ar": "قامت ممالك صليبية في الشام، ثم وحّد نور الدين وصلاح الدين مصر والشام واستعاد صلاح الدين القدس عام 1187. وبُني معبد أنغكور وات في كمبوديا.",
+    "en": "Crusader states took hold in the Levant; then Nur al-Din and Saladin united Egypt and Syria, and Saladin retook Jerusalem in 1187. Angkor Wat was built in Cambodia.",
+    "fr": "Des États croisés s’installent au Levant ; puis Nur al-Din et Saladin unissent l’Égypte et la Syrie, et Saladin reprend Jérusalem en 1187. Angkor Vat est bâti au Cambodge.",
+    "tr": "Haçlı devletleri Levant'a yerleşti; sonra Nureddin ve Selahaddin Mısır ile Suriye'yi birleştirdi ve Selahaddin 1187'de Kudüs'ü geri aldı. Kamboçya'da Angkor Vat yapıldı.",
+    "fa": "دولت‌های صلیبی در شام جا گرفتند؛ سپس نورالدین و صلاح‌الدین مصر و شام را یکی کردند و صلاح‌الدین در ۱۱۸۷ بیت‌المقدس را بازپس گرفت. انگکور وات در کامبوج ساخته شد.",
+    "ur": "شام میں صلیبی ریاستیں قائم ہوئیں؛ پھر نور الدین اور صلاح الدین نے مصر و شام کو متحد کیا اور صلاح الدین نے 1187 میں بیت المقدس واپس لیا۔ کمبوڈیا میں انگکور وات تعمیر ہوا۔",
+    "es": "Los estados cruzados se asentaron en el Levante; después Nur al-Din y Saladino unieron Egipto y Siria, y Saladino recuperó Jerusalén en 1187. En Camboya se construyó Angkor Wat.",
+    "de": "In der Levante entstanden Kreuzfahrerstaaten; dann einten Nur ad-Din und Saladin Ägypten und Syrien, und Saladin eroberte 1187 Jerusalem zurück. In Kambodscha wurde Angkor Wat gebaut.",
+    "id": "Negara-negara Tentara Salib berdiri di Syam; lalu Nuruddin dan Salahuddin menyatukan Mesir dan Suriah, dan Salahuddin merebut kembali Yerusalem pada 1187. Angkor Wat dibangun di Kamboja.",
+    "ru": "В Леванте утвердились государства крестоносцев; затем Нур ад-Дин и Саладин объединили Египет и Сирию, и в 1187 году Саладин вернул Иерусалим. В Камбодже был построен Ангкор-Ват."
+   }
+  },
+  {
+   "from": 1200,
+   "to": 1300,
+   "title": {
+    "ar": "عاصفة المغول",
+    "en": "The Mongol storm",
+    "fr": "La tempête mongole",
+    "tr": "Moğol fırtınası",
+    "fa": "توفان مغول",
+    "ur": "منگول طوفان",
+    "es": "La tormenta mongola",
+    "de": "Der Mongolensturm",
+    "id": "Badai Mongol",
+    "ru": "Монгольская буря"
+   },
+   "text": {
+    "ar": "أقام جنكيز خان وخلفاؤه أكبر إمبراطورية برية في التاريخ، وأسقطوا بغداد عام 1258. ثم أوقفهم المماليك في عين جالوت، وقامت مملكة مالي في غرب أفريقيا.",
+    "en": "Genghis Khan and his heirs built the largest land empire in history and sacked Baghdad in 1258. The Mamluks stopped them at Ain Jalut, and the Mali empire rose in West Africa.",
+    "fr": "Gengis Khan et ses héritiers bâtissent le plus grand empire terrestre de l’histoire et prennent Bagdad en 1258. Les Mamelouks les arrêtent à Aïn Djalout, et l’empire du Mali s’élève en Afrique de l’Ouest.",
+    "tr": "Cengiz Han ve ardılları tarihin en büyük kara imparatorluğunu kurdu ve 1258'de Bağdat'ı yağmaladı. Memlükler onları Ayn Calut'ta durdurdu; Batı Afrika'da Mali İmparatorluğu yükseldi.",
+    "fa": "چنگیزخان و جانشینانش بزرگ‌ترین امپراتوری خشکی تاریخ را ساختند و در ۱۲۵۸ بغداد را گرفتند. ممالیک آنان را در عین جالوت متوقف کردند و امپراتوری مالی در غرب آفریقا برآمد.",
+    "ur": "چنگیز خان اور اس کے جانشینوں نے تاریخ کی سب سے بڑی زمینی سلطنت بنائی اور 1258 میں بغداد کو تاراج کیا۔ عین جالوت میں مملوکوں نے انہیں روکا اور مغربی افریقہ میں سلطنتِ مالی ابھری۔",
+    "es": "Gengis Kan y sus herederos crearon el mayor imperio terrestre de la historia y saquearon Bagdad en 1258. Los mamelucos los detuvieron en Ain Yalut y el imperio de Malí surgió en África occidental.",
+    "de": "Dschingis Khan und seine Erben schufen das größte Landreich der Geschichte und plünderten 1258 Bagdad. Die Mamluken hielten sie bei Ain Dschalut auf, in Westafrika stieg das Mali-Reich auf.",
+    "id": "Jenghis Khan dan para penerusnya membangun kekaisaran darat terbesar dalam sejarah dan menjarah Bagdad pada 1258. Mamluk menghentikan mereka di Ain Jalut, dan Kekaisaran Mali bangkit di Afrika Barat.",
+    "ru": "Чингисхан и его наследники создали крупнейшую сухопутную империю в истории и в 1258 году разорили Багдад. Мамлюки остановили их при Айн-Джалуте, а в Западной Африке поднялась империя Мали."
+   }
+  },
+  {
+   "from": 1300,
+   "to": 1400,
+   "title": {
+    "ar": "الطاعون الأسود ورحلة ابن بطوطة",
+    "en": "The Black Death and Ibn Battuta",
+    "fr": "La Peste noire et Ibn Battûta",
+    "tr": "Kara Ölüm ve İbn Battuta",
+    "fa": "مرگ سیاه و ابن‌بطوطه",
+    "ur": "کالی موت اور ابن بطوطہ",
+    "es": "La peste negra e Ibn Battuta",
+    "de": "Der Schwarze Tod und Ibn Battuta",
+    "id": "Maut Hitam dan Ibnu Batutah",
+    "ru": "Чёрная смерть и Ибн Баттута"
+   },
+   "text": {
+    "ar": "حجّ منسا موسى ملك مالي بذهب كثير، وجاب ابن بطوطة العالم الإسلامي من المغرب إلى الصين. ثم فتك الطاعون الأسود بآسيا وأوروبا، وبدأ العثمانيون صعودهم.",
+    "en": "Mansa Musa of Mali made his golden pilgrimage, and Ibn Battuta travelled the Muslim world from Morocco to China. Then the Black Death swept Asia and Europe, and the Ottomans began their rise.",
+    "fr": "Mansa Moussa du Mali accomplit son pèlerinage chargé d’or, et Ibn Battûta parcourt le monde musulman du Maroc à la Chine. Puis la Peste noire ravage l’Asie et l’Europe, et les Ottomans entament leur ascension.",
+    "tr": "Mali'nin Mansa Musa'sı altın yüklü haccını yaptı, İbn Battuta Fas'tan Çin'e İslam dünyasını dolaştı. Sonra Kara Ölüm Asya ve Avrupa'yı kırıp geçirdi, Osmanlılar yükselişe geçti.",
+    "fa": "منسا موسی پادشاه مالی سفر حج پرطلای خود را انجام داد و ابن‌بطوطه جهان اسلام را از مراکش تا چین پیمود. سپس مرگ سیاه آسیا و اروپا را درنوردید و عثمانیان رو به برآمدن نهادند.",
+    "ur": "مالی کے منسا موسیٰ نے سونے سے لدا حج کیا اور ابن بطوطہ نے مراکش سے چین تک عالمِ اسلام کی سیر کی۔ پھر کالی موت نے ایشیا اور یورپ کو اجاڑا اور عثمانیوں کا عروج شروع ہوا۔",
+    "es": "Mansa Musa de Malí hizo su dorada peregrinación e Ibn Battuta recorrió el mundo islámico de Marruecos a China. Luego la peste negra arrasó Asia y Europa, y los otomanos iniciaron su ascenso.",
+    "de": "Mansa Musa von Mali unternahm seine goldene Pilgerfahrt, Ibn Battuta bereiste die islamische Welt von Marokko bis China. Dann wütete der Schwarze Tod in Asien und Europa, und die Osmanen begannen ihren Aufstieg.",
+    "id": "Mansa Musa dari Mali menunaikan haji penuh emasnya, dan Ibnu Batutah menjelajahi dunia Islam dari Maroko hingga Tiongkok. Lalu Maut Hitam melanda Asia dan Eropa, dan Utsmaniyah mulai bangkit.",
+    "ru": "Манса Муса из Мали совершил свой золотой хадж, а Ибн Баттута объехал мусульманский мир от Марокко до Китая. Затем Чёрная смерть опустошила Азию и Европу, и началось возвышение османов."
+   }
+  },
+  {
+   "from": 1400,
+   "to": 1500,
+   "title": {
+    "ar": "فتح القسطنطينية وبداية الكشوف",
+    "en": "Constantinople and the age of voyages",
+    "fr": "Constantinople et l’âge des voyages",
+    "tr": "İstanbul'un fethi ve keşifler çağı",
+    "fa": "فتح قسطنطنیه و عصر سفرهای دریایی",
+    "ur": "قسطنطنیہ کی فتح اور بحری سفروں کا دور",
+    "es": "Constantinopla y la era de los viajes",
+    "de": "Konstantinopel und das Zeitalter der Entdeckungen",
+    "id": "Konstantinopel dan zaman pelayaran",
+    "ru": "Константинополь и эпоха плаваний"
+   },
+   "text": {
+    "ar": "اجتاح تيمور غرب آسيا، وأبحر تشنغ خه بأساطيل الصين إلى أفريقيا. وفتح محمد الفاتح القسطنطينية عام 1453، وسقطت غرناطة، ووصل كولومبوس إلى الأمريكتين عام 1492.",
+    "en": "Timur swept across western Asia and Zheng He sailed China's fleets to Africa. Mehmed II took Constantinople in 1453; Granada fell and Columbus reached the Americas in 1492.",
+    "fr": "Tamerlan déferle sur l’Asie occidentale et Zheng He mène les flottes chinoises jusqu’en Afrique. Mehmed II prend Constantinople en 1453 ; Grenade tombe et Colomb atteint l’Amérique en 1492.",
+    "tr": "Timur Batı Asya'yı silip süpürdü, Zheng He Çin donanmalarıyla Afrika'ya kadar gitti. Fatih Sultan Mehmed 1453'te İstanbul'u aldı; 1492'de Gırnata düştü ve Kolomb Amerika'ya ulaştı.",
+    "fa": "تیمور غرب آسیا را درنوردید و ژنگ هه ناوگان چین را تا آفریقا برد. محمد دوم در ۱۴۵۳ قسطنطنیه را گشود؛ در ۱۴۹۲ غرناطه سقوط کرد و کلمب به قارهٔ آمریکا رسید.",
+    "ur": "تیمور نے مغربی ایشیا کو روند ڈالا اور ژینگ ہی چینی بیڑوں کو افریقہ تک لے گیا۔ سلطان محمد فاتح نے 1453 میں قسطنطنیہ فتح کیا؛ 1492 میں غرناطہ گرا اور کولمبس امریکہ پہنچا۔",
+    "es": "Tamerlán arrasó Asia occidental y Zheng He llevó las flotas chinas hasta África. Mehmed II tomó Constantinopla en 1453; en 1492 cayó Granada y Colón llegó a América.",
+    "de": "Timur verwüstete Westasien, Zheng He führte Chinas Flotten bis nach Afrika. Mehmed II. eroberte 1453 Konstantinopel; 1492 fiel Granada und Kolumbus erreichte Amerika.",
+    "id": "Timur menyapu Asia Barat dan Zheng He membawa armada Tiongkok hingga Afrika. Mehmed II merebut Konstantinopel pada 1453; pada 1492 Granada jatuh dan Columbus tiba di Amerika.",
+    "ru": "Тимур прошёл по Западной Азии, а Чжэн Хэ привёл китайские флоты к берегам Африки. Мехмед II взял Константинополь в 1453 году; в 1492-м пала Гранада и Колумб достиг Америки."
+   }
+  },
+  {
+   "from": 1500,
+   "to": 1600,
+   "title": {
+    "ar": "عصر الإمبراطوريات الإسلامية الكبرى",
+    "en": "The great Muslim empires",
+    "fr": "Les grands empires musulmans",
+    "tr": "Büyük Müslüman imparatorlukları",
+    "fa": "امپراتوری‌های بزرگ اسلامی",
+    "ur": "بڑی مسلم سلطنتیں",
+    "es": "Los grandes imperios musulmanes",
+    "de": "Die großen muslimischen Reiche",
+    "id": "Kekaisaran Muslim besar",
+    "ru": "Великие мусульманские империи"
+   },
+   "text": {
+    "ar": "بلغ العثمانيون ذروتهم في عهد سليمان القانوني، وقام الصفويون في إيران والمغول في الهند. وفي الأمريكتين أسقط الإسبان الأزتك والإنكا، ودار ماجلان حول الأرض.",
+    "en": "The Ottomans peaked under Suleiman the Magnificent, while the Safavids rose in Iran and the Mughals in India. In the Americas Spain overthrew the Aztecs and Incas, and Magellan's voyage circled the globe.",
+    "fr": "Les Ottomans atteignent leur apogée sous Soliman le Magnifique, tandis que les Safavides s’imposent en Iran et les Moghols en Inde. En Amérique, l’Espagne abat les Aztèques et les Incas, et l’expédition de Magellan fait le tour du monde.",
+    "tr": "Osmanlılar Kanuni Sultan Süleyman döneminde zirveye çıktı; İran'da Safeviler, Hindistan'da Babürlüler yükseldi. Amerika'da İspanya Azteklerle İnkaları yıktı, Macellan seferi dünyayı dolaştı.",
+    "fa": "عثمانیان در روزگار سلیمان قانونی به اوج رسیدند و صفویان در ایران و گورکانیان در هند برآمدند. در قارهٔ آمریکا اسپانیا آزتک‌ها و اینکاها را برانداخت و سفر ماژلان گرد جهان گشت.",
+    "ur": "سلیمان عالیشان کے دور میں عثمانی عروج پر پہنچے، ایران میں صفوی اور ہندوستان میں مغل ابھرے۔ امریکہ میں اسپین نے ازتک اور انکا سلطنتیں گرائیں اور میگیلان کی مہم نے دنیا کا چکر لگایا۔",
+    "es": "Los otomanos llegaron a su cumbre con Solimán el Magnífico, mientras surgían los safávidas en Irán y los mogoles en la India. En América, España derribó a aztecas e incas, y la expedición de Magallanes dio la vuelta al mundo.",
+    "de": "Die Osmanen erreichten unter Süleyman dem Prächtigen ihren Höhepunkt, in Iran stiegen die Safawiden, in Indien die Moguln auf. In Amerika stürzte Spanien Azteken und Inka, und Magellans Expedition umrundete die Erde.",
+    "id": "Utsmaniyah mencapai puncaknya di bawah Sulaiman Agung, sementara Safawi bangkit di Iran dan Mughal di India. Di Amerika Spanyol menumbangkan Aztek dan Inka, dan ekspedisi Magellan mengelilingi dunia.",
+    "ru": "Османы достигли вершины при Сулеймане Великолепном, в Иране поднялись Сефевиды, в Индии — Великие Моголы. В Америке Испания сокрушила ацтеков и инков, а экспедиция Магеллана обошла земной шар."
+   }
+  },
+  {
+   "from": 1600,
+   "to": 1700,
+   "title": {
+    "ar": "توكوغاوا وتشينغ وعالم يتشابك",
+    "en": "Tokugawa, Qing and a linked world",
+    "fr": "Tokugawa, Qing et un monde relié",
+    "tr": "Tokugawa, Qing ve birbirine bağlanan dünya",
+    "fa": "توکوگاوا، چینگ و جهانی پیوسته",
+    "ur": "توکوگاوا، چنگ اور جڑتی دنیا",
+    "es": "Tokugawa, Qing y un mundo conectado",
+    "de": "Tokugawa, Qing und eine vernetzte Welt",
+    "id": "Tokugawa, Qing, dan dunia yang terhubung",
+    "ru": "Токугава, Цин и связанный мир"
+   },
+   "text": {
+    "ar": "وحّد آل توكوغاوا اليابان، وحكمت أسرة تشينغ الصين، وبنى المغول تاج محل. وأنشأت شركات أوروبا التجارية مراكزها في آسيا، وأنهى صلح وستفاليا حروب الدين في أوروبا.",
+    "en": "The Tokugawa united Japan, the Qing ruled China and the Mughals built the Taj Mahal. European trading companies set up posts in Asia, and the Peace of Westphalia ended Europe's wars of religion.",
+    "fr": "Les Tokugawa unifient le Japon, les Qing gouvernent la Chine et les Moghols bâtissent le Taj Mahal. Les compagnies de commerce européennes s’installent en Asie, et la paix de Westphalie clôt les guerres de religion en Europe.",
+    "tr": "Tokugawalar Japonya'yı birleştirdi, Qing hanedanı Çin'i yönetti, Babürlüler Tac Mahal'i yaptı. Avrupa ticaret şirketleri Asya'da üsler kurdu, Vestfalya Barışı Avrupa'nın din savaşlarını bitirdi.",
+    "fa": "خاندان توکوگاوا ژاپن را یکپارچه کرد، دودمان چینگ بر چین فرمان راند و گورکانیان تاج‌محل را ساختند. شرکت‌های بازرگانی اروپا در آسیا پایگاه زدند و صلح وستفالی به جنگ‌های مذهبی اروپا پایان داد.",
+    "ur": "توکوگاوا خاندان نے جاپان کو متحد کیا، چنگ خاندان نے چین پر حکومت کی اور مغلوں نے تاج محل بنایا۔ یورپی تجارتی کمپنیوں نے ایشیا میں کوٹھیاں قائم کیں اور صلحِ ویسٹفالیا نے یورپ کی مذہبی جنگیں ختم کیں۔",
+    "es": "Los Tokugawa unificaron Japón, los Qing gobernaron China y los mogoles levantaron el Taj Mahal. Las compañías comerciales europeas fundaron factorías en Asia y la Paz de Westfalia puso fin a las guerras de religión en Europa.",
+    "de": "Die Tokugawa einten Japan, die Qing regierten China, die Moguln bauten das Taj Mahal. Europäische Handelskompanien errichteten Stützpunkte in Asien, und der Westfälische Friede beendete Europas Religionskriege.",
+    "id": "Keluarga Tokugawa menyatukan Jepang, Dinasti Qing memerintah Tiongkok, dan Mughal membangun Taj Mahal. Kongsi dagang Eropa mendirikan pos di Asia, dan Perdamaian Westfalen mengakhiri perang agama di Eropa.",
+    "ru": "Токугава объединили Японию, династия Цин правила Китаем, а Великие Моголы построили Тадж-Махал. Европейские торговые компании основали фактории в Азии, а Вестфальский мир положил конец религиозным войнам в Европе."
+   }
+  },
+  {
+   "from": 1700,
+   "to": 1800,
+   "title": {
+    "ar": "عصر التنوير والثورات",
+    "en": "Enlightenment and revolutions",
+    "fr": "Les Lumières et les révolutions",
+    "tr": "Aydınlanma ve devrimler",
+    "fa": "روشنگری و انقلاب‌ها",
+    "ur": "روشن خیالی اور انقلابات",
+    "es": "La Ilustración y las revoluciones",
+    "de": "Aufklärung und Revolutionen",
+    "id": "Pencerahan dan revolusi",
+    "ru": "Просвещение и революции"
+   },
+   "text": {
+    "ar": "انتشرت أفكار التنوير، وقامت الثورة الأمريكية ثم الفرنسية. وبدأت الثورة الصناعية في بريطانيا، وتوسعت روسيا، وضعفت الدولة المغولية أمام شركة الهند الشرقية.",
+    "en": "Enlightenment ideas spread, and the American and then the French revolutions broke out. Industry began to change Britain, Russia expanded, and the Mughal state weakened before the East India Company.",
+    "fr": "Les idées des Lumières se répandent, puis éclatent les révolutions américaine et française. L’industrie commence à transformer la Grande-Bretagne, la Russie s’étend et l’État moghol s’affaiblit face à la Compagnie des Indes orientales.",
+    "tr": "Aydınlanma düşünceleri yayıldı; önce Amerikan, sonra Fransız Devrimi patlak verdi. Sanayi İngiltere'yi değiştirmeye başladı, Rusya genişledi, Babür devleti Doğu Hindistan Şirketi karşısında zayıfladı.",
+    "fa": "اندیشه‌های روشنگری گسترش یافت و انقلاب آمریکا و سپس انقلاب فرانسه رخ داد. صنعت دگرگونی بریتانیا را آغاز کرد، روسیه گسترش یافت و دولت گورکانی در برابر کمپانی هند شرقی ناتوان شد.",
+    "ur": "روشن خیالی کے افکار پھیلے اور پہلے امریکی اور پھر فرانسیسی انقلاب آیا۔ صنعت نے برطانیہ کو بدلنا شروع کیا، روس پھیلا اور مغل ریاست ایسٹ انڈیا کمپنی کے سامنے کمزور پڑ گئی۔",
+    "es": "Se difundieron las ideas de la Ilustración y estallaron la revolución estadounidense y luego la francesa. La industria empezó a transformar Gran Bretaña, Rusia se expandió y el Estado mogol se debilitó ante la Compañía de las Indias Orientales.",
+    "de": "Die Ideen der Aufklärung verbreiteten sich, die Amerikanische und dann die Französische Revolution brachen aus. Die Industrie begann Großbritannien zu verändern, Russland dehnte sich aus, das Mogulreich wich der Ostindien-Kompanie.",
+    "id": "Gagasan Pencerahan menyebar, lalu pecah Revolusi Amerika dan kemudian Revolusi Prancis. Industri mulai mengubah Inggris, Rusia meluas, dan negara Mughal melemah di hadapan Kongsi Hindia Timur.",
+    "ru": "Распространялись идеи Просвещения, вспыхнули Американская, а затем Французская революции. Промышленность начала менять Британию, Россия расширялась, а держава Моголов слабела перед Ост-Индской компанией."
+   }
+  },
+  {
+   "from": 1800,
+   "to": 1900,
+   "title": {
+    "ar": "الصناعة والإمبراطوريات الاستعمارية",
+    "en": "Industry and colonial empires",
+    "fr": "L’industrie et les empires coloniaux",
+    "tr": "Sanayi ve sömürge imparatorlukları",
+    "fa": "صنعت و امپراتوری‌های استعماری",
+    "ur": "صنعت اور نوآبادیاتی سلطنتیں",
+    "es": "La industria y los imperios coloniales",
+    "de": "Industrie und Kolonialreiche",
+    "id": "Industri dan kekaisaran kolonial",
+    "ru": "Промышленность и колониальные империи"
+   },
+   "text": {
+    "ar": "غيّرت السكك الحديدية والبخار العالم، ونالت أمريكا اللاتينية استقلالها. وتقاسمت أوروبا أفريقيا ومعظم آسيا، وسعت الدولة العثمانية ومصر واليابان إلى التحديث.",
+    "en": "Railways and steam changed the world, and Latin America won its independence. Europe carved up Africa and much of Asia, while the Ottomans, Egypt and Japan pushed to modernise.",
+    "fr": "Le chemin de fer et la vapeur transforment le monde, et l’Amérique latine gagne son indépendance. L’Europe se partage l’Afrique et une grande partie de l’Asie, tandis que l’Empire ottoman, l’Égypte et le Japon cherchent à se moderniser.",
+    "tr": "Demiryolu ve buhar dünyayı değiştirdi, Latin Amerika bağımsızlığını kazandı. Avrupa Afrika'yı ve Asya'nın çoğunu paylaştı; Osmanlı, Mısır ve Japonya modernleşmeye çalıştı.",
+    "fa": "راه‌آهن و بخار جهان را دگرگون کرد و آمریکای لاتین به استقلال رسید. اروپا آفریقا و بخش بزرگی از آسیا را میان خود بخش کرد و عثمانی، مصر و ژاپن به نوسازی کوشیدند.",
+    "ur": "ریل اور بھاپ نے دنیا بدل دی اور لاطینی امریکہ نے آزادی حاصل کی۔ یورپ نے افریقہ اور ایشیا کا بڑا حصہ بانٹ لیا جبکہ عثمانیوں، مصر اور جاپان نے جدید کاری کی کوشش کی۔",
+    "es": "El ferrocarril y el vapor cambiaron el mundo, y América Latina se independizó. Europa se repartió África y gran parte de Asia, mientras otomanos, Egipto y Japón buscaban modernizarse.",
+    "de": "Eisenbahn und Dampf veränderten die Welt, Lateinamerika wurde unabhängig. Europa teilte Afrika und große Teile Asiens unter sich auf, während Osmanen, Ägypten und Japan sich zu modernisieren suchten.",
+    "id": "Kereta api dan tenaga uap mengubah dunia, dan Amerika Latin meraih kemerdekaan. Eropa membagi-bagi Afrika dan sebagian besar Asia, sementara Utsmaniyah, Mesir, dan Jepang berupaya memodernisasi diri.",
+    "ru": "Железные дороги и пар изменили мир, Латинская Америка обрела независимость. Европа поделила Африку и большую часть Азии, а Османская империя, Египет и Япония стремились к модернизации."
+   }
+  },
+  {
+   "from": 1900,
+   "to": 1945,
+   "title": {
+    "ar": "حربان عالميتان",
+    "en": "Two world wars",
+    "fr": "Deux guerres mondiales",
+    "tr": "İki dünya savaşı",
+    "fa": "دو جنگ جهانی",
+    "ur": "دو عالمی جنگیں",
+    "es": "Dos guerras mundiales",
+    "de": "Zwei Weltkriege",
+    "id": "Dua perang dunia",
+    "ru": "Две мировые войны"
+   },
+   "text": {
+    "ar": "أسقطت الحرب العالمية الأولى الدولة العثمانية وإمبراطوريات أخرى، وقامت الجمهورية التركية والاتحاد السوفيتي. ثم جاءت الحرب العالمية الثانية، أشد حروب التاريخ فتكًا.",
+    "en": "The First World War brought down the Ottoman and other empires, and the Turkish Republic and the Soviet Union were born. Then came the Second World War, the deadliest war in history.",
+    "fr": "La Première Guerre mondiale abat l’Empire ottoman et d’autres empires ; naissent la République turque et l’Union soviétique. Puis vient la Seconde Guerre mondiale, la plus meurtrière de l’histoire.",
+    "tr": "Birinci Dünya Savaşı Osmanlı'yı ve başka imparatorlukları yıktı; Türkiye Cumhuriyeti ve Sovyetler Birliği doğdu. Ardından tarihin en ölümcül savaşı olan İkinci Dünya Savaşı geldi.",
+    "fa": "جنگ جهانی اول امپراتوری عثمانی و امپراتوری‌های دیگر را برانداخت و جمهوری ترکیه و اتحاد شوروی زاده شدند. سپس جنگ جهانی دوم، مرگبارترین جنگ تاریخ، درگرفت.",
+    "ur": "پہلی عالمی جنگ نے عثمانی اور دوسری سلطنتیں گرا دیں اور جمہوریہ ترکی اور سوویت یونین وجود میں آئے۔ پھر دوسری عالمی جنگ آئی جو تاریخ کی سب سے ہلاکت خیز جنگ تھی۔",
+    "es": "La Primera Guerra Mundial derribó el Imperio otomano y otros imperios, y nacieron la República de Turquía y la Unión Soviética. Después llegó la Segunda Guerra Mundial, la más mortífera de la historia.",
+    "de": "Der Erste Weltkrieg stürzte das Osmanische und andere Reiche, die Türkische Republik und die Sowjetunion entstanden. Dann kam der Zweite Weltkrieg, der verlustreichste Krieg der Geschichte.",
+    "id": "Perang Dunia I meruntuhkan Utsmaniyah dan kekaisaran lain, lalu lahir Republik Turki dan Uni Soviet. Kemudian datang Perang Dunia II, perang paling mematikan dalam sejarah.",
+    "ru": "Первая мировая война сокрушила Османскую и другие империи, родились Турецкая Республика и Советский Союз. Затем пришла Вторая мировая — самая смертоносная война в истории."
+   }
+  },
+  {
+   "from": 1945,
+   "to": 1991,
+   "title": {
+    "ar": "الحرب الباردة واستقلال الشعوب",
+    "en": "The Cold War and independence",
+    "fr": "La guerre froide et les indépendances",
+    "tr": "Soğuk Savaş ve bağımsızlıklar",
+    "fa": "جنگ سرد و استقلال ملت‌ها",
+    "ur": "سرد جنگ اور آزادیاں",
+    "es": "La Guerra Fría y las independencias",
+    "de": "Kalter Krieg und Unabhängigkeit",
+    "id": "Perang Dingin dan kemerdekaan",
+    "ru": "Холодная война и независимость"
+   },
+   "text": {
+    "ar": "تنافست الولايات المتحدة والاتحاد السوفيتي في الحرب الباردة وسباق الفضاء. ونالت معظم دول آسيا وأفريقيا استقلالها، وقامت جامعة الدول العربية والأمم المتحدة.",
+    "en": "The United States and the Soviet Union competed in the Cold War and the space race. Most of Asia and Africa won independence, and the United Nations and the Arab League were founded.",
+    "fr": "Les États-Unis et l’Union soviétique s’affrontent dans la guerre froide et la course à l’espace. La plupart des pays d’Asie et d’Afrique deviennent indépendants ; l’ONU et la Ligue arabe sont fondées.",
+    "tr": "ABD ile Sovyetler Birliği Soğuk Savaş'ta ve uzay yarışında çekişti. Asya ve Afrika'nın çoğu bağımsızlığını kazandı; Birleşmiş Milletler ve Arap Birliği kuruldu.",
+    "fa": "ایالات متحده و اتحاد شوروی در جنگ سرد و رقابت فضایی با هم رقابت کردند. بیشتر کشورهای آسیا و آفریقا مستقل شدند و سازمان ملل و اتحادیهٔ عرب پدید آمدند.",
+    "ur": "امریکہ اور سوویت یونین نے سرد جنگ اور خلائی دوڑ میں مقابلہ کیا۔ ایشیا اور افریقہ کے بیشتر ملک آزاد ہوئے اور اقوامِ متحدہ اور عرب لیگ قائم ہوئیں۔",
+    "es": "Estados Unidos y la Unión Soviética compitieron en la Guerra Fría y la carrera espacial. La mayor parte de Asia y África se independizó, y se fundaron la ONU y la Liga Árabe.",
+    "de": "Die USA und die Sowjetunion rangen im Kalten Krieg und im Wettlauf ins All. Der größte Teil Asiens und Afrikas wurde unabhängig, die Vereinten Nationen und die Arabische Liga wurden gegründet.",
+    "id": "Amerika Serikat dan Uni Soviet bersaing dalam Perang Dingin dan perlombaan antariksa. Sebagian besar Asia dan Afrika merdeka, dan PBB serta Liga Arab didirikan.",
+    "ru": "США и Советский Союз соперничали в холодной войне и космической гонке. Большая часть Азии и Африки обрела независимость, были основаны ООН и Лига арабских государств."
+   }
+  },
+  {
+   "from": 1991,
+   "to": 2026,
+   "title": {
+    "ar": "عالم متصل",
+    "en": "A connected world",
+    "fr": "Un monde connecté",
+    "tr": "Birbirine bağlı bir dünya",
+    "fa": "جهانی به‌هم‌پیوسته",
+    "ur": "جڑی ہوئی دنیا",
+    "es": "Un mundo conectado",
+    "de": "Eine vernetzte Welt",
+    "id": "Dunia yang terhubung",
+    "ru": "Связанный мир"
+   },
+   "text": {
+    "ar": "تفكك الاتحاد السوفيتي وظهرت دول جديدة في أوروبا وآسيا الوسطى. وربط الإنترنت والهاتف المحمول العالم، وصعدت الصين والهند اقتصاديًا.",
+    "en": "The Soviet Union broke up and new states appeared in Europe and Central Asia. The internet and the mobile phone linked the world, and China and India rose as economies.",
+    "fr": "L’Union soviétique se disloque et de nouveaux États apparaissent en Europe et en Asie centrale. Internet et le téléphone portable relient le monde, et la Chine et l’Inde s’affirment comme puissances économiques.",
+    "tr": "Sovyetler Birliği dağıldı, Avrupa'da ve Orta Asya'da yeni devletler doğdu. İnternet ve cep telefonu dünyayı birbirine bağladı; Çin ve Hindistan ekonomik olarak yükseldi.",
+    "fa": "اتحاد شوروی فروپاشید و کشورهای تازه‌ای در اروپا و آسیای میانه پدید آمدند. اینترنت و تلفن همراه جهان را به هم پیوند داد و چین و هند در اقتصاد برآمدند.",
+    "ur": "سوویت یونین ٹوٹ گیا اور یورپ اور وسطی ایشیا میں نئی ریاستیں بنیں۔ انٹرنیٹ اور موبائل فون نے دنیا کو جوڑ دیا اور چین اور ہندوستان معاشی طاقت بن کر ابھرے۔",
+    "es": "La Unión Soviética se desintegró y surgieron nuevos Estados en Europa y Asia central. Internet y el teléfono móvil conectaron el mundo, y China e India ascendieron como economías.",
+    "de": "Die Sowjetunion zerfiel, in Europa und Zentralasien entstanden neue Staaten. Internet und Mobiltelefon verbanden die Welt, China und Indien stiegen wirtschaftlich auf.",
+    "id": "Uni Soviet bubar dan negara-negara baru muncul di Eropa dan Asia Tengah. Internet dan telepon genggam menghubungkan dunia, dan Tiongkok serta India bangkit secara ekonomi.",
+    "ru": "Советский Союз распался, в Европе и Центральной Азии появились новые государства. Интернет и мобильный телефон связали мир, а Китай и Индия поднялись как экономические державы."
+   }
+  }
+ ]
+}

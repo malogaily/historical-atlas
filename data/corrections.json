@@ -1,0 +1,588 @@
+{
+ "_comment": "Label fixes applied on top of historical-basemaps. Keyed by snapshot year, then by the dataset's NAME. Only names and links change, never the shapes. Each entry says why, in each language (English is the fallback).",
+ "corrections": {
+  "-1500": {
+   "Zhoa": {
+    "NAME": "Shang dynasty",
+    "wiki": "Shang dynasty",
+    "why": {
+     "ar": "قامت أسرة تشو سنة 1046 ق.م؛ وكان شمال الصين سنة 1500 ق.م تحت حكم أسرة شانغ.",
+     "en": "The Zhou dynasty began in 1046 BCE; in 1500 BCE northern China was ruled by the Shang.",
+     "es": "La dinastía Zhou comenzó en 1046 a. C.; en 1500 a. C. el norte de China lo gobernaban los Shang.",
+     "de": "Die Zhou-Dynastie begann 1046 v. Chr.; 1500 v. Chr. herrschten in Nordchina die Shang.",
+     "id": "Dinasti Zhou bermula pada 1046 SM; pada 1500 SM Tiongkok utara diperintah oleh Shang.",
+     "ru": "Династия Чжоу началась в 1046 году до н. э.; в 1500 году до н. э. Северным Китаем правили Шан."
+    }
+   },
+   "Kingdom of David and Solomon": {
+    "NAME": "Canaanite city-states",
+    "wiki": "Canaan",
+    "why": {
+     "ar": "تُؤرَّخ مملكة داود وسليمان بنحو 1000 ق.م؛ وكان المشرق سنة 1500 ق.م دويلاتٍ كنعانية تحت نفوذ مصر.",
+     "en": "The kingdom of David and Solomon is dated to about 1000 BCE; in 1500 BCE the Levant was a land of Canaanite city-states under Egyptian influence.",
+     "es": "El reino de David y Salomón se data hacia 1000 a. C.; en 1500 a. C. el Levante era una tierra de ciudades-estado cananeas bajo influencia egipcia.",
+     "de": "Das Reich Davids und Salomos wird auf etwa 1000 v. Chr. datiert; 1500 v. Chr. war die Levante ein Land kanaanitischer Stadtstaaten unter ägyptischem Einfluss.",
+     "id": "Kerajaan Daud dan Sulaiman diperkirakan berasal dari sekitar 1000 SM; pada 1500 SM Syam adalah negeri negara-kota Kanaan di bawah pengaruh Mesir.",
+     "ru": "Царство Давида и Соломона датируют примерно 1000 годом до н. э.; в 1500 году до н. э. Левант был землёй ханаанских городов-государств под египетским влиянием."
+    }
+   }
+  },
+  "-1000": {
+   "Zhoa": {
+    "NAME": "Zhou dynasty",
+    "wiki": "Zhou dynasty",
+    "why": {
+     "ar": "تصحيح لاسم «تشو» الذي ورد بخطأ إملائي في البيانات الأصلية.",
+     "en": "Fixes the misspelling \"Zhoa\" in the source data.",
+     "es": "Corrige la errata «Zhoa» de los datos de origen.",
+     "de": "Behebt den Schreibfehler „Zhoa“ in den Quelldaten.",
+     "id": "Memperbaiki salah eja \"Zhoa\" pada data sumber.",
+     "ru": "Исправляет опечатку «Zhoa» в исходных данных."
+    }
+   }
+  },
+  "-700": {
+   "Zhoa": {
+    "NAME": "Zhou dynasty",
+    "wiki": "Zhou dynasty",
+    "why": {
+     "ar": "تصحيح لاسم «تشو» الذي ورد بخطأ إملائي في البيانات الأصلية.",
+     "en": "Fixes the misspelling \"Zhoa\" in the source data.",
+     "es": "Corrige la errata «Zhoa» de los datos de origen.",
+     "de": "Behebt den Schreibfehler „Zhoa“ in den Quelldaten.",
+     "id": "Memperbaiki salah eja \"Zhoa\" pada data sumber.",
+     "ru": "Исправляет опечатку «Zhoa» в исходных данных."
+    }
+   }
+  },
+  "700": {
+   "Sasanian Empire": {
+    "NAME": "Umayyad Caliphate",
+    "wiki": "Umayyad Caliphate",
+    "why": {
+     "ar": "سقطت الإمبراطورية الساسانية أمام الفتح الإسلامي سنة 651م (31هـ)، وكان العراق وفارس سنة 700م جزءًا من الخلافة الأموية.",
+     "en": "The Sasanian Empire fell to the Arab conquest by 651; in 700 Iraq and Iran were part of the Umayyad Caliphate.",
+     "es": "El Imperio sasánida cayó ante la conquista árabe hacia 651; en 700 Irak e Irán formaban parte del califato omeya.",
+     "de": "Das Sasanidenreich fiel bis 651 der arabischen Eroberung zum Opfer; 700 gehörten Irak und Iran zum Kalifat der Umayyaden.",
+     "id": "Kekaisaran Sasaniyah jatuh oleh penaklukan Arab pada 651; pada 700 Irak dan Iran menjadi bagian Kekhalifahan Umayyah.",
+     "ru": "Держава Сасанидов пала под ударами арабов к 651 году; в 700 году Ирак и Иран входили в халифат Омейядов."
+    }
+   }
+  },
+  "800": {
+   "Idrisid Caliphate": {
+    "NAME": "Idrisid dynasty",
+    "why": {
+     "ar": "حكم الأدارسة إمارةً ولم يتّخذوا لقب الخلافة.",
+     "en": "The Idrisids ruled as an emirate and never claimed the caliphate.",
+     "es": "Los idrísidas gobernaron como emirato y nunca reclamaron el califato.",
+     "de": "Die Idrisiden regierten als Emirat und beanspruchten nie das Kalifat.",
+     "id": "Bani Idris memerintah sebagai keamiran dan tidak pernah mengklaim kekhalifahan.",
+     "ru": "Идрисиды правили как эмират и никогда не притязали на халифат."
+    }
+   }
+  },
+  "900": {
+   "Idrisid Caliphate": {
+    "NAME": "Idrisid dynasty",
+    "why": {
+     "ar": "حكم الأدارسة إمارةً ولم يتّخذوا لقب الخلافة.",
+     "en": "The Idrisids ruled as an emirate and never claimed the caliphate.",
+     "es": "Los idrísidas gobernaron como emirato y nunca reclamaron el califato.",
+     "de": "Die Idrisiden regierten als Emirat und beanspruchten nie das Kalifat.",
+     "id": "Bani Idris memerintah sebagai keamiran dan tidak pernah mengklaim kekhalifahan.",
+     "ru": "Идрисиды правили как эмират и никогда не притязали на халифат."
+    }
+   }
+  },
+  "1100": {
+   "Duchy of Benevento": {
+    "NAME": "Norman southern Italy and Sicily",
+    "wiki": "Norman conquest of southern Italy",
+    "why": {
+     "ar": "انتهت دوقية بينيفينتو سنة 1077م، وأتمّ النورمان فتح صقلية سنة 1091م؛ فكان جنوب إيطاليا وصقلية سنة 1100م نورمانيَّين.",
+     "en": "The Duchy of Benevento ended in 1077 and the Normans finished conquering Sicily in 1091, so in 1100 southern Italy and Sicily were Norman.",
+     "es": "El ducado de Benevento terminó en 1077 y los normandos completaron la conquista de Sicilia en 1091, así que en 1100 el sur de Italia y Sicilia eran normandos.",
+     "de": "Das Herzogtum Benevent endete 1077, und die Normannen vollendeten 1091 die Eroberung Siziliens; 1100 waren Süditalien und Sizilien also normannisch.",
+     "id": "Kadipaten Benevento berakhir pada 1077 dan bangsa Norman menuntaskan penaklukan Sisilia pada 1091, jadi pada 1100 Italia selatan dan Sisilia dikuasai Norman.",
+     "ru": "Беневентское герцогство прекратило существование в 1077 году, а норманны завершили завоевание Сицилии в 1091 году, так что в 1100 году юг Италии и Сицилия были норманнскими."
+    }
+   }
+  },
+  "1200": {
+   "Fatimid Caliphate": {
+    "NAME": "Ayyubid Sultanate",
+    "wiki": "Ayyubid dynasty",
+    "why": {
+     "ar": "انتهت الخلافة الفاطمية سنة 1171م (567هـ)، وكانت مصر والشام أيوبيّتين سنة 1200م.",
+     "en": "The Fatimid Caliphate ended in 1171; Egypt and Syria were Ayyubid by 1200.",
+     "es": "El califato fatimí terminó en 1171; hacia 1200 Egipto y Siria eran ayubíes.",
+     "de": "Das Kalifat der Fatimiden endete 1171; um 1200 waren Ägypten und Syrien ayyubidisch.",
+     "id": "Kekhalifahan Fatimiyah berakhir pada 1171; pada 1200 Mesir dan Suriah dikuasai Ayyubiyah.",
+     "ru": "Фатимидский халифат прекратил существование в 1171 году; к 1200 году Египет и Сирия принадлежали Айюбидам."
+    }
+   },
+   "Buwayhid Emirates": {
+    "NAME": "Abbasid Caliphate and Seljuk successor states",
+    "wiki": "Abbasid Caliphate",
+    "why": {
+     "ar": "انتهى حكم البويهيين سنة 1062م، وفي سنة 1200م كان العراق بيد الخليفة العباسي الناصر لدين الله، وتقاسمت إيرانَ دويلاتٌ ورثت السلاجقة والخوارزميون.",
+     "en": "Buyid rule ended in 1062; by 1200 Iraq was held by the Abbasid caliph al-Nasir, and Iran was divided among Seljuk successor states and the Khwarazmians.",
+     "es": "El dominio búyida terminó en 1062; hacia 1200 Irak estaba en manos del califa abasí al-Nasir, e Irán se repartía entre Estados herederos de los selyúcidas y los corasmios.",
+     "de": "Die Herrschaft der Buyiden endete 1062; um 1200 hielt der Abbasidenkalif an-Nasir den Irak, und Iran war unter seldschukische Nachfolgestaaten und die Choresm-Schahs aufgeteilt.",
+     "id": "Kekuasaan Buwaihi berakhir pada 1062; pada 1200 Irak dikuasai Khalifah Abbasiyah an-Nashir, dan Iran terbagi di antara negara-negara penerus Seljuk dan Khwarazmia.",
+     "ru": "Власть Буидов кончилась в 1062 году; к 1200 году Ираком владел аббасидский халиф ан-Насир, а Иран был поделён между государствами-наследниками сельджуков и хорезмшахами."
+    }
+   },
+   "Bulgar Khanate": {
+    "NAME": "Second Bulgarian Empire",
+    "why": {
+     "ar": "هذه المنطقة هي الدولة البلغارية في البلقان التي أُعيدت سنة 1185م، وليست خانية.",
+     "en": "This shape is the Balkan Bulgarian state restored in 1185, not a khanate.",
+     "es": "Esta forma es el Estado búlgaro de los Balcanes restaurado en 1185, no un kanato.",
+     "de": "Diese Fläche ist der 1185 wiederhergestellte bulgarische Staat auf dem Balkan, kein Khanat.",
+     "id": "Wilayah ini adalah negara Bulgaria di Balkan yang dipulihkan pada 1185, bukan kekhanan.",
+     "ru": "Эта область — болгарское государство на Балканах, восстановленное в 1185 году, а не ханство."
+    }
+   },
+   "Liao": {
+    "NAME": "Jin dynasty",
+    "wiki": "Jin dynasty (1115–1234)",
+    "why": {
+     "ar": "أسقط الجورشن دولة لياو سنة 1125م، وكان شمال الصين سنة 1200م تحت حكم أسرة جين.",
+     "en": "The Jurchen overthrew the Liao in 1125; in 1200 northern China was ruled by their Jin dynasty.",
+     "es": "Los yurchen derrocaron a los Liao en 1125; en 1200 el norte de China lo gobernaba su dinastía Jin.",
+     "de": "Die Dschurdschen stürzten 1125 die Liao; 1200 herrschte in Nordchina ihre Jin-Dynastie.",
+     "id": "Bangsa Jurchen menggulingkan Liao pada 1125; pada 1200 Tiongkok utara diperintah oleh dinasti Jin mereka.",
+     "ru": "Чжурчжэни свергли Ляо в 1125 году; в 1200 году Северным Китаем правила их династия Цзинь."
+    }
+   }
+  },
+  "1279": {
+   "Bulgar Khanate": {
+    "NAME": "Second Bulgarian Empire",
+    "why": {
+     "ar": "هذه المنطقة هي الدولة البلغارية في البلقان، وليست خانية.",
+     "en": "This shape is the Balkan Bulgarian state, not a khanate.",
+     "es": "Esta forma es el Estado búlgaro de los Balcanes, no un kanato.",
+     "de": "Diese Fläche ist der bulgarische Staat auf dem Balkan, kein Khanat.",
+     "id": "Wilayah ini adalah negara Bulgaria di Balkan, bukan kekhanan.",
+     "ru": "Эта область — болгарское государство на Балканах, а не ханство."
+    }
+   },
+   "Seljuk Caliphate": {
+    "NAME": "Sultanate of Rum",
+    "why": {
+     "ar": "كان سلاجقة الأناضول سلطنةً لا خلافة، وصاروا تابعين للمغول بحلول سنة 1279م.",
+     "en": "The Seljuks of Anatolia were a sultanate, never a caliphate; by 1279 they were Mongol vassals.",
+     "es": "Los selyúcidas de Anatolia fueron un sultanato, nunca un califato; hacia 1279 eran vasallos de los mongoles.",
+     "de": "Die Seldschuken Anatoliens waren ein Sultanat, nie ein Kalifat; um 1279 waren sie Vasallen der Mongolen.",
+     "id": "Seljuk Anatolia adalah kesultanan, tidak pernah kekhalifahan; pada 1279 mereka menjadi bawahan Mongol.",
+     "ru": "Сельджуки Анатолии были султанатом, но никогда не халифатом; к 1279 году они стали вассалами монголов."
+    }
+   },
+   "Kediri": {
+    "NAME": "Singhasari",
+    "wiki": "Singhasari",
+    "why": {
+     "ar": "انتهت مملكة كديري سنة 1222، وحكمت جاوة الشرقية بعدها مملكة سينغاساري حتى 1292.",
+     "en": "The Kediri kingdom ended in 1222; East Java was then ruled by Singhasari until 1292.",
+     "fr": "Le royaume de Kediri prit fin en 1222 ; Java oriental fut ensuite gouverné par Singhasari jusqu’en 1292.",
+     "es": "El reino de Kediri terminó en 1222; Java oriental lo gobernó después Singhasari hasta 1292.",
+     "de": "Das Reich Kediri endete 1222; danach herrschte Singhasari bis 1292 über Ostjava.",
+     "tr": "Kediri krallığı 1222’de sona erdi; Doğu Cava’yı ardından 1292’ye dek Singhasari yönetti.",
+     "ru": "Царство Кедири пало в 1222 году; затем Восточной Явой до 1292 года правило Сингасари."
+    }
+   },
+   "Great Khanate": {
+    "NAME": "Yuan dynasty",
+    "wiki": "Yuan dynasty",
+    "why": {
+     "ar": "أعلن قوبلاي خان قيام أسرة يوان سنة 1271، فكانت الصين ومنغوليا بين 1279 و1368 لأسرة يوان.",
+     "en": "Kublai Khan proclaimed the Yuan dynasty in 1271; from 1279 to 1368 China and Mongolia were ruled by the Yuan.",
+     "fr": "Kubilai Khan proclama la dynastie Yuan en 1271 ; de 1279 à 1368, la Chine et la Mongolie furent gouvernées par les Yuan.",
+     "es": "Kublai Kan proclamó la dinastía Yuan en 1271; de 1279 a 1368 China y Mongolia las gobernaron los Yuan.",
+     "de": "Kublai Khan rief 1271 die Yuan-Dynastie aus; von 1279 bis 1368 herrschten die Yuan über China und die Mongolei.",
+     "tr": "Kubilay Han 1271’de Yuan hanedanını ilan etti; 1279–1368 arasında Çin ve Moğolistan’ı Yuanlar yönetti.",
+     "ru": "Хубилай провозгласил династию Юань в 1271 году; с 1279 по 1368 год Китаем и Монголией правили Юань."
+    }
+   }
+  },
+  "1300": {
+   "Bulgar Khanate": {
+    "NAME": "Second Bulgarian Empire",
+    "why": {
+     "ar": "هذه المنطقة هي الدولة البلغارية في البلقان، وليست خانية.",
+     "en": "This shape is the Balkan Bulgarian state, not a khanate.",
+     "es": "Esta forma es el Estado búlgaro de los Balcanes, no un kanato.",
+     "de": "Diese Fläche ist der bulgarische Staat auf dem Balkan, kein Khanat.",
+     "id": "Wilayah ini adalah negara Bulgaria di Balkan, bukan kekhanan.",
+     "ru": "Эта область — болгарское государство на Балканах, а не ханство."
+    }
+   },
+   "Seljuk Caliphate": {
+    "NAME": "Sultanate of Rum",
+    "why": {
+     "ar": "كان سلاجقة الأناضول سلطنةً لا خلافة.",
+     "en": "The Seljuks of Anatolia were a sultanate, never a caliphate.",
+     "es": "Los selyúcidas de Anatolia fueron un sultanato, nunca un califato.",
+     "de": "Die Seldschuken Anatoliens waren ein Sultanat, nie ein Kalifat.",
+     "id": "Seljuk Anatolia adalah kesultanan, tidak pernah kekhalifahan.",
+     "ru": "Сельджуки Анатолии были султанатом, но никогда не халифатом."
+    }
+   },
+   "Kediri": {
+    "NAME": "Majapahit",
+    "wiki": "Majapahit",
+    "why": {
+     "ar": "انتهت مملكة كديري سنة 1222؛ وكانت جاوة بين 1293 و1527 لإمبراطورية ماجاباهيت.",
+     "en": "The Kediri kingdom ended in 1222; from 1293 to 1527 Java belonged to the Majapahit empire.",
+     "fr": "Le royaume de Kediri prit fin en 1222 ; de 1293 à 1527, Java appartenait à l’empire de Majapahit.",
+     "es": "El reino de Kediri terminó en 1222; de 1293 a 1527 Java perteneció al imperio Majapahit.",
+     "de": "Das Reich Kediri endete 1222; von 1293 bis 1527 gehörte Java zum Reich Majapahit.",
+     "tr": "Kediri krallığı 1222’de sona erdi; 1293’ten 1527’ye Cava, Majapahit imparatorluğunundu.",
+     "ru": "Царство Кедири пало в 1222 году; с 1293 по 1527 год Ява принадлежала державе Маджапахит."
+    }
+   },
+   "Great Khanate": {
+    "NAME": "Yuan dynasty",
+    "wiki": "Yuan dynasty",
+    "why": {
+     "ar": "أعلن قوبلاي خان قيام أسرة يوان سنة 1271، فكانت الصين ومنغوليا بين 1279 و1368 لأسرة يوان.",
+     "en": "Kublai Khan proclaimed the Yuan dynasty in 1271; from 1279 to 1368 China and Mongolia were ruled by the Yuan.",
+     "fr": "Kubilai Khan proclama la dynastie Yuan en 1271 ; de 1279 à 1368, la Chine et la Mongolie furent gouvernées par les Yuan.",
+     "es": "Kublai Kan proclamó la dinastía Yuan en 1271; de 1279 a 1368 China y Mongolia las gobernaron los Yuan.",
+     "de": "Kublai Khan rief 1271 die Yuan-Dynastie aus; von 1279 bis 1368 herrschten die Yuan über China und die Mongolei.",
+     "tr": "Kubilay Han 1271’de Yuan hanedanını ilan etti; 1279–1368 arasında Çin ve Moğolistan’ı Yuanlar yönetti.",
+     "ru": "Хубилай провозгласил династию Юань в 1271 году; с 1279 по 1368 год Китаем и Монголией правили Юань."
+    }
+   }
+  },
+  "1400": {
+   "Bulgar Khanate": {
+    "NAME": "Bulgaria",
+    "why": {
+     "ar": "فتح العثمانيون بلغاريا بين سنتي 1393 و1396م.",
+     "en": "The Ottomans conquered Bulgaria in 1393–1396.",
+     "es": "Los otomanos conquistaron Bulgaria en 1393–1396.",
+     "de": "Die Osmanen eroberten Bulgarien 1393–1396.",
+     "id": "Utsmaniyah menaklukkan Bulgaria pada 1393–1396.",
+     "ru": "Османы завоевали Болгарию в 1393–1396 годах."
+    }
+   },
+   "Seljuk Caliphate": {
+    "NAME": "Anatolian beyliks",
+    "why": {
+     "ar": "انتهت سلطنة سلاجقة الروم نحو سنة 1308م، وتقاسمت وسطَ الأناضول إماراتٌ تركية مثل قرمان.",
+     "en": "The Sultanate of Rum ended around 1308; central Anatolia was divided among Turkish beyliks such as Karaman.",
+     "es": "El sultanato de Rum terminó hacia 1308; Anatolia central se repartía entre beylicatos turcos como Karaman.",
+     "de": "Das Sultanat der Rum-Seldschuken endete um 1308; Zentralanatolien war unter türkische Fürstentümer wie Karaman aufgeteilt.",
+     "id": "Kesultanan Rum berakhir sekitar 1308; Anatolia tengah terbagi di antara beylik Turki seperti Karaman.",
+     "ru": "Конийский султанат прекратил существование около 1308 года; центральная Анатолия была поделена между тюркскими бейликами вроде Карамана."
+    }
+   },
+   "Kediri": {
+    "NAME": "Majapahit",
+    "wiki": "Majapahit",
+    "why": {
+     "ar": "انتهت مملكة كديري سنة 1222؛ وكانت جاوة بين 1293 و1527 لإمبراطورية ماجاباهيت.",
+     "en": "The Kediri kingdom ended in 1222; from 1293 to 1527 Java belonged to the Majapahit empire.",
+     "fr": "Le royaume de Kediri prit fin en 1222 ; de 1293 à 1527, Java appartenait à l’empire de Majapahit.",
+     "es": "El reino de Kediri terminó en 1222; de 1293 a 1527 Java perteneció al imperio Majapahit.",
+     "de": "Das Reich Kediri endete 1222; von 1293 bis 1527 gehörte Java zum Reich Majapahit.",
+     "tr": "Kediri krallığı 1222’de sona erdi; 1293’ten 1527’ye Cava, Majapahit imparatorluğunundu.",
+     "ru": "Царство Кедири пало в 1222 году; с 1293 по 1527 год Ява принадлежала державе Маджапахит."
+    }
+   }
+  },
+  "1492": {
+   "Zayyanid Caliphate": {
+    "NAME": "Zayyanid Kingdom",
+    "why": {
+     "ar": "لم يتّخذ بنو زيان في تلمسان لقب الخلافة.",
+     "en": "The Zayyanids of Tlemcen never held the caliphate.",
+     "es": "Los ziyánidas de Tremecén nunca ostentaron el califato.",
+     "de": "Die Zayyaniden von Tlemcen hatten nie das Kalifat inne.",
+     "id": "Bani Zayyan dari Tlemcen tidak pernah memegang kekhalifahan.",
+     "ru": "Зайяниды Тлемсена никогда не владели халифатом."
+    }
+   }
+  },
+  "1500": {
+   "Zayyanid Caliphate": {
+    "NAME": "Zayyanid Kingdom",
+    "why": {
+     "ar": "لم يتّخذ بنو زيان في تلمسان لقب الخلافة.",
+     "en": "The Zayyanids of Tlemcen never held the caliphate.",
+     "es": "Los ziyánidas de Tremecén nunca ostentaron el califato.",
+     "de": "Die Zayyaniden von Tlemcen hatten nie das Kalifat inne.",
+     "id": "Bani Zayyan dari Tlemcen tidak pernah memegang kekhalifahan.",
+     "ru": "Зайяниды Тлемсена никогда не владели халифатом."
+    }
+   }
+  },
+  "1783": {
+   "Nejd": {
+    "NAME": "Emirate of Diriyah",
+    "wiki": "Emirate of Diriyah",
+    "why": {
+     "ar": "كانت نجد بين 1744 و1818 قلب الدولة السعودية الأولى (إمارة الدرعية).",
+     "en": "From 1744 to 1818 Najd was the heart of the First Saudi State, the Emirate of Diriyah.",
+     "fr": "De 1744 à 1818, le Nadj était le cœur du premier État saoudien, l’émirat de Diriyah.",
+     "es": "De 1744 a 1818 el Néyed fue el corazón del primer Estado saudí, el emirato de Diriyah.",
+     "de": "Von 1744 bis 1818 war der Nadschd das Herz des ersten saudischen Staates, des Emirats Diriyya.",
+     "tr": "1744–1818 arasında Necd, ilk Suudi devleti Diriye Emirliği’nin merkeziydi.",
+     "ru": "С 1744 по 1818 год Неджд был сердцем первого Саудовского государства — эмирата Дирия."
+    }
+   }
+  },
+  "1800": {
+   "Nejd": {
+    "NAME": "Emirate of Diriyah",
+    "wiki": "Emirate of Diriyah",
+    "why": {
+     "ar": "كانت نجد بين 1744 و1818 قلب الدولة السعودية الأولى (إمارة الدرعية).",
+     "en": "From 1744 to 1818 Najd was the heart of the First Saudi State, the Emirate of Diriyah.",
+     "fr": "De 1744 à 1818, le Nadj était le cœur du premier État saoudien, l’émirat de Diriyah.",
+     "es": "De 1744 a 1818 el Néyed fue el corazón del primer Estado saudí, el emirato de Diriyah.",
+     "de": "Von 1744 bis 1818 war der Nadschd das Herz des ersten saudischen Staates, des Emirats Diriyya.",
+     "tr": "1744–1818 arasında Necd, ilk Suudi devleti Diriye Emirliği’nin merkeziydi.",
+     "ru": "С 1744 по 1818 год Неджд был сердцем первого Саудовского государства — эмирата Дирия."
+    }
+   }
+  },
+  "1815": {
+   "Nejd": {
+    "NAME": "Emirate of Diriyah",
+    "wiki": "Emirate of Diriyah",
+    "why": {
+     "ar": "كانت نجد بين 1744 و1818 قلب الدولة السعودية الأولى (إمارة الدرعية).",
+     "en": "From 1744 to 1818 Najd was the heart of the First Saudi State, the Emirate of Diriyah.",
+     "fr": "De 1744 à 1818, le Nadj était le cœur du premier État saoudien, l’émirat de Diriyah.",
+     "es": "De 1744 a 1818 el Néyed fue el corazón del primer Estado saudí, el emirato de Diriyah.",
+     "de": "Von 1744 bis 1818 war der Nadschd das Herz des ersten saudischen Staates, des Emirats Diriyya.",
+     "tr": "1744–1818 arasında Necd, ilk Suudi devleti Diriye Emirliği’nin merkeziydi.",
+     "ru": "С 1744 по 1818 год Неджд был сердцем первого Саудовского государства — эмирата Дирия."
+    }
+   }
+  },
+  "1920": {
+   "Emirate of Bin Shal'an": {
+    "NAME": "Emirate of Nejd and Hasa",
+    "wiki": "Emirate of Nejd and Hasa",
+    "why": {
+     "ar": "كانت إمارة ابن شعلان مشيخةً صغيرة في الجوف، أما وسط الجزيرة العربية فكان بيد آل سعود.",
+     "en": "The Emirate of Bin Shal'an was a small Ruwala chiefdom around al-Jawf; central Arabia was ruled by the House of Saud.",
+     "es": "El emirato de Bin Shalan era una pequeña jefatura ruwala en torno a al-Jawf; Arabia central la gobernaba la casa de Saud.",
+     "de": "Das Emirat der Bin Schaalan war ein kleines Häuptlingstum der Ruwala um al-Dschauf; Zentralarabien beherrschte das Haus Saud.",
+     "id": "Keamiran Bin Sya'lan adalah kepala suku kecil Ruwala di sekitar al-Jauf; Arabia tengah diperintah Bani Saud.",
+     "ru": "Эмират Бин Шаалан был небольшим вождеством племени руала вокруг аль-Джауфа; центральной Аравией правил дом Саудов."
+    }
+   }
+  },
+  "1930": {
+   "Emirate of Bin Shal'an": {
+    "NAME": "Kingdom of Hejaz and Nejd",
+    "wiki": "Kingdom of Hejaz and Nejd",
+    "why": {
+     "ar": "كانت إمارة ابن شعلان مشيخةً صغيرة في الجوف، أما وسط الجزيرة العربية فكان بيد آل سعود.",
+     "en": "The Emirate of Bin Shal'an was a small Ruwala chiefdom around al-Jawf; central Arabia was ruled by the House of Saud.",
+     "es": "El emirato de Bin Shalan era una pequeña jefatura ruwala en torno a al-Jawf; Arabia central la gobernaba la casa de Saud.",
+     "de": "Das Emirat der Bin Schaalan war ein kleines Häuptlingstum der Ruwala um al-Dschauf; Zentralarabien beherrschte das Haus Saud.",
+     "id": "Keamiran Bin Sya'lan adalah kepala suku kecil Ruwala di sekitar al-Jauf; Arabia tengah diperintah Bani Saud.",
+     "ru": "Эмират Бин Шаалан был небольшим вождеством племени руала вокруг аль-Джауфа; центральной Аравией правил дом Саудов."
+    }
+   },
+   "Hejaz": {
+    "NAME": "Kingdom of Hejaz and Nejd",
+    "wiki": "Kingdom of Hejaz and Nejd",
+    "why": {
+     "ar": "ضمّ الملك عبد العزيز الحجاز سنة 1926م، فصار الإقليمان مملكة الحجاز ونجد حتى توحيدهما باسم السعودية سنة 1932م.",
+     "en": "Ibn Saud took the Hejaz in 1926; it and Nejd formed the Kingdom of Hejaz and Nejd until they became Saudi Arabia in 1932.",
+     "es": "Ibn Saud tomó el Hiyaz en 1926; junto con el Néyed formó el Reino del Hiyaz y el Néyed hasta convertirse en Arabia Saudí en 1932.",
+     "de": "Ibn Saud nahm 1926 den Hedschas ein; mit dem Nadschd bildete er das Königreich Hedschas und Nadschd, bis daraus 1932 Saudi-Arabien wurde.",
+     "id": "Ibnu Saud merebut Hijaz pada 1926; bersama Najd wilayah itu membentuk Kerajaan Hijaz dan Najd hingga menjadi Arab Saudi pada 1932.",
+     "ru": "Ибн Сауд взял Хиджаз в 1926 году; вместе с Неджедом он образовал Королевство Хиджаз и Неджд, ставшее в 1932 году Саудовской Аравией."
+    }
+   },
+   "White Russia": {
+    "NAME": "USSR",
+    "wiki": "Soviet Union",
+    "why": {
+     "ar": "الخريطة الأصلية تسمّي الاتحاد السوفيتي كله سنة 1930 «روسيا البيضاء»؛ وروسيا البيضاء (بيلاروسيا) جمهورية صغيرة منه.",
+     "en": "The source map labels the whole Soviet Union in 1930 “White Russia”; White Russia (Belarus) was one small republic within it.",
+     "fr": "La carte source nomme toute l’Union soviétique de 1930 « Russie blanche » ; la Biélorussie n’en était qu’une petite république.",
+     "es": "El mapa de origen llama «Rusia Blanca» a toda la Unión Soviética en 1930; Bielorrusia era solo una pequeña república de ella.",
+     "de": "Die Quellkarte nennt 1930 die ganze Sowjetunion „Weißrussland“; Weißrussland war nur eine kleine Republik in ihr.",
+     "tr": "Kaynak harita 1930’da tüm Sovyetler Birliği’ni “Beyaz Rusya” diye adlandırıyor; Beyaz Rusya onun küçük bir cumhuriyetiydi.",
+     "ru": "Исходная карта называет весь Советский Союз 1930 года «Белоруссией»; Белоруссия была лишь одной небольшой республикой в нём."
+    }
+   },
+   "Far Eastern SSR": {
+    "NAME": "USSR",
+    "wiki": "Soviet Union",
+    "why": {
+     "ar": "انضمت جمهورية الشرق الأقصى إلى روسيا السوفيتية سنة 1922، فكانت سنة 1930 جزءًا من الاتحاد السوفيتي.",
+     "en": "The Far Eastern Republic joined Soviet Russia in 1922, so in 1930 it was part of the Soviet Union.",
+     "fr": "La République d’Extrême-Orient rejoignit la Russie soviétique en 1922 ; en 1930 elle faisait partie de l’URSS.",
+     "es": "La República del Lejano Oriente se unió a la Rusia soviética en 1922; en 1930 era parte de la URSS.",
+     "de": "Die Fernöstliche Republik ging 1922 in Sowjetrussland auf; 1930 gehörte sie zur Sowjetunion.",
+     "tr": "Uzak Doğu Cumhuriyeti 1922’de Sovyet Rusya’ya katıldı; 1930’da Sovyetler Birliği’nin parçasıydı.",
+     "ru": "Дальневосточная республика вошла в Советскую Россию в 1922 году; в 1930 году она была частью СССР."
+    }
+   }
+  },
+  "1938": {
+   "Emirate of Bin Shal'an": {
+    "NAME": "Saudi Arabia",
+    "wiki": "Saudi Arabia",
+    "why": {
+     "ar": "كانت إمارة ابن شعلان مشيخةً صغيرة في الجوف، أما وسط الجزيرة العربية فكان بيد آل سعود.",
+     "en": "The Emirate of Bin Shal'an was a small Ruwala chiefdom around al-Jawf; central Arabia was ruled by the House of Saud.",
+     "es": "El emirato de Bin Shalan era una pequeña jefatura ruwala en torno a al-Jawf; Arabia central la gobernaba la casa de Saud.",
+     "de": "Das Emirat der Bin Schaalan war ein kleines Häuptlingstum der Ruwala um al-Dschauf; Zentralarabien beherrschte das Haus Saud.",
+     "id": "Keamiran Bin Sya'lan adalah kepala suku kecil Ruwala di sekitar al-Jauf; Arabia tengah diperintah Bani Saud.",
+     "ru": "Эмират Бин Шаалан был небольшим вождеством племени руала вокруг аль-Джауфа; центральной Аравией правил дом Саудов."
+    }
+   }
+  },
+  "1992": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   }
+  },
+  "1994": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   }
+  },
+  "2000": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   },
+   "Zaire": {
+    "NAME": "Democratic Republic of the Congo",
+    "wiki": "Democratic Republic of the Congo",
+    "why": {
+     "ar": "غيّرت زائير اسمها إلى جمهورية الكونغو الديمقراطية في أيار/مايو 1997.",
+     "en": "Zaire took the name Democratic Republic of the Congo in May 1997.",
+     "fr": "Le Zaïre a pris le nom de République démocratique du Congo en mai 1997.",
+     "tr": "Zaire, Mayıs 1997’de Kongo Demokratik Cumhuriyeti adını aldı.",
+     "fa": "زئیر در مه ۱۹۹۷ نام جمهوری دموکراتیک کنگو را گرفت.",
+     "ur": "زائر نے مئی 1997 میں جمہوری جمہوریہ کانگو کا نام اختیار کیا۔",
+     "es": "Zaire adoptó el nombre de República Democrática del Congo en mayo de 1997.",
+     "de": "Zaire nahm im Mai 1997 den Namen Demokratische Republik Kongo an.",
+     "id": "Zaire berganti nama menjadi Republik Demokratik Kongo pada Mei 1997.",
+     "ru": "Заир принял название Демократическая Республика Конго в мае 1997 года."
+    }
+   }
+  },
+  "2010": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   },
+   "Zaire": {
+    "NAME": "Democratic Republic of the Congo",
+    "wiki": "Democratic Republic of the Congo",
+    "why": {
+     "ar": "غيّرت زائير اسمها إلى جمهورية الكونغو الديمقراطية في أيار/مايو 1997.",
+     "en": "Zaire took the name Democratic Republic of the Congo in May 1997.",
+     "fr": "Le Zaïre a pris le nom de République démocratique du Congo en mai 1997.",
+     "tr": "Zaire, Mayıs 1997’de Kongo Demokratik Cumhuriyeti adını aldı.",
+     "fa": "زئیر در مه ۱۹۹۷ نام جمهوری دموکراتیک کنگو را گرفت.",
+     "ur": "زائر نے مئی 1997 میں جمہوری جمہوریہ کانگو کا نام اختیار کیا۔",
+     "es": "Zaire adoptó el nombre de República Democrática del Congo en mayo de 1997.",
+     "de": "Zaire nahm im Mai 1997 den Namen Demokratische Republik Kongo an.",
+     "id": "Zaire berganti nama menjadi Republik Demokratik Kongo pada Mei 1997.",
+     "ru": "Заир принял название Демократическая Республика Конго в мае 1997 года."
+    }
+   }
+  },
+  "2011": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   },
+   "Zaire": {
+    "NAME": "Democratic Republic of the Congo",
+    "wiki": "Democratic Republic of the Congo",
+    "why": {
+     "ar": "غيّرت زائير اسمها إلى جمهورية الكونغو الديمقراطية في أيار/مايو 1997.",
+     "en": "Zaire took the name Democratic Republic of the Congo in May 1997.",
+     "fr": "Le Zaïre a pris le nom de République démocratique du Congo en mai 1997.",
+     "tr": "Zaire, Mayıs 1997’de Kongo Demokratik Cumhuriyeti adını aldı.",
+     "fa": "زئیر در مه ۱۹۹۷ نام جمهوری دموکراتیک کنگو را گرفت.",
+     "ur": "زائر نے مئی 1997 میں جمہوری جمہوریہ کانگو کا نام اختیار کیا۔",
+     "es": "Zaire adoptó el nombre de República Democrática del Congo en mayo de 1997.",
+     "de": "Zaire nahm im Mai 1997 den Namen Demokratische Republik Kongo an.",
+     "id": "Zaire berganti nama menjadi Republik Demokratik Kongo pada Mei 1997.",
+     "ru": "Заир принял название Демократическая Республика Конго в мае 1997 года."
+    }
+   }
+  }
+ }
+}
