@@ -6,7 +6,7 @@ events of each era. The timeline shows Gregorian and Hijri years. The interface 
 English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
 in the browser's language, or in Arabic if it is none of these.
 
-It has 975 people and events (620 people, 355 events, up to 2025; 126 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
+It has 1050 people and events (666 people, 384 events, up to 2025; 133 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
 events and states in any period (press `/` to jump to it), a map key, and side-panel filters whose
 “More layers” button shows or hides each kind of entry and layer. A first visit starts with fewer
@@ -538,7 +538,7 @@ Names taken from Wikipedia are checked against the hand-curated Arabic list; Eng
 match the wrong article (the weather "Hail", NASA...) are listed in `tools/names_skip.json` and stay in
 English. A file `data/names/it.overrides.json` can correct any name by hand.
 
-All 975 descriptions are written in all ten languages. State names are translated wherever
+All 1050 descriptions are written in all ten languages. State names are translated wherever
 Wikipedia or the overrides have them. About 1,600 names stay in English in every language:
 these are mostly Native American nations on the 1492–1815 maps, which are proper names.
 

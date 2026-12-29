@@ -186,7 +186,7 @@ AREAS = [
         'Im Dezember 1975 nach dem Abzug Portugals von Indonesien besetzt; der Sicherheitsrat forderte den Rückzug (Resolutionen 384 und 389), die UN erkannten die Annexion nie an. Die Bevölkerung stimmte 1999 für die Unabhängigkeit; die UN verwalteten das Land bis zur Unabhängigkeit 2002.',
         'Diinvasi Indonesia pada Desember 1975 setelah Portugal pergi; Dewan Keamanan menyerukan penarikan (resolusi 384 dan 389) dan PBB tidak pernah mengakui aneksasi. Rakyatnya memilih merdeka pada 1999; PBB memerintahnya hingga merdeka pada 2002.',
         'Захвачен Индонезией в декабре 1975 года после ухода Португалии; Совет Безопасности потребовал вывода войск (резолюции 384 и 389), и ООН так и не признала аннексию. Народ проголосовал за независимость в 1999 году; ООН управляла территорией до независимости в 2002 году.')),
-    ('namibia', 'occupied', 1966, 1989, 'South African occupation of Namibia', (
+    ('namibia', 'occupied', 1966, 1989, 'South West Africa', (
         'ناميبيا (تحت الاحتلال الجنوب أفريقي)', 'Namibia (occupied by South Africa)', 'Namibie (occupée par l’Afrique du Sud)',
         'Namibya (Güney Afrika işgalinde)', 'نامیبیا (در اشغال آفریقای جنوبی)', 'نمیبیا (جنوبی افریقی قبضے میں)',
         'Namibia (ocupada por Sudáfrica)', 'Namibia (von Südafrika besetzt)', 'Namibia (diduduki Afrika Selatan)',
