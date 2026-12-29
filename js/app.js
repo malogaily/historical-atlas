@@ -124,7 +124,7 @@ const isPeople = (n) => Boolean(state.peoples?.has(n));
 function initialOf(name) {
   const s = name.replace(/^(الإمام|الشيخ|الشريف|الأمير|الملك|السلطان|الشاه|النبي|المعمار|المهاتما)\s+/, '')
     .replace(/^ال(?=\S{2})/, '');
-  return [...s][0] || '•';
+  return s.match(/[\p{Lu}\p{Ll}\p{Lt}\p{Lo}]/u)?.[0].toLocaleUpperCase() || '•'; // past a leading ʿ, as in "ʿAmr"
 }
 
 function snapshotFor(y) {
@@ -2175,7 +2175,7 @@ function renderTour() {
       const b = document.createElement('button');
       b.type = 'button';
       const title = document.createElement('strong');
-      title.textContent = localDigits(pick(tour.title));
+      title.textContent = localDigits(pick(tour.title)).replace(/–/g, '\u2060–\u2060'); // "610–750" stays on one line
       const meta = document.createElement('small');
       meta.textContent = t('tour.stops', { n: num(tour.steps.length) });
       b.append(title, meta);
@@ -4661,7 +4661,7 @@ function renderHeldStrip(held, root) {
   q('.here-ticks').replaceChildren(...[-3000, 1, 1000, 1500, 1900].map((y) => {
     const tk = document.createElement('span');
     tk.style.insetInlineStart = `${pos(y) * 100}%`;
-    tk.textContent = fmtGreg(y);
+    tk.textContent = y < 1000 ? fmtGreg(y) : num(y); // the later ones stand close together
     return tk;
   }));
 }

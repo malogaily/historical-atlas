@@ -846,7 +846,7 @@ export class AtlasMap {
 
   renderLabels() {
     if (this.labelSpots.size > 2000) this.labelSpots.clear();
-    this.drawLabels(this.labels, this.labelInfo, 'labels');
+    this.placeCityNames(this.drawLabels(this.labels, this.labelInfo, 'labels'));
     if (this.cmp) this.drawLabels(this.cmp.labels, this.cmp.labelInfo, 'cmpLabels');
   }
 
@@ -857,7 +857,7 @@ export class AtlasMap {
    */
   drawLabels(group, infos, pane) {
     group.clearLayers();
-    if (!this.showLabels || !infos.length) return;
+    if (!this.showLabels || !infos.length) return [];
     const z = this.map.getZoom();
     const view = this.map.getBounds().pad(0.15);
     const size = this.map.getSize();
@@ -895,6 +895,40 @@ export class AtlasMap {
         el.textContent = l;
         return el;
       }));
+    }
+    return boxes;
+  }
+
+  /**
+   * City names stand beside, above or below their dots, where there is room, the largest cities first. One that would
+   * run into another name is left out until there is room or the pointer is on the city.
+   */
+  placeCityNames(taken) {
+    const map = this.map.getContainer();
+    if (map.classList.contains('z-low')) return;
+    const o = map.getBoundingClientRect();
+    const boxOf = (el) => { const r = el.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]; };
+    const shown = (b) => b[2] > b[0];
+    const all = [...taken, ...[...map.querySelectorAll('.mk-wrap:not(.is-tucked) :is(.mk-dot, .mk-name)')].map(boxOf).filter(shown)];
+    const cities = [...map.querySelectorAll('.city')].map((el) => {
+      const name = el.querySelector('.city-name');
+      return {
+        el, dot: boxOf(el.firstElementChild), w: name.offsetWidth, h: name.offsetHeight,
+        rank: (el.closest('.is-selected') ? 100 : 0) + (Number(el.dataset.size) || 0) - (el.classList.contains('pt') ? 10 : 0),
+      };
+    }).filter((c) => c.w).sort((a, b) => b.rank - a.rank);
+    const dots = cities.map((c) => c.dot);
+    for (const c of cities) {
+      const [x0, y0, x1, y1] = c.dot;
+      const mid = (y0 + y1) / 2;
+      const at = (x) => [x, mid - c.h / 2 + 2, x + c.w, mid + c.h / 2 - 2];
+      const free = (b) => !all.some((q) => overlap(b, q)) && !dots.some((q) => q !== c.dot && overlap(b, q) > 12);
+      const cx = (x0 + x1) / 2 - c.w / 2;
+      const spots = [['', at(x1 + 4)], ['name-left', at(x0 - 4 - c.w)], ['name-up', [cx, y0 - c.h, cx + c.w, y0 - 2]], ['name-down', [cx, y1 + 2, cx + c.w, y1 + c.h]]];
+      const spot = spots.find(([, b]) => free(b)) || (c.rank >= 100 ? spots[0] : null);
+      if (spot) all.push(spot[1]);
+      for (const cls of ['name-left', 'name-up', 'name-down']) c.el.classList.toggle(cls, spot?.[0] === cls);
+      c.el.classList.toggle('name-off', !spot);
     }
   }
 
