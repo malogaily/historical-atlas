@@ -866,15 +866,19 @@ export class Globe {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    const list = feats.filter((x) => x.spot).sort((a, b) => b.spot.size - a.spot.size);
-    for (const { f, spot } of list) {
+    // states and empires first and in heavier letters, then peoples and cultures
+    const quiet = (x) => (this.opts.isPeople?.(x.f.properties.NAME) ? 1 : 0);
+    const list = feats.filter((x) => x.spot && Math.sqrt(x.spot.size) * scale >= 30 * dpr)
+      .map((x) => ({ ...x, people: quiet(x) }))
+      .sort((a, b) => a.people - b.people || b.spot.size - a.spot.size);
+    const slant = document.documentElement.dir === 'rtl' ? '' : 'italic ';
+    for (const { f, spot, people } of list) {
       const side = Math.sqrt(spot.size) * scale;
-      if (side < 30 * dpr) break;
       const p = this.project(spot.anchor.lat, spot.anchor.lng);
       if (!p || p.depth < 0.25) continue;
       // bigger states get bigger names; a state seen edge-on gets smaller ones
-      const px = clamp(side / 9, 11 * dpr, 17 * dpr) * (0.75 + 0.25 * p.depth);
-      ctx.font = `600 ${Math.round(px)}px 'IBM Plex Sans Arabic', system-ui, sans-serif`;
+      const px = clamp(side / 9, 11 * dpr, (people ? 13 : 18) * dpr) * (0.75 + 0.25 * p.depth);
+      ctx.font = `${people ? `${slant}400` : '600'} ${Math.round(px)}px 'IBM Plex Sans Arabic', system-ui, sans-serif`;
       const text = this.opts.nameOf(f.properties.NAME);
       // a long name goes on two lines rather than spilling out of its state
       let lines = [text];

@@ -117,6 +117,7 @@ function itemSpan(it) {
 }
 
 const nameOf = (n) => polityName(n, lang());
+const isPeople = (n) => Boolean(state.peoples?.has(n));
 
 // First meaningful letter of a name, for markers without a picture
 // (skips Arabic titles and the article "ال").
@@ -4173,6 +4174,8 @@ async function boot() {
     state.pendingPlace = null;
     if (placeFrom(readHash())) applyHash().catch(console.error);
   }).catch(() => { state.pendingPlace = null; });
+  // which names are peoples and cultures, so the map can write them more quietly than states
+  fetch('data/peoples.json').then((r) => r.json()).then((d) => { state.peoples = new Set(d.names); atlas.renderLabels(); globe?.draw(); }).catch(() => {});
   fetch('data/eras.json').then((r) => r.json()).then((d) => { state.eras = d.eras || []; renderEra(); }).catch(() => {});
   // The overview stays open or folded as it was last left. On a phone it starts folded, so the
   // half-height sheet has room for the list.
@@ -4204,6 +4207,7 @@ async function boot() {
 
   atlas = new AtlasMap($('map'), {
     nameOf,
+    isPeople,
     onPolityClick: (f, at) => (state.herePick ? openHere(at) : openPolity(f, { focus: true })),
     onItemClick: (it) => { openItem(it, { focus: true }); atlas.reveal([it.lat, it.lng]); },
     onPlaceClick: (p, kind, at) => {
@@ -4766,6 +4770,7 @@ function globePoints() {
 function makeGlobe() {
   const g = new Globe(atlas.map.getContainer(), {
     nameOf,
+    isPeople,
     tipFor: (name, year) => atlas.tipFor(name, year ?? state.year),
     // the compare divider of the flat map, which stays over the globe
     split: () => (atlas.cmp ? { x: atlas.map.getSize().x * atlas.cmp.frac, mainLeft: document.documentElement.dir !== 'rtl' } : null),

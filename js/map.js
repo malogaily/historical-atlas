@@ -129,7 +129,7 @@ function labelInfo(geometry) {
   for (const [px, py] of bestPoly[0]) {
     if (px < minX) minX = px; if (py < minY) minY = py; if (px > maxX) maxX = px; if (py > maxY) maxY = py;
   }
-  return { anchor: L.latLng(y, x), sw: L.latLng(minY, minX), ne: L.latLng(maxY, maxX) };
+  return { anchor: L.latLng(y, x), sw: L.latLng(minY, minX), ne: L.latLng(maxY, maxX), ring: rings[0] };
 }
 
 // ---------------------------------------------------------------------------
@@ -157,6 +157,38 @@ function splitDateline(pts) {
   return out;
 }
 
+// Names on the map: the places tried for each (steps across and down from the middle of its area),
+// the marks they keep clear of, and the letter spacing of the capitals (em, as in style.css).
+const LABEL_STEPS = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1], [-2, 0], [2, 0]];
+const MARKS = '.mk-wrap:not(.is-tucked) .mk-dot, .pt-icon, .city-dot';
+const LABEL_SPACING = 0.08;
+
+const measurer = document.createElement('canvas').getContext('2d');
+const widths = new Map();
+/** The width of a name in the map's lettering, in em. */
+function textWidth(text, light) {
+  const key = `${light ? 1 : 0}${text}`;
+  if (!widths.has(key)) {
+    measurer.font = `${light ? 400 : 700} 100px Amiri, serif`;
+    widths.set(key, measurer.measureText(text).width / 100);
+  }
+  return widths.get(key);
+}
+// widths measured before the lettering loaded are off
+document.fonts?.addEventListener('loadingdone', () => widths.clear());
+
+/** How much two boxes [x0, y0, x1, y1] overlap, in square pixels. */
+const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
+function insideRing({ lat, lng }, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]; const [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
 const CLIPPED_PANES = ['overlayPane', 'labels', 'routes', 'cities', 'markerPane'];
 
 function labelsOf(geojson, feats) {
@@ -176,10 +208,11 @@ const BULB = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2.5a6
 const BUILDING = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2.5L2.5 8h19z" fill="currentColor"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8" stroke="currentColor" stroke-width="2.2"/><path d="M3 20.5h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
 export class AtlasMap {
-  constructor(el, { nameOf, onPolityClick, onItemClick, onPlaceClick, onCompare, onTours, onQuiz, onExport, onZoom, onOverlay, onDynasties, onHere, onGlobe, covers }) {
+  constructor(el, { nameOf, onPolityClick, onItemClick, onPlaceClick, onCompare, onTours, onQuiz, onExport, onZoom, onOverlay, onDynasties, onHere, onGlobe, covers, isPeople }) {
     this.onHere = onHere;
     this.onGlobe = onGlobe;
     this.nameOf = nameOf;
+    this.isPeople = isPeople || (() => false); // a people or culture rather than a state
     this.covers = covers || (() => []); // elements lying over the map (side panel, info card)
     this.onPolityClick = onPolityClick;
     this.onQuiz = onQuiz;
@@ -259,6 +292,7 @@ export class AtlasMap {
     this.placeLayers = new Map();
     this.items = L.layerGroup().addTo(this.map);
     this.labelInfo = [];
+    this.labelSpots = new Map(); // where each name last went
 
     this.map.on('zoomend moveend', () => this.renderLabels());
     const zoomClass = () => {
@@ -745,16 +779,23 @@ export class AtlasMap {
   }
 
   renderLabels() {
+    if (this.labelSpots.size > 2000) this.labelSpots.clear();
     this.drawLabels(this.labels, this.labelInfo, 'labels');
     if (this.cmp) this.drawLabels(this.cmp.labels, this.cmp.labelInfo, 'cmpLabels');
   }
 
+  /**
+   * Write the names on the map. States and empires come first and are set larger and heavier than
+   * peoples and cultures (isPeople). A long name takes two lines, and each one moves a little within
+   * its own borders when a portrait or an icon would cover it.
+   */
   drawLabels(group, infos, pane) {
     group.clearLayers();
     if (!this.showLabels || !infos.length) return;
     const z = this.map.getZoom();
     const view = this.map.getBounds().pad(0.15);
     const size = this.map.getSize();
+    const ltr = dir() !== 'rtl';
     const cands = [];
     for (const li of infos) {
       if (!view.contains(li.anchor)) continue;
@@ -763,29 +804,91 @@ export class AtlasMap {
       const w = Math.abs(b.x - a.x);
       const h = Math.abs(b.y - a.y);
       if (w < 46 || h < 16) continue;
-      const text = this.nameOf(li.name);
-      const fs = Math.max(10.5, Math.min(19, Math.min(w / (text.length * 0.58), h * 0.42)));
-      const tw = text.length * fs * 0.56;
-      if (tw > w * 1.5) continue;
       const p = this.map.latLngToContainerPoint(li.anchor);
       if (p.x < -50 || p.y < -20 || p.x > size.x + 50 || p.y > size.y + 20) continue;
-      cands.push({ li, text, fs, tw, p, area: w * h });
+      const people = this.isPeople(li.name);
+      const c = this.fitLabel(this.nameOf(li.name), w, h, people, ltr);
+      if (c) cands.push({ ...c, li, p, w, h, people, area: w * h });
     }
-    cands.sort((x, y) => y.area - x.area);
+    cands.sort((x, y) => x.people - y.people || y.area - x.area);
+    const marks = this.markBoxes();
     const boxes = [];
     for (const c of cands) {
-      const box = { x0: c.p.x - c.tw / 2 - 4, x1: c.p.x + c.tw / 2 + 4, y0: c.p.y - c.fs * 0.8, y1: c.p.y + c.fs * 0.8 };
-      if (boxes.some((q) => box.x0 < q.x1 && box.x1 > q.x0 && box.y0 < q.y1 && box.y1 > q.y0)) continue;
-      boxes.push(box);
-      const big = c.fs >= 15;
+      const spot = this.labelSpot(c, boxes, marks, `${pane}|${z}|${c.li.name}|${c.li.anchor.lat}`);
+      if (!spot) continue;
+      boxes.push(spot.box);
       const icon = L.divIcon({
         className: 'polity-label-wrap', iconSize: [0, 0],
-        html: `<span class="polity-label${big ? ' is-big' : ''}" style="font-size:${c.fs.toFixed(1)}px"></span>`,
+        html: `<span class="polity-label${c.people ? ' is-people' : ''}${c.big ? ' is-big' : ''}" style="font-size:${c.fs.toFixed(1)}px"></span>`,
       });
-      const m = L.marker(c.li.anchor, { icon, interactive: false, keyboard: false, pane });
+      const at = spot.dx || spot.dy ? this.map.containerPointToLatLng([c.p.x + spot.dx, c.p.y + spot.dy]) : c.li.anchor;
+      const m = L.marker(at, { icon, interactive: false, keyboard: false, pane });
       m.addTo(group);
-      m.getElement().firstChild.textContent = c.text;
+      m.getElement().firstChild.append(...c.lines.map((l) => {
+        const el = document.createElement('span');
+        el.textContent = l;
+        return el;
+      }));
     }
+  }
+
+  /** The size and lines of a name in an area w by h pixels, or null when it doesn't fit. */
+  fitLabel(text, w, h, people, ltr) {
+    const [min, max] = people ? [11, 14.5] : [11, 21];
+    const words = text.split(' ');
+    const splits = [[text]];
+    for (let i = 1; i < words.length; i++) splits.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+    const fit = (lines) => {
+      const unit = (big) => Math.max(...lines.map((l) => textWidth(big ? l.toLocaleUpperCase() : l, people) + (big ? l.length * LABEL_SPACING : 0)));
+      const at = (big) => Math.min(max, w / unit(big), (h * 0.5) / lines.length);
+      // capitals are for the big names of states; a script without them only gets larger
+      let big = !people && at(ltr) >= 14;
+      let fs = at(big && ltr);
+      if (!big) fs = Math.min(fs, people ? max : 14);
+      if (fs < min) { big = false; fs = min; }
+      return { lines, big, fs, tw: unit(big && ltr) * fs, th: lines.length * fs * 1.15 };
+    };
+    const one = fit(splits[0]);
+    const two = splits.slice(1).map(fit).sort((a, b) => b.fs - a.fs || a.tw - b.tw)[0];
+    // two lines when they allow larger letters, or keep a long name from sprawling
+    const best = two && (two.fs > one.fs + 1 || (two.fs >= one.fs - 1 && one.tw > Math.min(w * 0.85, 190))) ? two : one;
+    return best.tw > w * (people ? 1.15 : 1.5) ? null : best;
+  }
+
+  /** Where a name goes: { dx, dy, box }, off the other names and as clear of the markers as its area allows. */
+  labelSpot(c, boxes, marks, key) {
+    const stepX = Math.min(c.w * 0.2, c.tw * 0.5);
+    const stepY = Math.min(c.h * 0.2, Math.max(c.th, 26));
+    const was = this.labelSpots.get(key);
+    let best = null;
+    for (const [i, j] of LABEL_STEPS) {
+      const dx = i * stepX; const dy = j * stepY;
+      const x = c.p.x + dx; const y = c.p.y + dy;
+      if ((i || j) && !insideRing(this.map.containerPointToLatLng([x, y]), c.li.ring)) continue;
+      const box = [x - c.tw / 2 - 4, y - c.th / 2 - 2, x + c.tw / 2 + 4, y + c.th / 2 + 2];
+      if (boxes.some((q) => overlap(box, q))) continue;
+      const covered = marks.reduce((sum, q) => sum + overlap(box, q), 0) / ((box[2] - box[0]) * (box[3] - box[1]));
+      // a name stays where it was unless another place is clearly better, so it doesn't jump about
+      const cost = covered + (Math.abs(i) + Math.abs(j)) * 0.03 - (was === `${i},${j}` ? 0.12 : 0);
+      if (!best || cost < best.cost) best = { cost, covered, dx, dy, box, key: `${i},${j}` };
+    }
+    // a people's name that would still be mostly hidden is left out
+    if (!best || (c.people && best.covered > 0.45)) return null;
+    this.labelSpots.set(key, best.key);
+    return best;
+  }
+
+  /** The boxes [x0, y0, x1, y1] of the portraits and icons on the map, in its own pixels. */
+  markBoxes() {
+    const o = this.map.getContainer().getBoundingClientRect();
+    return [...this.map.getContainer().querySelectorAll(MARKS)].map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
+  }
+
+  /** Place the names again once new markers have settled. */
+  labelsSoon() {
+    clearTimeout(this.labelT);
+    this.labelT = setTimeout(() => this.renderLabels(), 350);
   }
 
   setLabelsVisible(v) {
@@ -825,6 +928,7 @@ export class AtlasMap {
       }
     }
     this.layoutItems();
+    this.labelsSoon();
   }
 
   iconFor(item) {

@@ -204,6 +204,7 @@
   "legend.person": "Person (picture or initial)",
   "legend.event": "Event",
   "legend.state": "State or civilization (click for details)",
+  "legend.people": "People or culture (lighter name)",
   "legend.toggle": "Show or hide this category",
   "share.copy": "Copy a link to this",
   "share.copied": "Link copied",

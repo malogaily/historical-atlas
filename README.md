@@ -405,6 +405,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `locales/*.json` | Interface strings per language |
 | `vendor/` | Leaflet 1.9.4 and the Amiri and IBM Plex Sans Arabic fonts (OFL), copied locally |
 | `tools/build_polity_index.py` | Rebuilds `data/polities.json` |
+| `tools/build_peoples.py` | Writes `data/peoples.json`: the names on the border maps that are peoples and cultures, which the map writes more lightly than states |
 | `tools/simplify_borders.py` | Simplifies the original border maps into `data/borders/` |
 | `tools/update_sw.py` | Updates the offline file list and version in `sw.js`, after running the two tools below |
 | `tools/build_site_data.py` | Writes `data/items.json` and `data/desc/*.json` from `data/events.json` |
@@ -460,6 +461,7 @@ a fix, add an entry under the map's year with the dataset's `NAME`, the new
 
 ```powershell
 python tools/build_polity_index.py
+python tools/build_peoples.py
 ```
 
 ### Adding a tour

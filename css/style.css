@@ -35,6 +35,8 @@
   --accent-ink: var(--accent);       /* accent as text on paper */
   --halo: #fff8e8;                   /* glow behind map labels */
   --label-ink: rgba(38, 26, 14, .86);
+  --label-strong: #1d1208;           /* the big names of states */
+  --label-quiet: #56432c;            /* names of peoples and cultures */
   --sea: #c4d3d6;                    /* behind the map tiles */
   --solid-bg: var(--ink); --solid-fg: var(--cream); /* pressed chips, tooltips */
   --thumb-bg: var(--ink-2);          /* person markers before the picture loads */
@@ -228,6 +230,10 @@ body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: tra
 .lk-person { width: 14px; height: 14px; border-radius: 50%; background: var(--thumb-bg); box-shadow: 0 0 0 2px #fff8e8, 0 0 0 3px var(--line); }
 .lk-event { width: 14px; text-align: center; color: var(--accent-ink); }
 .lk-state { width: 16px; height: 11px; border-radius: 2px; background: hsl(30 55% 58% / .5); border: 1px solid hsl(30 45% 28%); }
+.lk-people { font-family: var(--font-display); font-size: 14px; line-height: 1; color: var(--ink-2); }
+.lk-people::before { content: "أب"; }
+html[dir="ltr"] .lk-people { font-style: italic; }
+html[dir="ltr"] .lk-people::before { content: "Aa"; }
 
 /* search */
 .search { position: relative; }
@@ -334,7 +340,12 @@ body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: tra
   color: var(--label-ink);
   text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo);
 }
-html[dir="ltr"] .polity-label.is-big { text-transform: uppercase; letter-spacing: .12em; font-size: .85em; }
+.polity-label > span { display: block; text-align: center; line-height: 1.15; }
+.polity-label.is-big { color: var(--label-strong); }
+html[dir="ltr"] .polity-label.is-big { text-transform: uppercase; letter-spacing: .08em; }
+/* peoples and cultures: lighter letters, slanted where the script allows it */
+.polity-label.is-people { font-weight: 400; color: var(--label-quiet); }
+html[dir="ltr"] .polity-label.is-people { font-style: italic; }
 
 .leaflet-tooltip.polity-tip {
   background: var(--solid-bg); color: var(--solid-fg); border: 0; border-radius: 6px;
@@ -1109,6 +1120,8 @@ html[data-theme="dark"] {
   --accent-ink: #eaa268;
   --halo: #15100b;
   --label-ink: rgba(244, 233, 210, .92);
+  --label-strong: #fff6e2;
+  --label-quiet: #cdbb98;
   --sea: #172227;
   --solid-bg: #e9dcc0; --solid-fg: #1d1711;
   --thumb-bg: #5b4935;
