@@ -10,6 +10,8 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 const CLUSTER_PX = 52;
 const CLUSTER_BELOW = 5;
 
+const PHONE = matchMedia('(max-width: 600px)');
+
 const BASES = {
   physical: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
@@ -272,6 +274,11 @@ export class AtlasMap {
     if (localStorage.getItem('atlas.religion') === '1') this.religionLayer.addTo(this.map);
     for (const [key, layer] of Object.entries(this.pointLayers)) if (this.show[key]) layer.addTo(this.map);
     this.setControls();
+    PHONE.addEventListener('change', () => this.leadCtl?.setPosition(this.leadPos()));
+  }
+
+  leadPos() {
+    return `${PHONE.matches ? 'top' : 'bottom'}${dir() === 'rtl' ? 'left' : 'right'}`;
   }
 
   setControls() {
@@ -279,12 +286,13 @@ export class AtlasMap {
     this.zoomCtl?.remove();
     this.layersCtl?.remove();
     this.toolsCtl?.remove();
-    // Tours and compare: one small bar of buttons above the zoom buttons.
+    this.leadCtl?.remove();
+    // Tours and the quiz, with their names, above the other map buttons; the rest in a small bar of icons below.
     const tools = [
-      this.onTours && { key: 'toursBtn', cls: 'tour-btn', title: t('tour.open'), on: this.onTours, pressed: false,
+      this.onTours && { key: 'toursBtn', lead: true, cls: 'tour-btn', title: t('tour.open'), on: this.onTours, pressed: false,
         svg: '<path d="M6 20V4.5M6 5h11l-2.5 3.5L17 12H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' },
-      this.onQuiz && { key: 'quizBtn', cls: 'quiz-btn', title: t('quiz.open'), on: this.onQuiz, pressed: false,
-        svg: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7v.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.05" fill="currentColor"/>' },
+      this.onQuiz && { key: 'quizBtn', lead: true, cls: 'quiz-btn', title: t('quiz.open'), on: this.onQuiz, pressed: false,
+        svg: '<path d="M8 4h8v5.5a4 4 0 0 1-8 0zM8 5.8H4.8c0 3 1.2 4.7 3.5 4.9M16 5.8h3.2c0 3-1.2 4.7-3.5 4.9M12 13.5V17M8.5 20h7M9.8 20c0-2 .8-3 2.2-3s2.2 1 2.2 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' },
       this.onDynasties && { key: 'dynBtn', cls: 'dyn-btn', title: t('dyn.open'), on: this.onDynasties, pressed: false,
         svg: '<path d="M3.5 6.5h9M8 12h12.5M3.5 17.5h7.5M14.5 17.5h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' },
       this.onCompare && { key: 'compareBtn', cls: 'cmp-btn', title: t('compare.open'), on: this.onCompare, pressed: Boolean(this.cmp),
@@ -296,11 +304,12 @@ export class AtlasMap {
       this.onExport && { key: 'exportBtn', cls: 'export-btn', title: t('export.open'), on: this.onExport, pressed: null,
         svg: '<rect x="3.5" y="5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 15.5l4.6-4.4 3.4 3.1 2.6-2.3 5.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="8.8" r="1.4" fill="currentColor"/>' },
     ].filter(Boolean);
-    if (tools.length) {
+    const bar = (list, cls, position = pos) => {
+      if (!list.length) return null;
       const Ctl = L.Control.extend({
         onAdd: () => {
-          const box = L.DomUtil.create('div', 'leaflet-bar tools-ctl');
-          for (const tool of tools) {
+          const box = L.DomUtil.create('div', `leaflet-bar ${cls}`);
+          for (const tool of list) {
             const b = L.DomUtil.create('button', tool.cls, box);
             b.type = 'button';
             b.title = tool.title;
@@ -310,6 +319,7 @@ export class AtlasMap {
               b.setAttribute('aria-expanded', 'false');
             } else b.setAttribute('aria-pressed', String(tool.pressed));
             b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${tool.svg}</svg>`;
+            if (tool.lead) L.DomUtil.create('span', 'tool-label', b).textContent = tool.title;
             L.DomEvent.on(b, 'click', () => tool.on());
             this[tool.key] = b;
           }
@@ -317,8 +327,9 @@ export class AtlasMap {
           return box;
         },
       });
-      this.toolsCtl = new Ctl({ position: pos }).addTo(this.map);
-    }
+      return new Ctl({ position }).addTo(this.map);
+    };
+    this.toolsCtl = bar(tools.filter((x) => !x.lead), 'tools-ctl');
     this.zoomCtl = L.control.zoom({ position: pos, zoomInTitle: t('map.zoomIn'), zoomOutTitle: t('map.zoomOut') }).addTo(this.map);
     const named = {};
     for (const k of Object.keys(this.bases)) named[t(`base.${k}`)] = this.bases[k];
@@ -330,6 +341,8 @@ export class AtlasMap {
       [t('overlay.discoveries')]: this.pointLayers.discoveries,
       [t('overlay.literature')]: this.pointLayers.literature,
     }, { position: pos }).addTo(this.map);
+    // on a phone they take the top corner, clear of the middle of the map and of the card's sheet
+    this.leadCtl = bar(tools.filter((x) => x.lead), 'lead-ctl', this.leadPos());
     this.relabelModern();
     const toggle = this.layersCtl.getContainer().querySelector('.leaflet-control-layers-toggle');
     if (toggle) { toggle.title = t('map.layers'); toggle.setAttribute('aria-label', toggle.title); }

@@ -28,10 +28,14 @@ export const languages = () => index.languages;
 export const lang = () => current.code;
 export const dir = () => current.dir;
 
+/** The language asked for (a link's or the saved one), else the browser's first one we have, else Arabic. */
 export function resolveLang(wanted) {
   const codes = index.languages.map((l) => l.code);
   if (wanted && codes.includes(wanted)) return wanted;
-  return index.default;
+  // "pt-BR" → "pt"; "in" is the old code some browsers still give for Indonesian.
+  // The page head (index.html) makes the same choice, to fetch that language's files early.
+  const own = (navigator.languages || [navigator.language]).map((l) => String(l).toLowerCase().split('-')[0].replace(/^in$/, 'id'));
+  return own.find((l) => codes.includes(l)) || index.default;
 }
 
 export async function setLang(code) {

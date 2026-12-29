@@ -658,7 +658,22 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
 .tools-ctl button + button:not(:last-child) { border-radius: 0; }
 .tools-ctl button:hover { background: var(--paper-2); }
 .tools-ctl button[aria-pressed="true"] { background: var(--accent); color: var(--cream); }
-.tools-ctl button svg { width: 20px; height: 20px; }
+.tools-ctl button svg, .lead-ctl button svg { flex: none; width: 20px; height: 20px; }
+/* tours and the quiz carry their names; beside an open card they fold to icons, like the rest */
+.lead-ctl button {
+  display: flex; align-items: center; gap: 7px; width: 100%; min-width: 34px; height: 34px; padding: 0 7px; border: 0;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  font: 600 13px/1 var(--font-ui); white-space: nowrap;
+}
+.lead-ctl button:first-child { border-radius: 8px 8px 0 0; }
+.lead-ctl button:last-child { border-radius: 0 0 8px 8px; }
+.lead-ctl button + button { border-top: 1px solid var(--paper-3); }
+.lead-ctl button:hover { background: var(--paper-2); }
+.lead-ctl button[aria-pressed="true"] { background: var(--accent); color: var(--cream); }
+.lead-ctl .tool-label { padding-inline-end: 4px; }
+@media (min-width: 601px) {
+  main:has(> .info-card:not([hidden])) .lead-ctl .tool-label { display: none; }
+}
 .cmp-divider {
   position: absolute; z-index: 700; top: 0; bottom: 0; width: 0;
   border-left: 3px solid var(--cream); box-shadow: 0 0 0 1px rgba(36, 27, 18, .55), 0 0 10px rgba(0, 0, 0, .35);
@@ -954,6 +969,7 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
 .help-more { margin: 14px 0 0; }
 
 /* attribution links: Leaflet's default blue is too light on the pale strip */
+.leaflet-container .leaflet-control-attribution { color: var(--ink-2); }
 .leaflet-container .leaflet-control-attribution a { color: var(--accent-ink); }
 
 /* narrow phones: the logo gives its room to long year ranges such as "1136–1135 av. H" */
@@ -1058,6 +1074,7 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
 @media (pointer: coarse) {
   .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
   .tools-ctl button { width: 40px; height: 40px; }
+  .lead-ctl button { min-width: 40px; height: 40px; padding: 0 10px; }
   .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; }
   .tl-track { height: 38px; }
   .tl-era { line-height: 38px; }

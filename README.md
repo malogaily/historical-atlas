@@ -2,9 +2,9 @@
 
 An interactive world map through time. Drag the timeline and the borders of
 civilizations, kingdoms and countries change, along with the major people and
-events of each era. The timeline shows Gregorian and Hijri years. The interface is in Arabic (RTL)
-by default, and also in English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian
-and Russian.
+events of each era. The timeline shows Gregorian and Hijri years. The interface is in Arabic (RTL),
+English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
+in the browser's language, or in Arabic if it is none of these.
 
 It has 715 people and events (414 people, 301 events, up to 2025; 86 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
