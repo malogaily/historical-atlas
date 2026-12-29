@@ -157,8 +157,11 @@ button, input, select { font: inherit; color: inherit; }
   background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 120px);
   border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow);
+  /* the list keeps a useful height (see .item-list); when that doesn't fit, the whole panel scrolls */
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   transition: transform .25s ease, opacity .25s ease;
 }
+.side-panel > * { flex-shrink: 0; }
 body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: translateX(calc(var(--dirx, 1) * -24px)); }
 [dir="rtl"] { --dirx: -1; }
 
@@ -172,7 +175,7 @@ body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: tra
 }
 .chip.is-on { background: var(--solid-bg); color: var(--solid-fg); border-color: var(--solid-bg); }
 
-.item-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; scrollbar-width: thin; }
+.item-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1 0 0; min-height: 200px; scrollbar-width: thin; }
 .item { opacity: calc(.45 + .55 * var(--fade, 1)); }
 .item-btn {
   display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 10px;
@@ -271,8 +274,9 @@ body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: tra
 /* ---------------------------------------------------------------- info card */
 
 .info-card {
-  position: absolute; z-index: 950; top: 12px; inset-inline-end: 12px;
-  width: 340px; max-height: calc(100% - 140px);
+  /* beside the map buttons, which keep the edge of the map to themselves */
+  position: absolute; z-index: 950; top: 12px; inset-inline-end: 68px;
+  width: 340px; max-height: calc(100% - 48px);
   display: flex; flex-direction: column;
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); overflow: hidden;
@@ -284,7 +288,7 @@ body.panel-hidden .side-panel { opacity: 0; pointer-events: none; transform: tra
   width: 30px; height: 30px; border-radius: 50%; border: 0;
   background: rgba(36, 27, 18, .7); color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
 }
-.info-media { background: var(--paper-2); max-height: 230px; overflow: hidden; display: grid; place-items: center; }
+.info-media { background: var(--paper-2); max-height: 230px; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; }
 .info-media img { width: 100%; max-height: 230px; object-fit: cover; object-position: center 25%; display: block; }
 /* a flag: shown whole, on the paper, with the years it flew */
 .info-media.is-flag { padding: 52px 16px 10px; gap: 6px; flex-shrink: 0; max-height: none; }
@@ -366,6 +370,16 @@ html[dir="ltr"] .polity-label.is-big { text-transform: uppercase; letter-spacing
   pointer-events: none;
 }
 .leaflet-container.z-low .mk-name { display: none; }
+/* zoomed out, people close together share one portrait with their number (layoutItems in map.js) */
+.mk-wrap.is-tucked { display: none; }
+.mk-count {
+  position: absolute; top: -5px; inset-inline-end: -7px; min-width: 21px; height: 21px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 11px;
+  background: var(--accent); color: #fff; font: 700 12px/1 var(--font-ui);
+  box-shadow: 0 0 0 2px #fff8e8; pointer-events: none;
+}
+.mk-count[hidden] { display: none; }
+.mk.is-cluster .mk-name { display: none; }
 .mk.is-pulse .mk-dot { animation: pulse 1.2s ease 2; }
 .mk.in-group .mk-name { display: none; }
 .mk.in-group:hover .mk-name, .mk.in-group.is-pulse .mk-name { display: block; z-index: 2; }
@@ -961,6 +975,14 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
   /* above the zoom and tool buttons in the bottom corner */
   .info-card { inset-inline-start: auto; width: 340px; top: 12px; bottom: auto; max-height: calc(100% - 300px); }
 }
+/* From here up there is room for the list, the card and the map buttons side by side. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .info-card { inset-inline-end: 68px; max-height: calc(100% - 48px); }
+}
+/* Short screens have the map buttons in two columns (see .tools-ctl). */
+@media (min-width: 745px) and (max-height: 700px) {
+  .info-card { inset-inline-end: 92px; }
+}
 
 @media (max-width: 600px) {
   /* The card and the list are bottom sheets. The handle at the top drags or taps between steps. */
@@ -994,6 +1016,14 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
     border-radius: 16px 16px 10px 10px;
   }
   .side-panel[data-sheet="full"] { height: calc(100% - 34px); }
+  /* The sheet scrolls as one, under its handle; the filters take one row that slides sideways. */
+  .side-panel .sheet-handle {
+    position: sticky; left: auto; flex: none; align-self: center; margin: -12px 0 -14px; transform: none;
+  }
+  .side-panel .item-list { flex: none; min-height: 0; overflow: visible; }
+  .side-panel .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; scrollbar-width: none; }
+  .side-panel .filters::-webkit-scrollbar { display: none; }
+  .side-panel .chip { flex: none; padding-block: 7px; }
   body.panel-hidden .side-panel { transform: translateY(30px); }
 
   /* The credits take one line; a tap opens them in full. */
@@ -1176,7 +1206,7 @@ html[data-theme="dark"] .base-plain { filter: sepia(.35) saturate(.8) brightness
 .day-pane .item.is-exact .item-date { color: var(--accent-ink); font-weight: 600; }
 .day-none { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
 .day-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
-.fav-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fav-pane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .fav-list { flex: 1; }
 .fav-item { position: relative; display: flex; align-items: center; }
 .fav-item .item-btn { flex: 1; min-width: 0; }

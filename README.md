@@ -11,6 +11,9 @@ the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
 events and states in any period (press `/` to jump to it), and a map key whose
 category buttons show or hide each kind of entry.
 
+- **People on the map:** a person appears from about the age of 20 (or halfway through a shorter
+  life), not from birth. Zoomed out, portraits that would touch share one marker with their number;
+  a click zooms in until they stand apart.
 - **Cities and routes:** 162 major cities and ports and 19 routes, each shown only in the years it
   existed. The routes are trade routes (the Silk Road, the incense route, trans-Saharan routes, the
   Volga route, the Royal Road) and Hajj routes (Darb Zubayda, the Syrian and Egyptian caravans).

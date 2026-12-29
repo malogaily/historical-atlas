@@ -69,6 +69,9 @@ function fmtSpan(a, b) {
 
 // A living person ("alive": true) has no end year: shown up to today and dated "1961 –".
 const lifeEnd = (it) => it.end ?? (it.alive ? MAX_YEAR : it.start + 60);
+// The first year a person is on the map: from about 20, when they could have made their mark, or
+// from halfway through a shorter life (Tutankhamun). Nobody is shown as a newborn.
+const activeFrom = (it) => it.start + Math.min(20, Math.floor((lifeEnd(it) - it.start) / 2));
 // Whether a person or event passes the list's filters ("Living people" shows only those alive today,
 // "Women" only women).
 const passes = (it) => state.filters[it.type] && state.cats.has(it.cat) && (!state.filters.living || !!it.alive)
@@ -300,8 +303,9 @@ function visibleItems(y) {
     if (!passes(it)) continue;
     let fade = 1;
     if (it.type === 'person') {
-      const end = lifeEnd(it);
-      if (y < it.start || y > end) continue;
+      // the open card's person shows in any year of their life (a link to their birth, say)
+      const from = state.open?.item === it ? it.start : activeFrom(it);
+      if (y < from || y > lifeEnd(it)) continue;
     } else {
       const end = it.end ?? it.start;
       if (y < it.start - w || y > end + w) continue;
@@ -1270,7 +1274,7 @@ function renderRel(item) {
     b.lastChild.textContent = state.primaryCal === 'hijri' ? span.h : span.g;
     b.addEventListener('click', () => {
       // stay in this year if they were alive then, else go to the nearest year of their life
-      const y = Math.min(Math.max(state.year, o.start), o.end ?? o.start);
+      const y = Math.min(Math.max(state.year, activeFrom(o)), lifeEnd(o));
       openFav({ k: 'i', id: o.id, y });
     });
     li.append(b);
@@ -1292,6 +1296,11 @@ function leaveHere() {
 
 async function openItem(item, { history: h = 'push', focus = false } = {}) {
   state.open = { kind: 'item', item };
+  if (item.type === 'person') {
+    // a person too young to be on the map yet joins it; one tucked behind a shared portrait takes it
+    if (state.year >= item.start && state.year < activeFrom(item)) renderItems();
+    else atlas.layoutItems();
+  }
   if (h) commitHash(h);
   leaveHere();
   setHereBtn(item.lat != null ? [item.lat, item.lng] : null);
@@ -4014,7 +4023,7 @@ function bindControls() {
   // On a phone the card and the list are bottom sheets with a handle to drag or tap.
   cardSheet = makeSheet($('infoCard'), { steps: ['peek', 'half', 'full'], start: 'half', onClose: () => closeCard() });
   const panelSheet = makeSheet($('sidePanel'), { steps: ['half', 'full'], onClose: () => setPanel(false) });
-  $('panelToggle').addEventListener('click', () => panelSheet.reset());
+  $('panelToggle').addEventListener('click', () => { panelSheet.reset(); $('sidePanel').scrollTop = 0; });
   document.querySelectorAll('.chip[data-filter]').forEach((b) => {
     b.addEventListener('click', () => {
       const k = b.dataset.filter;
@@ -4165,14 +4174,26 @@ async function boot() {
     if (placeFrom(readHash())) applyHash().catch(console.error);
   }).catch(() => { state.pendingPlace = null; });
   fetch('data/eras.json').then((r) => r.json()).then((d) => { state.eras = d.eras || []; renderEra(); }).catch(() => {});
-  // the overview stays open or folded as it was last left
-  $('eraNote').open = localStorage.getItem('atlas.eraOpen') !== '0';
+  // The overview stays open or folded as it was last left. On a phone it starts folded, so the
+  // half-height sheet has room for the list.
+  const phone = matchMedia('(max-width: 600px)').matches;
+  const eraKey = phone ? 'atlas.eraOpenPhone' : 'atlas.eraOpen';
+  $('eraNote').open = phone ? localStorage.getItem(eraKey) === '1' : localStorage.getItem(eraKey) !== '0';
+  // The map key starts folded: open, it would take the list's room.
+  $('legend').open = localStorage.getItem('atlas.legendOpen') === '1';
+  $('legend').addEventListener('toggle', () => {
+    try { localStorage.setItem('atlas.legendOpen', $('legend').open ? '1' : '0'); } catch { /* private mode */ }
+  });
+  $('legend').querySelector('summary').addEventListener('click', () => {
+    // opened by hand: bring it into view if the panel now scrolls
+    requestAnimationFrame(() => { if ($('legend').open) $('legend').scrollIntoView({ block: 'nearest' }); });
+  });
   $('bigCities').open = localStorage.getItem('atlas.bigCities') === '1';
   $('bigCities').addEventListener('toggle', () => {
     try { localStorage.setItem('atlas.bigCities', $('bigCities').open ? '1' : '0'); } catch { /* private mode */ }
   });
   $('eraNote').addEventListener('toggle', () => {
-    try { localStorage.setItem('atlas.eraOpen', $('eraNote').open ? '1' : '0'); } catch { /* private mode */ }
+    try { localStorage.setItem(eraKey, $('eraNote').open ? '1' : '0'); } catch { /* private mode */ }
   });
   state.corrections = fixes.corrections || {};
   state.snapshots = snaps.snapshots;
@@ -4205,6 +4226,7 @@ async function boot() {
       $('infoCard'),
     ],
   });
+  atlas.openItemId = () => state.open?.item?.id;
   atlas.religionOf = (name, y) => religionAt(name, y ?? state.year);
   atlas.onTourStop = (i) => goTourStop(i);
   atlas.onReligionMode = (on) => {

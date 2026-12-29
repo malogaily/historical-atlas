@@ -6,6 +6,10 @@ import { t, dir, num } from './i18n.js';
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Portraits (42px and their ring) closer than this share one marker while the zoom is below 5.
+const CLUSTER_PX = 52;
+const CLUSTER_BELOW = 5;
+
 const BASES = {
   physical: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
@@ -785,17 +789,21 @@ export class AtlasMap {
       let m = this.markers.get(item.id);
       if (!m) {
         m = L.marker([item.lat, item.lng], { icon: this.iconFor(item), riseOnHover: true, keyboard: true, title: label });
-        m.on('click', () => this.onItemClick?.(item));
+        const open = () => (m.cluster ? this.openCluster(m) : this.onItemClick?.(item));
+        m.on('click', open);
+        m.person = item.type === 'person';
+        m.itemId = item.id;
         m.addTo(this.items);
         // Enter or Space opens it from the keyboard (Leaflet only listens to the old keypress event).
         m.getElement()?.addEventListener('keydown', (ev) => {
           if (ev.key !== 'Enter' && ev.key !== ' ') return;
           ev.preventDefault();
           ev.stopPropagation();
-          this.onItemClick?.(item);
+          open();
         });
         this.markers.set(item.id, m);
       }
+      m.label = label;
       const el = m.getElement();
       if (el) {
         el.style.setProperty('--fade', fade.toFixed(2));
@@ -810,7 +818,7 @@ export class AtlasMap {
     const glyph = item.type === 'person' ? '' : (CAT_GLYPH[item.cat] || '◆');
     return L.divIcon({
       className: 'mk-wrap', iconSize: [0, 0],
-      html: `<div class="mk mk-${item.type} cat-${item.cat}"><div class="mk-dot"><span class="mk-glyph">${glyph}</span></div><span class="mk-name"></span></div>`,
+      html: `<div class="mk mk-${item.type} cat-${item.cat}"><div class="mk-dot"><span class="mk-glyph">${glyph}</span></div><span class="mk-count" hidden></span><span class="mk-name"></span></div>`,
     });
   }
 
@@ -828,11 +836,46 @@ export class AtlasMap {
     if (g && g.textContent !== ch) g.textContent = ch;
   }
 
+  // Zoomed out, people whose portraits would touch share one, with their number on it: the open
+  // card's person if they are among them, else the first. The rest are tucked away.
+  clusterPeople(z) {
+    const open = this.openItemId?.();
+    const people = [...this.markers.values()].filter((m) => m.person)
+      .sort((a, b) => (b.itemId === open) - (a.itemId === open))
+      .map((m) => ({ m, p: this.map.project(m.getLatLng(), z) }));
+    const taken = new Set();
+    for (const a of people) {
+      if (taken.has(a.m)) continue;
+      const near = z >= CLUSTER_BELOW ? [a] : people.filter((b) => !taken.has(b.m) && a.p.distanceTo(b.p) < CLUSTER_PX);
+      near.forEach((b) => { taken.add(b.m); b.m.tucked = b !== a; b.m.cluster = null; });
+      if (near.length > 1) a.m.cluster = near.map((b) => b.m);
+    }
+    for (const { m } of people) {
+      const el = m.getElement();
+      if (!el) continue;
+      el.classList.toggle('is-tucked', m.tucked);
+      el.firstElementChild.classList.toggle('is-cluster', Boolean(m.cluster));
+      const count = el.querySelector('.mk-count');
+      count.hidden = !m.cluster;
+      count.textContent = m.cluster ? num(m.cluster.length) : '';
+      el.title = m.cluster ? m.cluster.map((x) => x.label).join(dir() === 'rtl' ? '، ' : ', ') : m.label;
+    }
+  }
+
+  /** Zoom in on a shared portrait, far enough that its people stand apart. */
+  openCluster(m) {
+    const bounds = L.latLngBounds(m.cluster.map((x) => x.getLatLng()));
+    const z = Math.max(CLUSTER_BELOW, this.map.getZoom() + 1);
+    this.map.flyTo(this.centerFor(bounds.getCenter(), z), z, { duration: 0.8, animate: !reducedMotion() });
+  }
+
   // Fan out markers that sit on top of each other at the current zoom, on a ring
   // wide enough that neighbours don't touch. In groups of 3+ names show on hover only.
   layoutItems() {
     const z = this.map.getZoom();
-    const pts = [...this.markers.entries()].map(([id, m]) => ({ id, m, p: this.map.project(m.getLatLng(), z) }));
+    this.clusterPeople(z);
+    const pts = [...this.markers.entries()].filter(([, m]) => !m.tucked)
+      .map(([id, m]) => ({ id, m, p: this.map.project(m.getLatLng(), z) }));
     const used = new Set();
     for (const a of pts) {
       if (used.has(a.id)) continue;
