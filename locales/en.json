@@ -452,5 +452,19 @@
   "quiz.noBest": "No score yet at this level and era.",
   "quiz.newBest": "A new best score!",
   "quiz.settings": "Change level or era",
-  "about.how5": "The flag button by the zoom buttons starts a guided tour; the split-map button below it shows two years side by side, with a divider you can drag."
+  "about.how5": "The flag button by the zoom buttons starts a guided tour; the split-map button below it shows two years side by side, with a divider you can drag.",
+  "stats.title": "The atlas in figures",
+  "stats.people": "People",
+  "stats.women": "of whom women",
+  "stats.events": "Events",
+  "stats.states": "States",
+  "stats.maps": "Border maps",
+  "stats.rulers": "Rulers",
+  "stats.cities": "Cities",
+  "stats.battles": "Battles",
+  "stats.monuments": "Monuments",
+  "stats.discoveries": "Discoveries",
+  "stats.tours": "Guided tours",
+  "stats.languages": "Languages",
+  "stats.byCat": "People and events by subject"
 }

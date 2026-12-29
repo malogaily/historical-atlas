@@ -452,5 +452,19 @@
   "quiz.noBest": "Noch kein Ergebnis auf dieser Stufe und in dieser Epoche.",
   "quiz.newBest": "Neuer Rekord!",
   "quiz.settings": "Stufe oder Epoche ändern",
-  "about.how5": "Die Fahnen-Schaltfläche neben den Zoom-Schaltflächen startet eine geführte Tour; die Schaltfläche mit der geteilten Karte darunter zeigt zwei Jahre nebeneinander, mit einer verschiebbaren Trennlinie."
+  "about.how5": "Die Fahnen-Schaltfläche neben den Zoom-Schaltflächen startet eine geführte Tour; die Schaltfläche mit der geteilten Karte darunter zeigt zwei Jahre nebeneinander, mit einer verschiebbaren Trennlinie.",
+  "stats.title": "Der Atlas in Zahlen",
+  "stats.people": "Personen",
+  "stats.women": "davon Frauen",
+  "stats.events": "Ereignisse",
+  "stats.states": "Staaten",
+  "stats.maps": "Grenzkarten",
+  "stats.rulers": "Herrscher",
+  "stats.cities": "Städte",
+  "stats.battles": "Schlachten",
+  "stats.monuments": "Bauwerke",
+  "stats.discoveries": "Entdeckungen",
+  "stats.tours": "Touren",
+  "stats.languages": "Sprachen",
+  "stats.byCat": "Personen und Ereignisse nach Thema"
 }

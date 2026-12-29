@@ -110,6 +110,7 @@
     <section class="welcome" id="welcome" hidden aria-labelledby="welcomeTitle">
       <h2 id="welcomeTitle" data-i18n="welcome.title"></h2>
       <p data-i18n="welcome.text"></p>
+      <dl class="stats stats-few" id="welcomeStats" data-i18n-aria="stats.title" hidden></dl>
       <div class="welcome-actions">
         <button type="button" class="welcome-tour" id="welcomeTour" data-i18n="welcome.tour"></button>
         <button type="button" class="welcome-explore" id="welcomeExplore" data-i18n="welcome.explore"></button>
@@ -385,6 +386,13 @@
     </div>
     <div class="about-body">
       <p data-i18n="about.intro"></p>
+
+      <section id="aboutStats" hidden>
+        <h3 data-i18n="stats.title"></h3>
+        <dl class="stats" id="aboutStatsAll"></dl>
+        <h4 class="stats-sub" data-i18n="stats.byCat"></h4>
+        <dl class="stats-bars" id="aboutStatsCats"></dl>
+      </section>
 
       <h3 data-i18n="about.howTitle"></h3>
       <ul>

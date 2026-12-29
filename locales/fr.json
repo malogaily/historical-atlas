@@ -452,5 +452,19 @@
   "quiz.noBest": "Pas encore de score à ce niveau et pour cette époque.",
   "quiz.newBest": "Nouveau record !",
   "quiz.settings": "Changer de niveau ou d’époque",
-  "about.how5": "Le bouton drapeau près des boutons de zoom lance une visite guidée ; le bouton en dessous affiche deux années côte à côte, avec une séparation que l’on peut faire glisser."
+  "about.how5": "Le bouton drapeau près des boutons de zoom lance une visite guidée ; le bouton en dessous affiche deux années côte à côte, avec une séparation que l’on peut faire glisser.",
+  "stats.title": "L’atlas en chiffres",
+  "stats.people": "Personnes",
+  "stats.women": "dont femmes",
+  "stats.events": "Événements",
+  "stats.states": "États",
+  "stats.maps": "Cartes des frontières",
+  "stats.rulers": "Souverains et dirigeants",
+  "stats.cities": "Villes",
+  "stats.battles": "Batailles",
+  "stats.monuments": "Monuments",
+  "stats.discoveries": "Découvertes",
+  "stats.tours": "Visites guidées",
+  "stats.languages": "Langues",
+  "stats.byCat": "Personnes et événements par thème"
 }

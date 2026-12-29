@@ -452,5 +452,19 @@
   "quiz.noBest": "Aún no hay resultados en este nivel y época.",
   "quiz.newBest": "¡Nuevo récord!",
   "quiz.settings": "Cambiar nivel o época",
-  "about.how5": "El botón de la bandera, junto a los de zoom, inicia una visita guiada; el botón del mapa partido, debajo, muestra dos años uno al lado del otro con un separador que puedes arrastrar."
+  "about.how5": "El botón de la bandera, junto a los de zoom, inicia una visita guiada; el botón del mapa partido, debajo, muestra dos años uno al lado del otro con un separador que puedes arrastrar.",
+  "stats.title": "El atlas en cifras",
+  "stats.people": "Personas",
+  "stats.women": "de ellas, mujeres",
+  "stats.events": "Eventos",
+  "stats.states": "Estados",
+  "stats.maps": "Mapas de fronteras",
+  "stats.rulers": "Gobernantes",
+  "stats.cities": "Ciudades",
+  "stats.battles": "Batallas",
+  "stats.monuments": "Monumentos",
+  "stats.discoveries": "Descubrimientos",
+  "stats.tours": "Visitas guiadas",
+  "stats.languages": "Idiomas",
+  "stats.byCat": "Personas y eventos por tema"
 }

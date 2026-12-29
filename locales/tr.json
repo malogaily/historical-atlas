@@ -452,5 +452,19 @@
   "quiz.noBest": "Bu seviye ve dönemde henüz puan yok.",
   "quiz.newBest": "Yeni rekor!",
   "quiz.settings": "Seviyeyi ya da dönemi değiştir",
-  "about.how5": "Yakınlaştırma düğmelerinin yanındaki bayrak düğmesi rehberli bir tur başlatır; altındaki düğme iki yılı, sürüklenebilir bir ayırıcıyla yan yana gösterir."
+  "about.how5": "Yakınlaştırma düğmelerinin yanındaki bayrak düğmesi rehberli bir tur başlatır; altındaki düğme iki yılı, sürüklenebilir bir ayırıcıyla yan yana gösterir.",
+  "stats.title": "Sayılarla atlas",
+  "stats.people": "Kişi",
+  "stats.women": "Kadın",
+  "stats.events": "Olay",
+  "stats.states": "Devlet",
+  "stats.maps": "Sınır haritası",
+  "stats.rulers": "Hükümdar",
+  "stats.cities": "Şehir",
+  "stats.battles": "Savaş",
+  "stats.monuments": "Anıt",
+  "stats.discoveries": "Keşif",
+  "stats.tours": "Rehberli tur",
+  "stats.languages": "Dil",
+  "stats.byCat": "Konuya göre kişiler ve olaylar"
 }

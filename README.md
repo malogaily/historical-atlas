@@ -6,7 +6,7 @@ events of each era. The timeline shows Gregorian and Hijri years. The interface 
 English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
 in the browser's language, or in Arabic if it is none of these.
 
-It has 715 people and events (414 people, 301 events, up to 2025; 86 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
+It has 975 people and events (620 people, 355 events, up to 2025; 126 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
 events and states in any period (press `/` to jump to it), a map key, and side-panel filters whose
 “More layers” button shows or hides each kind of entry and layer. A first visit starts with fewer
@@ -383,6 +383,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `js/favs.js` | The favourites list on this device, and the short form of it used in shared links (`#fav=`) |
 | `js/export.js` | Draws the current map view, a title band and a key into one picture for saving and printing |
 | `data/events.json` | The curated people and events: names and descriptions in all ten languages. This is the file to edit; the site loads what is made from it |
+| `data/stats.json` | The atlas in figures (people, events, states, maps...), counted by `tools/build_site_data.py` for the welcome card and the About window |
 | `data/items.json`, `data/desc/*.json` | Made from `data/events.json` by `tools/build_site_data.py`: the entries without descriptions, and the descriptions in each language |
 | `data/rulers.json` | Rulers of 37 major states and dynasties by reign, with the border-map state names each list belongs to, their Wikidata ids and parents, and the relatives who join them in family trees (`people`) |
 | `data/battles.json` | The battles: year, place, the two sides (named in ten languages under `parties`) and the winner; or the id of the event that is the battle |
@@ -410,7 +411,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_peoples.py` | Writes `data/peoples.json`: the names on the border maps that are peoples and cultures, which the map writes more lightly than states |
 | `tools/simplify_borders.py` | Simplifies the original border maps into `data/borders/` |
 | `tools/update_sw.py` | Updates the offline file list and version in `sw.js`, after running the two tools below |
-| `tools/build_site_data.py` | Writes `data/items.json` and `data/desc/*.json` from `data/events.json` |
+| `tools/build_site_data.py` | Writes `data/items.json` and `data/desc/*.json` from `data/events.json`, and counts `data/stats.json` |
 | `tools/build_shapes.py` | Writes `data/shapes/` from the light border maps |
 | `tools/build_lo_borders.py` | Writes the light border maps in `data/borders/lo/` |
 | `tools/build_ruler_family.py` | Fetches the rulers' fathers and mothers from Wikidata into `data/rulers.json` |
@@ -537,7 +538,7 @@ Names taken from Wikipedia are checked against the hand-curated Arabic list; Eng
 match the wrong article (the weather "Hail", NASA...) are listed in `tools/names_skip.json` and stay in
 English. A file `data/names/it.overrides.json` can correct any name by hand.
 
-All 715 descriptions are written in all ten languages. State names are translated wherever
+All 975 descriptions are written in all ten languages. State names are translated wherever
 Wikipedia or the overrides have them. About 1,600 names stay in English in every language:
 these are mostly Native American nations on the 1492–1815 maps, which are proper names.
 

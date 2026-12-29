@@ -4889,8 +4889,43 @@ function setGlobe(on) {
 // ------------------------------------------------------------------ about
 
 /** The first visit's invitation. Any choice closes it, and so does starting to use the atlas. */
+// How much the atlas holds (data/stats.json, counted by tools/build_site_data.py).
+const STATS = ['people', 'women', 'events', 'states', 'maps', 'rulers', 'cities', 'battles', 'monuments', 'discoveries', 'tours', 'languages'];
+const STATS_FEW = ['people', 'events', 'states', 'maps'];
+let statsData = null;
+const loadStats = () => (statsData ??= fetch('data/stats.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { statsData = null; throw e; }));
+
+/** One figure and its name; a list reads the name first, the style puts the figure on top. */
+function statCell(name, value) {
+  const div = document.createElement('div');
+  const dt = document.createElement('dt'); dt.textContent = name;
+  const dd = document.createElement('dd'); dd.textContent = num(value);
+  div.append(dt, dd);
+  return div;
+}
+
+async function renderStats() {
+  const s = await loadStats().catch(() => null); // offline before the first save: no figures, no gap
+  if (!s) return;
+  const cells = (keys) => keys.map((k) => statCell(t(`stats.${k}`), s[k]));
+  $('welcomeStats').replaceChildren(...cells(STATS_FEW));
+  $('aboutStatsAll').replaceChildren(...cells(STATS));
+  const max = Math.max(...Object.values(s.cats));
+  $('aboutStatsCats').replaceChildren(...Object.entries(s.cats).map(([c, n]) => {
+    const row = statCell(t(`cat.${c}`), n);
+    const bar = document.createElement('span');
+    bar.className = 'stats-bar'; bar.setAttribute('aria-hidden', 'true');
+    bar.style.setProperty('--w', n / max);
+    row.lastChild.prepend(bar);
+    return row;
+  }));
+  $('welcomeStats').hidden = $('aboutStats').hidden = false;
+}
+onLangChange(() => { if (statsData) renderStats(); });
+
 function showWelcome() {
   const box = $('welcome');
+  renderStats();
   const close = () => {
     box.hidden = true;
     document.removeEventListener('pointerdown', outside, true);
@@ -4912,7 +4947,7 @@ function setupHelp() {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { if (!$('keysHelp').open && !$('about').open) $('helpBtn').focus(); });
   $('helpKeys').addEventListener('click', () => { dlg.close(); $('keysHelp').showModal(); });
-  $('helpAbout').addEventListener('click', () => { dlg.close(); $('about').showModal(); });
+  $('helpAbout').addEventListener('click', () => { dlg.close(); renderStats(); $('about').showModal(); });
   // On a first visit, once: an invitation to a tour (not over a shared link to a card, tour or quiz).
   if (!readStore('atlas.helpSeen', false) && !/[#&](i|tour|quiz|p|d|c)=/.test(location.hash)) {
     writeStore('atlas.helpSeen', true);
@@ -4922,7 +4957,7 @@ function setupHelp() {
 
 function setupAbout() {
   const dlg = $('about');
-  $('aboutBtn').addEventListener('click', () => dlg.showModal());
+  $('aboutBtn').addEventListener('click', () => { renderStats(); dlg.showModal(); });
   $('aboutClose').addEventListener('click', () => dlg.close());
   // A click on the dimmed backdrop (outside the box) closes it too.
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });

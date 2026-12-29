@@ -452,5 +452,19 @@
   "quiz.noBest": "Belum ada skor pada tingkat dan masa ini.",
   "quiz.newBest": "Skor terbaik baru!",
   "quiz.settings": "Ganti tingkat atau masa",
-  "about.how5": "Tombol bendera di samping tombol zoom memulai tur berpemandu; tombol peta terbelah di bawahnya menampilkan dua tahun berdampingan, dengan pemisah yang bisa digeser."
+  "about.how5": "Tombol bendera di samping tombol zoom memulai tur berpemandu; tombol peta terbelah di bawahnya menampilkan dua tahun berdampingan, dengan pemisah yang bisa digeser.",
+  "stats.title": "Atlas dalam angka",
+  "stats.people": "Tokoh",
+  "stats.women": "di antaranya perempuan",
+  "stats.events": "Peristiwa",
+  "stats.states": "Negara",
+  "stats.maps": "Peta perbatasan",
+  "stats.rulers": "Penguasa",
+  "stats.cities": "Kota",
+  "stats.battles": "Pertempuran",
+  "stats.monuments": "Monumen",
+  "stats.discoveries": "Penemuan",
+  "stats.tours": "Tur berpemandu",
+  "stats.languages": "Bahasa",
+  "stats.byCat": "Tokoh dan peristiwa menurut bidang"
 }
