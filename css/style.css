@@ -87,7 +87,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .tagline { margin: 2px 0 0; font-size: 12px; color: #b9a685; white-space: nowrap; }
 
-.current-year { text-align: center; line-height: 1.1; }
+.current-year { text-align: center; line-height: 1.1; white-space: nowrap; }
 .cy-primary { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #fff7e6; }
 .cy-secondary { font-size: 13px; color: var(--gold); letter-spacing: .02em; }
 
@@ -865,8 +865,24 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
 /* ---------------------------------------------------------------- responsive */
 
 @media (max-width: 1100px) {
-  .topbar { grid-template-columns: auto 1fr auto; }
+  /* the year always keeps its line: when room is short, the search box gives way */
+  .topbar { grid-template-columns: auto minmax(max-content, 1fr) minmax(0, auto); }
   .search input { width: 170px; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .top-actions { min-width: 0; }
+  .top-actions > :not(.search) { flex: none; }
+  .search { flex: 0 1 170px; min-width: 0; }
+  .search input { width: 100%; min-width: 0; }
+  /* opens toward the buttons: the other way it would run off the screen */
+  .search-results { inset-inline: 0 auto; }
+}
+/* small tablets: the logo gives its room to the search box, as on narrow phones */
+@media (min-width: 601px) and (max-width: 760px) {
+  .topbar { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); gap: 12px; padding: 0 12px; }
+  .brand { display: none; }
+  .current-year { text-align: start; }
+  .top-actions { gap: 6px; }
 }
 @media (max-width: 900px) {
   :root { --header-h: 56px; --panel-w: 280px; }
