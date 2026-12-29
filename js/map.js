@@ -207,6 +207,11 @@ const BOOK = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 5.5C6.
 const BULB = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.1.8 1.8v.4h6v-.4c0-.7.3-1.3.8-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const BUILDING = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2.5L2.5 8h19z" fill="currentColor"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8" stroke="currentColor" stroke-width="2.2"/><path d="M3 20.5h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
+// Places on the map take focus from bindKeys, not from Tab: a busy year has hundreds of them.
+L.Marker.addInitHook(function onInit() {
+  this.on('add', () => { const el = this.getElement(); if (el && this.options.keyboard) el.tabIndex = -1; });
+});
+
 export class AtlasMap {
   constructor(el, { nameOf, onPolityClick, onItemClick, onPlaceClick, onCompare, onTours, onQuiz, onExport, onZoom, onOverlay, onDynasties, onHere, onGlobe, covers, isPeople }) {
     this.onHere = onHere;
@@ -269,6 +274,12 @@ export class AtlasMap {
     this.religionLayer.on('add', () => this.setReligionMode(true));
     this.religionLayer.on('remove', () => this.setReligionMode(false));
     // Battles and monuments: overlays with nothing of their own; the page shows the points (setPlaces).
+    // A first visit starts with fewer layers on the map; whoever has been here keeps theirs.
+    try {
+      if (['atlas.helpSeen', 'atlas.visits'].every((k) => localStorage.getItem(k) == null)) {
+        for (const k of ['monuments', 'discoveries', 'literature']) if (localStorage.getItem(`atlas.${k}`) == null) localStorage.setItem(`atlas.${k}`, '0');
+      }
+    } catch { /* private mode */ }
     this.show = {
       battles: localStorage.getItem('atlas.battles') === '1',
       monuments: localStorage.getItem('atlas.monuments') !== '0',
@@ -288,6 +299,8 @@ export class AtlasMap {
     this.modern = L.layerGroup();
     this.modern.on('add', () => { this.saveModern(true); this.loadModern(); });
     this.modern.on('remove', () => this.saveModern(false));
+    // what the side panel's "More layers" switches on and off
+    this.overlays = { ...this.pointLayers, religion: this.religionLayer, modern: this.modern };
     this.places = L.layerGroup().addTo(this.map);
     this.placeLayers = new Map();
     this.items = L.layerGroup().addTo(this.map);
@@ -307,8 +320,68 @@ export class AtlasMap {
     if (localStorage.getItem('atlas.modern') === '1') this.modern.addTo(this.map);
     if (localStorage.getItem('atlas.religion') === '1') this.religionLayer.addTo(this.map);
     for (const [key, layer] of Object.entries(this.pointLayers)) if (this.show[key]) layer.addTo(this.map);
+    this.bindKeys();
     this.setControls();
     PHONE.addEventListener('change', () => this.leadCtl?.setPosition(this.leadPos()));
+  }
+
+  /**
+   * The map is one Tab stop (see the init hook above). Enter steps from it onto the place nearest the
+   * middle, the arrows go to the next place in their direction, and Esc steps back to the map.
+   */
+  bindKeys() {
+    const box = this.map.getContainer();
+    const places = () => {
+      const { x: W, y: H } = this.map.getSize();
+      const out = [];
+      this.map.eachLayer((m) => {
+        const el = m instanceof L.Marker && m.options.keyboard && m.getElement();
+        if (!el || el.classList.contains('is-tucked')) return;
+        const p = this.map.latLngToContainerPoint(m.getLatLng());
+        if (p.x > -W / 2 && p.y > -H / 2 && p.x < W * 1.5 && p.y < H * 1.5) out.push({ m, el, p });
+      });
+      return out;
+    };
+    const go = (x) => {
+      if (!x) return;
+      const pad = this.freePadding();
+      this.map.panInside(x.m.getLatLng(), {
+        paddingTopLeft: [pad.left + 40, pad.top + 40], paddingBottomRight: [pad.right + 40, pad.bottom + 40], animate: false,
+      });
+      x.el.focus({ preventScroll: true });
+    };
+    const nearest = (list, cost) => list.reduce((a, x) => { const c = cost(x); return c < (a?.c ?? Infinity) ? { ...x, c } : a; }, null);
+    box.addEventListener('keydown', (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || document.body.classList.contains('globe-on')) return;
+      if (ev.target === box) {
+        // while picking a spot for "What happened here?", Enter picks it
+        if (ev.key !== 'Enter' || document.body.classList.contains('here-picking')) return;
+        ev.preventDefault();
+        const pad = this.freePadding(); const size = this.map.getSize();
+        const c = L.point((pad.left + size.x - pad.right) / 2, (pad.top + size.y - pad.bottom) / 2);
+        go(nearest(places(), ({ p }) => p.distanceTo(c)));
+        return;
+      }
+      const from = ev.target.closest?.('.leaflet-marker-icon');
+      if (!from) return;
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+      if (step) {
+        ev.preventDefault();
+        const list = places();
+        const at = list.find((x) => x.el === from)?.p;
+        if (!at) return;
+        go(nearest(list, ({ el, p }) => {
+          if (el === from) return Infinity;
+          const dx = p.x - at.x; const dy = p.y - at.y;
+          const along = dx * step[0] + dy * step[1];
+          const off = Math.abs(dx * step[1]) + Math.abs(dy * step[0]);
+          return along > 0 && off <= along * 2 ? along + off * 2 : Infinity;
+        }));
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        box.focus({ preventScroll: true });
+      }
+    });
   }
 
   leadPos() {
@@ -367,14 +440,7 @@ export class AtlasMap {
     this.zoomCtl = L.control.zoom({ position: pos, zoomInTitle: t('map.zoomIn'), zoomOutTitle: t('map.zoomOut') }).addTo(this.map);
     const named = {};
     for (const k of Object.keys(this.bases)) named[t(`base.${k}`)] = this.bases[k];
-    this.layersCtl = L.control.layers(named, {
-      [t('overlay.modern', { year: num(2011) })]: this.modern,
-      [t('overlay.religion')]: this.religionLayer,
-      [t('overlay.battles')]: this.pointLayers.battles,
-      [t('overlay.monuments')]: this.pointLayers.monuments,
-      [t('overlay.discoveries')]: this.pointLayers.discoveries,
-      [t('overlay.literature')]: this.pointLayers.literature,
-    }, { position: pos }).addTo(this.map);
+    this.layersCtl = L.control.layers(named, null, { position: pos }).addTo(this.map);
     // on a phone they take the top corner, clear of the middle of the map and of the card's sheet
     this.leadCtl = bar(tools.filter((x) => x.lead), 'lead-ctl', this.leadPos());
     this.relabelModern();
@@ -867,7 +933,7 @@ export class AtlasMap {
       if ((i || j) && !insideRing(this.map.containerPointToLatLng([x, y]), c.li.ring)) continue;
       const box = [x - c.tw / 2 - 4, y - c.th / 2 - 2, x + c.tw / 2 + 4, y + c.th / 2 + 2];
       if (boxes.some((q) => overlap(box, q))) continue;
-      const covered = marks.reduce((sum, q) => sum + overlap(box, q), 0) / ((box[2] - box[0]) * (box[3] - box[1]));
+      const covered = marks.reduce((sum, q) => sum + overlap(box, q) * q[4], 0) / ((box[2] - box[0]) * (box[3] - box[1]));
       // a name stays where it was unless another place is clearly better, so it doesn't jump about
       const cost = covered + (Math.abs(i) + Math.abs(j)) * 0.03 - (was === `${i},${j}` ? 0.12 : 0);
       if (!best || cost < best.cost) best = { cost, covered, dx, dy, box, key: `${i},${j}` };
@@ -878,11 +944,12 @@ export class AtlasMap {
     return best;
   }
 
-  /** The boxes [x0, y0, x1, y1] of the portraits and icons on the map, in its own pixels. */
+  /** The boxes [x0, y0, x1, y1, weight] of the portraits, icons and city dots on the map, in its own pixels. */
   markBoxes() {
     const o = this.map.getContainer().getBoundingClientRect();
-    return [...this.map.getContainer().querySelectorAll(MARKS)].map((el) => el.getBoundingClientRect())
-      .filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
+    return [...this.map.getContainer().querySelectorAll(MARKS)].map((el) => [el.getBoundingClientRect(), el.classList.contains('city-dot')])
+      // a dot is small, but on a letter it hides it
+      .filter(([r]) => r.width).map(([r, dot]) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top, dot ? 3 : 1]);
   }
 
   /** Place the names again once new markers have settled. */

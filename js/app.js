@@ -645,6 +645,9 @@ function showPlaceKind(kind, place) {
 }
 
 function renderItems() {
+  // "Living people only" is offered in years it can match someone (or while it is on, to switch it off)
+  document.querySelector('.chip[data-filter="living"]').hidden = !state.filters.living
+    && !state.items.some((it) => it.alive && activeFrom(it) <= state.year);
   atlas.setPlaces(visiblePlaces(state.year));
   if (state.open?.kind === 'journey') markStops(state.open.place);
   const vis = visibleItems(state.year);
@@ -3463,6 +3466,28 @@ function renderLegend() {
   }));
 }
 
+/** The map's other layers (battles, monuments, religions...), switched on and off in the side panel. */
+function renderLayerChips() {
+  $('layerChips').replaceChildren(...Object.entries(atlas.overlays).map(([key, layer]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.layer = key;
+    b.textContent = t(`overlay.${key}`, { year: num(2011) });
+    b.addEventListener('click', () => (atlas.map.hasLayer(layer) ? layer.remove() : layer.addTo(atlas.map)));
+    return b;
+  }));
+  syncLayerChips();
+}
+
+function syncLayerChips() {
+  for (const b of $('layerChips').children) {
+    const on = atlas.map.hasLayer(atlas.overlays[b.dataset.layer]);
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+}
+
 function setPlacesFilter(on) {
   state.filters.places = on;
   syncFilterButtons();
@@ -4036,6 +4061,12 @@ function bindControls() {
       if (k === 'places' && !state.filters.places && state.open?.place) closeCard();
     });
   });
+  $('moreLayersBtn').addEventListener('click', () => {
+    const open = $('moreLayers').hidden;
+    $('moreLayers').hidden = !open;
+    $('moreLayersBtn').setAttribute('aria-expanded', String(open));
+    if (open) $('moreLayers').scrollIntoView({ block: 'nearest' });
+  });
   // Keyboard shortcuts (the list is in the ? dialog). Letters go by the key's place (e.code), so
   // they work with an Arabic, Persian or Russian layout too.
   const keysDlg = $('keysHelp');
@@ -4099,6 +4130,7 @@ onLangChange(() => {
   renderYear();
   timeline?.render();
   atlas?.setControls();
+  renderLayerChips();
   atlas?.renderLabels();
   renderBadge();
   renderItems();
@@ -4230,6 +4262,8 @@ async function boot() {
       $('infoCard'),
     ],
   });
+  renderLayerChips();
+  for (const layer of Object.values(atlas.overlays)) layer.on('add remove', () => queueMicrotask(syncLayerChips));
   atlas.openItemId = () => state.open?.item?.id;
   atlas.religionOf = (name, y) => religionAt(name, y ?? state.year);
   atlas.onTourStop = (i) => goTourStop(i);
@@ -4854,6 +4888,23 @@ function setGlobe(on) {
 
 // ------------------------------------------------------------------ about
 
+/** The first visit's invitation. Any choice closes it, and so does starting to use the atlas. */
+function showWelcome() {
+  const box = $('welcome');
+  const close = () => {
+    box.hidden = true;
+    document.removeEventListener('pointerdown', outside, true);
+    document.removeEventListener('keydown', esc, true);
+  };
+  const outside = (e) => { if (!box.contains(e.target)) close(); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  $('welcomeTour').addEventListener('click', () => { close(); atlas.onTours(); });
+  $('welcomeExplore').addEventListener('click', () => { close(); atlas.map.getContainer().focus({ preventScroll: true }); });
+  document.addEventListener('pointerdown', outside, true);
+  document.addEventListener('keydown', esc, true);
+  box.hidden = false;
+}
+
 function setupHelp() {
   const dlg = $('helpDlg');
   $('helpBtn').addEventListener('click', () => { writeStore('atlas.helpSeen', true); dlg.showModal(); });
@@ -4862,10 +4913,10 @@ function setupHelp() {
   dlg.addEventListener('close', () => { if (!$('keysHelp').open && !$('about').open) $('helpBtn').focus(); });
   $('helpKeys').addEventListener('click', () => { dlg.close(); $('keysHelp').showModal(); });
   $('helpAbout').addEventListener('click', () => { dlg.close(); $('about').showModal(); });
-  // On a first visit, once: point to the guide (not over a shared link to a card, tour or quiz).
+  // On a first visit, once: an invitation to a tour (not over a shared link to a card, tour or quiz).
   if (!readStore('atlas.helpSeen', false) && !/[#&](i|tour|quiz|p|d|c)=/.test(location.hash)) {
     writeStore('atlas.helpSeen', true);
-    setTimeout(() => toast(t('help.firstVisit')), 2500);
+    showWelcome();
   }
 }
 

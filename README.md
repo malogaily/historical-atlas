@@ -8,8 +8,9 @@ in the browser's language, or in Arabic if it is none of these.
 
 It has 715 people and events (414 people, 301 events, up to 2025; 86 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
-events and states in any period (press `/` to jump to it), and a map key whose
-category buttons show or hide each kind of entry.
+events and states in any period (press `/` to jump to it), a map key, and side-panel filters whose
+“More layers” button shows or hides each kind of entry and layer. A first visit starts with fewer
+layers on and an invitation to a guided tour.
 
 - **People on the map:** a person appears from about the age of 20 (or halfway through a shorter
   life), not from birth. Zoomed out, portraits that would touch share one marker with their number;
@@ -57,24 +58,24 @@ category buttons show or hide each kind of entry.
 - **Trade goods:** a route's card lists what moved along it (silk, spices, incense, gold, salt,
   furs, porcelain, enslaved people and so on, 28 kinds), and while it is open small pictures of
   those goods are spaced along the line on the map.
-- **Battles:** *Battles* in the layers menu shows 122 battles and sieges as crossed swords, from
+- **Battles:** *Battles* under “More layers” shows 122 battles and sieges as crossed swords, from
   Megiddo to Normandy (Yarmouk, Qadisiyya, Hattin, Ain Jalut, Manzikert, Lepanto, Waterloo...),
   each in the years just before the one shown, fading with age. Its card says who fought whom and
   who won, in every language; those that are also events open the event's card
   (`data/battles.json`).
-- **Monuments and wonders:** *Monuments & wonders* in the layers menu (on at first) shows 57
+- **Monuments and wonders:** *Monuments & wonders* under “More layers” shows 57
   famous buildings from the year they were built: the pyramids and the other wonders of the ancient
   world until they were lost (the Pharos of Alexandria until 1323), the Prophet's Mosque, the Dome
   of the Rock, Hagia Sophia (a church, then a mosque), the Alhambra, Angkor Wat, the Taj Mahal and
   more (`data/monuments.json`).
-- **Scholars and discoveries:** *Scholars & discoveries* in the layers menu (on at first) shows 152
+- **Scholars and discoveries:** *Scholars & discoveries* under “More layers” shows 152
   great works, inventions and discoveries as small lamps coloured by field, in the decades after
   each: paper in China, the paper mills of Baghdad, the House of Wisdom, al-Khwarizmi's *Algebra*,
   Ibn al-Haytham's *Book of Optics*, Ibn Sina's *Canon*, the Maragha observatory, Gutenberg's press,
   Newton, the vaccine, DNA and more. Each card names who made it and lists what came before and
   after it in its line (from al-Zahrawi to Ibn Sina to Ibn al-Nafis to Harvey); tap one to move
   there. The address is `#y=1030&l=en&d=canon` (`data/discoveries.json`).
-- **Poets and literature:** *Poets & literature* in the layers menu (on at first) shows 88 great
+- **Poets and literature:** *Poets & literature* under “More layers” shows 88 great
   books and poems as small books (al-Khansa, Abu Nuwas, al-Ma'arri, Ibn Arabi, Attar, Navoi, Ghalib,
   Tagore, Du Fu, Sappho, Ovid, Beowulf, Chaucer, Milton, Goethe, Pushkin, Hugo, Dostoevsky, Kafka,
   Gibran, al-Shabbi, al-Sayyab, Qabbani, Tayeb Salih, Borges and Neruda among them). The quiz asks
@@ -163,7 +164,7 @@ category buttons show or hide each kind of entry.
   lines, and city names appear as you zoom in without covering other names. Zoomed in, the globe
   loads the full-detail borders, draws them as sharp lines and repaints the part on view at screen
   resolution, so coasts and borders stay crisp. At night the globe
-  takes the night map's colours under a starry sky. The layers menu works on the globe too
+  takes the night map's colours under a starry sky. “More layers” works on the globe too
   (battles, monuments, discoveries, literature, and **state religions**, which colour the globe
   as they colour the map), and **Save & print** saves, prints or makes a poster of the globe view
   as it is, with the globe in the middle of the picture.
@@ -180,7 +181,7 @@ category buttons show or hide each kind of entry.
   texts for occupied territories) and has a **Report a mistake** button. On GitHub Pages the report
   opens as a new issue of the site's repository; `<meta name="atlas-issues" content="owner/repo">`
   in `index.html` names another one. Anywhere else (such as on this computer) it is copied for pasting.
-- **Today's borders:** the layers button can draw present-day country borders (as of the 2011
+- **Today's borders:** “More layers” in the side panel can draw present-day country borders (as of the 2011
   map) as thin dashed lines over any historical map, with country names from zoom level 4, so you
   can see which modern countries an old empire covered. The choice is remembered.
 - **Compare two years:** the split-map button by the zoom buttons shows a second border map
@@ -248,7 +249,7 @@ category buttons show or hide each kind of entry.
   Olisipo, al-Ushbuna, Lisbon; Lutetia, Paris; Madinat al-Salam, Baghdad; Tsaritsyn, Stalingrad,
   Volgograd; Batavia, Jakarta; Bombay, Mumbai; Surra Man Ra'a, Samarra; Akbarabad, Agra. Its card lists all its names with their years, and search finds a city by any of them.
   It also shows **who held the city** over time: the same coloured strip as *What happened here?*, and the state that held it in the year shown.
-- **Religions:** *Religions* in the layers menu colours each state by its main or official
+- **Religions:** *Religions* under “More layers” colours each state by its main or official
   religion in the year shown (Sunni, Shia and Ibadi Islam, the Catholic, Protestant, Orthodox and
   Eastern churches, Judaism, Zoroastrianism, Hinduism, Buddhism, Sikhism, the Chinese and Japanese
   traditions, Tengrism, ancient polytheism, traditional religions, and officially atheist states),
@@ -331,7 +332,8 @@ site doesn't depend on any CDN.
 - **About:** the ⓘ button in the header explains how to use the atlas and lists every
   source and licence. Each card credits the Wikipedia article its text comes from
   (CC BY-SA 4.0) and links the picture's page on Wikimedia Commons, which gives its author and licence.
-- **Accessibility:** everything works from the keyboard (Tab to markers, Enter opens a card,
+- **Accessibility:** everything works from the keyboard (the map is one Tab stop: Enter steps onto its
+  places, the arrows move between them, Enter opens a card,
   Esc closes it and returns to where you were). Controls are labelled in each language, the
   timeline announces both calendars, text meets WCAG AA contrast, and map movements are
   instant when the system asks for reduced motion. States on the map can't be reached with Tab;

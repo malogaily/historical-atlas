@@ -104,7 +104,17 @@
   </header>
 
   <main class="stage">
-    <div id="map" dir="ltr" data-i18n-aria="map.label" aria-roledescription="map"></div>
+    <div id="map" dir="ltr" data-i18n-aria="map.label" aria-roledescription="map" aria-describedby="mapKeys"></div>
+    <span class="sr-only" id="mapKeys" data-i18n="map.keys"></span>
+
+    <section class="welcome" id="welcome" hidden aria-labelledby="welcomeTitle">
+      <h2 id="welcomeTitle" data-i18n="welcome.title"></h2>
+      <p data-i18n="welcome.text"></p>
+      <div class="welcome-actions">
+        <button type="button" class="welcome-tour" id="welcomeTour" data-i18n="welcome.tour"></button>
+        <button type="button" class="welcome-explore" id="welcomeExplore" data-i18n="welcome.explore"></button>
+      </div>
+    </section>
 
     <div class="map-badge" id="bordersBadge" hidden></div>
     <section class="rel-legend" id="relLegend" hidden aria-labelledby="relLegendTitle">
@@ -197,6 +207,13 @@
           <button type="button" class="chip is-on" aria-pressed="true" data-filter="places" data-i18n="filter.places">المدن والطرق</button>
           <button type="button" class="chip" aria-pressed="false" data-filter="living" data-i18n="filter.living">الأحياء فقط</button>
           <button type="button" class="chip" aria-pressed="false" data-filter="women" data-i18n="filter.women">النساء فقط</button>
+          <button type="button" class="chip chip-more" id="moreLayersBtn" aria-expanded="false" aria-controls="moreLayers"><span data-i18n="filter.more">طبقات أخرى</span></button>
+        </div>
+        <div class="more-layers" id="moreLayers" hidden>
+          <h3 id="layersKinds" data-i18n="layers.kinds">أنواع الشخصيات والأحداث</h3>
+          <div class="legend-cats" id="legendCats" role="group" aria-labelledby="layersKinds"></div>
+          <h3 id="layersAlso" data-i18n="layers.also">على الخريطة أيضًا</h3>
+          <div class="layer-chips" id="layerChips" role="group" aria-labelledby="layersAlso"></div>
         </div>
       </div>
       <ul class="item-list" id="itemList"></ul>
@@ -222,7 +239,6 @@
       <p class="empty" id="emptyList" hidden data-i18n="panel.empty">لا توجد شخصيات أو أحداث مسجّلة قرب هذا التاريخ.</p>
       <details class="legend" id="legend">
         <summary data-i18n="legend.title">مفتاح الخريطة</summary>
-        <div class="legend-cats" id="legendCats" role="group"></div>
         <div class="legend-keys">
           <span class="lk"><span class="lk-person" aria-hidden="true"></span><span data-i18n="legend.person">شخصية (صورة أو أول حرف)</span></span>
           <span class="lk"><span class="lk-event" aria-hidden="true">◆</span><span data-i18n="legend.event">حدث</span></span>
@@ -520,6 +536,7 @@
         <tr><td class="keys-k" dir="ltr"><kbd>/</kbd></td><td data-i18n="keys.search"></td></tr>
         <tr><td class="keys-k" dir="ltr"><kbd>Y</kbd></td><td data-i18n="keys.jump"></td></tr>
         <tr><td class="keys-k" dir="ltr"><kbd>+</kbd> <kbd>−</kbd></td><td data-i18n="keys.zoom"></td></tr>
+        <tr><td class="keys-k" dir="ltr"><kbd>Enter</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td data-i18n="keys.places"></td></tr>
         <tr><td class="keys-k" dir="ltr"><kbd>L</kbd></td><td data-i18n="keys.panel"></td></tr>
         <tr><td class="keys-k" dir="ltr"><kbd>F</kbd></td><td data-i18n="keys.favs"></td></tr>
         <tr><td class="keys-k" dir="ltr"><kbd>N</kbd></td><td data-i18n="keys.theme"></td></tr>
