@@ -313,6 +313,7 @@
   "source.mapOf": "خريطة {year}",
   "source.built": "(جمعها الأطلس من خرائط المشروع)",
   "source.patched": "(صحّحها الأطلس ببيانات Natural Earth)",
+  "source.redrawn": "(صحّحها الأطلس وأكملها؛ وبعض الحدود مرسومة باليد وتقريبية)",
   "source.name": "الاسم",
   "source.nameFix": "تصحيح من الأطلس (انظر أعلاه)",
   "source.dates": "التاريخ والمكان",

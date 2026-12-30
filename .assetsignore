@@ -1,0 +1,16 @@
+# Not part of the website: left out when Cloudflare publishes it
+.git
+.github
+.gitignore
+.gitattributes
+.claude
+.wrangler
+.nojekyll
+node_modules
+__pycache__
+promo
+tools
+serve.py
+README.md
+CNAME
+wrangler.jsonc

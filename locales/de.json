@@ -313,6 +313,7 @@
   "source.mapOf": "Karte von {year}",
   "source.built": "(vom Atlas aus den Karten des Projekts zusammengesetzt)",
   "source.patched": "(vom Atlas mit Natural Earth berichtigt)",
+  "source.redrawn": "(vom Atlas korrigiert und ergänzt; einige Umrisse sind von Hand gezeichnet und ungefähr)",
   "source.name": "Name",
   "source.nameFix": "vom Atlas berichtigt (siehe oben)",
   "source.dates": "Datum und Ort",

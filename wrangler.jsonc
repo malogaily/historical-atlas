@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers: the site as plain files, with no code of its own (see "Putting it online" in README.md)
+  "name": "atlas-through-time",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

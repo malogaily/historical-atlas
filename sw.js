@@ -8,7 +8,7 @@
 // The list and version between the markers are written by tools/update_sw.py.
 
 // <precache>
-const VERSION = 'a1ffa2063d';
+const VERSION = '881be65431';
 const PRECACHE = [
   './',
   'assets/favicon.svg',
@@ -124,7 +124,7 @@ const PRECACHE = [
 // </precache>
 
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
-const BORDERS_CACHE = 'atlas-borders-2bc211e-i5km-p5';
+const BORDERS_CACHE = 'atlas-borders-2bc211e-i5km-p6';
 const TILES_CACHE = 'atlas-tiles-v3'; // v3: the atlas's own tiles (assets/tiles) in place of Esri's
 const MAX_TILES = 1500;
 const VOICE_CACHE = 'atlas-voice-ar-v1'; // the built-in Arabic voice (js/piper-worker.js)
@@ -134,10 +134,18 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
     // One missing file should not stop the rest from being saved.
-    await Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' }))));
+    await Promise.allSettled(PRECACHE.map((url) => save(cache, url)));
     await self.skipWaiting();
   })());
 });
+
+// Cloudflare answers privacy.html with a redirect to /privacy, and a browser refuses to open a saved
+// page that was redirected: such an answer is saved as a plain one.
+async function save(cache, url) {
+  const res = await fetch(new Request(url, { cache: 'reload' }));
+  if (!res.ok) return;
+  await cache.put(url, res.redirected ? new Response(await res.blob(), { headers: res.headers }) : res);
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {

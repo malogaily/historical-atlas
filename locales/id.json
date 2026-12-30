@@ -313,6 +313,7 @@
   "source.mapOf": "peta {year}",
   "source.built": "(disusun atlas dari peta-peta proyek)",
   "source.patched": "(dikoreksi atlas dengan Natural Earth)",
+  "source.redrawn": "(dikoreksi dan dilengkapi oleh atlas; sebagian garis batas digambar tangan dan hanya perkiraan)",
   "source.name": "Nama",
   "source.nameFix": "dikoreksi atlas (lihat di atas)",
   "source.dates": "Tanggal dan tempat",

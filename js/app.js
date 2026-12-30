@@ -4611,6 +4611,7 @@ async function boot() {
 // the border map for a state, and our own changes to that map where there are any.
 const BUILT_MAPS = new Set([1950, 1956, 1967, 1976, 1983, 1992, 2011]); // tools/build_mid_maps.py, patch_borders.py
 const PATCHED_MAPS = new Set([1960, 1994, 2000, 2010]); // tools/patch_borders.py, Natural Earth
+const REDRAWN_MAPS = new Set([1880, 1900, 1914]); // tools/build_africa_maps.py, build_1914_map.py
 const DATASET_URL = 'https://github.com/aourednik/historical-basemaps';
 const enWikiUrl = (title) => (title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null);
 
@@ -4639,6 +4640,7 @@ function bordersSource(year, p) {
   let text = t('source.mapOf', { year: fmtGreg(year) });
   if (BUILT_MAPS.has(year)) text += ` ${t('source.built')}`;
   else if (PATCHED_MAPS.has(year)) text += ` ${t('source.patched')}`;
+  else if (REDRAWN_MAPS.has(year)) text += ` ${t('source.redrawn')}`;
   const parts = [{ label: t('source.borders'), text: `historical-basemaps${listSep()}${text}`, href: DATASET_URL }];
   if (p?.FIX_WHY) parts.push({ label: t('source.name'), text: t('source.nameFix') });
   return parts;

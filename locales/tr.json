@@ -313,6 +313,7 @@
   "source.mapOf": "{year} haritası",
   "source.built": "(atlas tarafından projenin haritalarından derlendi)",
   "source.patched": "(atlas tarafından Natural Earth ile düzeltildi)",
+  "source.redrawn": "(atlas tarafından düzeltildi ve tamamlandı; bazı sınırlar elle çizilmiştir ve yaklaşıktır)",
   "source.name": "Ad",
   "source.nameFix": "atlas tarafından düzeltildi (yukarıya bakın)",
   "source.dates": "Tarih ve yer",

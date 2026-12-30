@@ -37,6 +37,9 @@ layers on and an invitation to a guided tour.
   by hand; where nothing is recorded the map stays grey. 1900 is put together again from the 1914 and 1920
   maps as it stood at the start of that year: colonies as the powers had agreed them, with the states that
   still governed themselves (Sokoto, Wadai, Darfur, the Mauritanian emirates...) cut out of them.
+- **The world in 1914:** `tools/build_1914_map.py` puts the 1914 map back to July of that year. The dataset had
+  British and Italian Somaliland swapped, later names (Botswana, Malawi, Lesotho...), Georgia, Armenia and
+  Azerbaijan apart from Russia, the Manchu dynasty still ruling China, and Chad in French West Africa.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
   `tools/build_mid_maps.py` adds maps for 1950, 1956, 1967, 1976, 1983 and 1992, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Germanys and two Koreas (1950), North
@@ -433,6 +436,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_relief.py` | Makes the globe's relief pictures from Natural Earth's gray shaded relief |
 | `tools/build_here.py` | Writes `data/here/`: which state held each spot on every border map |
 | `tools/build_africa_maps.py` | Fills in Africa on the 1880 and 1900 maps (needs Natural Earth's ne_50m_admin_0_countries.geojson) |
+| `tools/build_1914_map.py` | Corrects the names, rulers and wrong borders of the 1914 map (run after `build_africa_maps.py`) |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
 | `tools/build_occupied.py` | Adds the occupied territories to `data/places.json` as regions |
 | `tools/build_names.py`, `tools/build_item_names.py` | Fetch state, person, event, city and ruler names in other languages from Wikipedia |
@@ -572,12 +576,15 @@ It is a static site, so any static host works, and there is nothing to build.
 2. In the repository, open Settings → Pages, choose *Deploy from a branch* → `main` / root.
 3. The site goes live at `https://<user>.github.io/<repo>/`.
 
-The atlas is published this way, at https://atlasthroughtime.com/ : the `CNAME` file names the domain for GitHub Pages,
-and the old github.io address leads there.
+The `CNAME` file names the domain for GitHub Pages; leave it out for another host.
 
-**Option B: Netlify or Cloudflare Pages (free)**
-- Drag and drop this folder in the Netlify dashboard, or connect the GitHub repository.
-- No build command. The publish directory is the root.
+**Option B: Cloudflare Workers (free)**
+1. In the Cloudflare dashboard, open Workers & Pages → Create → import the GitHub repository. No build command;
+   the deploy command is `npx wrangler deploy`. Every push to `main` then goes live.
+2. Under the Worker's Settings → Domains & Routes, add the domain.
+
+The atlas at https://atlasthroughtime.com/ is set up for this: `wrangler.jsonc` describes the site, `.assetsignore`
+lists what is not uploaded, and `_headers` says how long browsers keep the base maps and fonts.
 
 **Option C: your own domain**
 - Point the domain at whichever host you chose. Both options above support custom domains with free HTTPS.
