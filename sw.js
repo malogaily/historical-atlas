@@ -8,7 +8,7 @@
 // The list and version between the markers are written by tools/update_sw.py.
 
 // <precache>
-const VERSION = '881be65431';
+const VERSION = 'fc4950930b';
 const PRECACHE = [
   './',
   'assets/favicon.svg',
@@ -79,6 +79,7 @@ const PRECACHE = [
   'js/globe.js',
   'js/i18n.js',
   'js/map.js',
+  'js/morph.js',
   'js/names.js',
   'js/piper-worker.js',
   'js/search.js',
@@ -124,7 +125,7 @@ const PRECACHE = [
 // </precache>
 
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
-const BORDERS_CACHE = 'atlas-borders-2bc211e-i5km-p6';
+const BORDERS_CACHE = 'atlas-borders-2bc211e-i5km-p7';
 const TILES_CACHE = 'atlas-tiles-v3'; // v3: the atlas's own tiles (assets/tiles) in place of Esri's
 const MAX_TILES = 1500;
 const VOICE_CACHE = 'atlas-voice-ar-v1'; // the built-in Arabic voice (js/piper-worker.js)

@@ -250,7 +250,7 @@ def settle(m, land, keep=lambda p: False):
 def y1900(src, ne):
     m = Map(src)
     a = Map(load(ORIG / 'world_1914.geojson'))     # as the dataset has it, before build_1914_map.py
-    b = Map(load(BORDERS / 'world_1920.geojson'))
+    b = Map(load(ORIG / 'world_1920.geojson'))     # and before build_1920_map.py
     g, h, o = a.geom, b.geom, m.geom
     names = [n.replace('_', ' ') for n in OLD_1900]
     old = {n: o(n) for n in names}

@@ -4,8 +4,7 @@
   {
    "id": "ottoman",
    "match": [
-    "Ottoman Empire",
-    "Ottoman Sultanate"
+    "Ottoman Empire"
    ],
    "flags": [
     {
@@ -161,9 +160,7 @@
    "id": "russia",
    "match": [
     "Russian Empire",
-    "Russia",
-    "White Russia",
-    "South Russia"
+    "Russia"
    ],
    "flags": [
     {

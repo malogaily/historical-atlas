@@ -3,6 +3,7 @@
 
 /* global L */
 import { t, dir, num } from './i18n.js';
+import { compareMaps } from './morph.js';
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -331,6 +332,8 @@ export class AtlasMap {
     this.labelInfo = [];
     this.labelSpots = new Map(); // where each name last went
 
+    this.map.on('movestart zoomstart', () => { this.moving = true; });
+    this.map.on('moveend', () => { this.moving = false; });
     this.map.on('zoomend moveend', () => this.renderLabels());
     const zoomClass = () => {
       const c = this.map.getContainer();
@@ -749,29 +752,84 @@ export class AtlasMap {
     return layer;
   }
 
-  setBorders(geojson) {
+  /**
+   * Show a border map. A new year's map moves in: each state's edge sweeps over the land it gains
+   * (morph.js). With `still`, or where that can't be shown, the new map fades in over the old one.
+   * `this.changed` then holds what changed in the view ({ added, larger, smaller, gone }) or null.
+   */
+  setBorders(geojson, { still = false, ms = 1100 } = {}) {
+    this.endMorph?.();
     this.select(null);
     const old = this.polities;
+    const hadMap = old.getLayers().length > 0;
     this.polities = this.makePolityLayer().addTo(this.map);
+    const layer = this.polities;
     this.labelInfo = [];
     const feats = geojson ? geojson.features.filter((f) => f.geometry && f.properties?.NAME) : [];
-    this.polities.addData({ type: 'FeatureCollection', features: [...blanksOf(geojson), ...feats] });
-
-    // The renderer's canvas exists once shapes are added: fade it in, fade the old one out.
-    const canvas = this.polities.options.renderer._container;
-    const oldRenderer = old.options.renderer;
-    const drop = () => { this.map.removeLayer(old); if (this.map.hasLayer(oldRenderer)) this.map.removeLayer(oldRenderer); };
-    if (oldRenderer._container && this.map.hasLayer(oldRenderer)) {
-      oldRenderer._container.classList.add('polity-canvas', 'is-leaving');
-      setTimeout(drop, 450);
-    } else drop();
-    if (canvas) {
-      canvas.classList.add('polity-canvas', 'is-entering');
-      requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.remove('is-entering')));
-    }
-    if (!geojson) { this.renderLabels(); return; }
-    this.labelInfo = labelsOf(geojson, feats);
+    layer.addData({ type: 'FeatureCollection', features: [...blanksOf(geojson), ...feats] });
+    if (geojson) this.labelInfo = labelsOf(geojson, feats);
     this.renderLabels();
+
+    const renderer = layer.options.renderer;
+    const oldRenderer = old.options.renderer;
+    const canvas = renderer._container; // it exists once shapes are added
+    const oldCanvas = oldRenderer._container;
+    const drop = () => { this.map.removeLayer(old); if (this.map.hasLayer(oldRenderer)) this.map.removeLayer(oldRenderer); };
+    const fade = () => {
+      if (oldCanvas && this.map.hasLayer(oldRenderer)) {
+        oldCanvas.classList.add('polity-canvas', 'is-leaving');
+        setTimeout(drop, 450);
+      } else drop();
+      if (canvas) {
+        canvas.classList.add('polity-canvas', 'is-entering');
+        requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.remove('is-entering')));
+      }
+    };
+    this.changed = Promise.resolve(null);
+    const size = this.map.getSize();
+    if (!geojson || !hadMap || !canvas || !oldCanvas || still || this.globeOn || !size.x || !size.y) { fade(); return; }
+
+    const move = !this.moving && !reducedMotion();
+    if (move) canvas.style.visibility = 'hidden'; else fade();
+    this.changed = new Promise((resolve) => {
+      let stop = null;
+      let over = false;
+      const end = () => {
+        if (over) return;
+        over = true;
+        this.map.off('movestart zoomstart resize', end);
+        if (this.endMorph === end) this.endMorph = null;
+        stop?.();
+        canvas.style.visibility = '';
+        if (move) drop();
+        resolve(null); // (does nothing when the changes are already told)
+      };
+      this.endMorph = end;
+      this.map.on('movestart zoomstart resize', end);
+      // two frames on, Leaflet has drawn the new map
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (over) return;
+        try {
+          const cmp = compareMaps(old, layer, this.map.containerPointToLayerPoint([0, 0]), size);
+          resolve(cmp.changes);
+          if (!move) { end(); return; }
+          const at = (r) => ({ x: r._bounds.min.x, y: r._bounds.min.y, w: r._bounds.getSize().x });
+          stop = cmp.play({
+            pane: this.map.getPane('overlayPane'), oldCanvas, newCanvas: canvas, oldAt: at(oldRenderer), newAt: at(renderer),
+            ms, dark: this.dark, onEnd: end,
+          });
+          oldCanvas.style.visibility = 'hidden';
+        } catch (err) { console.error(err); end(); }
+      }));
+    });
+  }
+
+  /** Whether a place is in the part of the map no panel covers. */
+  inView([lat, lng]) {
+    const p = this.map.latLngToContainerPoint([lat, lng]);
+    const s = this.map.getSize();
+    const pad = this.freePadding();
+    return p.x > pad.left && p.y > pad.top && p.x < s.x - pad.right && p.y < s.y - pad.bottom;
   }
 
   // ---------- compare two years (swipe) ----------
@@ -913,6 +971,10 @@ export class AtlasMap {
   drawLabels(group, infos, pane) {
     group.clearLayers();
     if (!this.showLabels || !infos.length) return [];
+    // a name that was not on the map a moment ago comes in softly
+    const before = this.shown?.[pane] || new Set();
+    const shown = new Set();
+    (this.shown ??= {})[pane] = shown;
     const z = this.map.getZoom();
     const view = this.map.getBounds().pad(0.15);
     const size = this.map.getSize();
@@ -938,9 +1000,10 @@ export class AtlasMap {
       const spot = this.labelSpot(c, boxes, marks, `${pane}|${z}|${c.li.name}|${c.li.anchor.lat}`);
       if (!spot) continue;
       boxes.push(spot.box);
+      shown.add(c.li.name);
       const icon = L.divIcon({
         className: 'polity-label-wrap', iconSize: [0, 0],
-        html: `<span class="polity-label${c.people ? ' is-people' : ''}${c.big ? ' is-big' : ''}" style="font-size:${c.fs.toFixed(1)}px"></span>`,
+        html: `<span class="polity-label${c.people ? ' is-people' : ''}${c.big ? ' is-big' : ''}${before.has(c.li.name) ? '' : ' is-new'}" style="font-size:${c.fs.toFixed(1)}px"></span>`,
       });
       const at = spot.dx || spot.dy ? this.map.containerPointToLatLng([c.p.x + spot.dx, c.p.y + spot.dy]) : c.li.anchor;
       const m = L.marker(at, { icon, interactive: false, keyboard: false, pane });

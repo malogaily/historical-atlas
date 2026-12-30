@@ -43,6 +43,7 @@
   <link rel="modulepreload" href="js/timeline.js">
   <link rel="modulepreload" href="js/map.js">
   <link rel="modulepreload" href="js/names.js">
+  <link rel="modulepreload" href="js/morph.js">
   <link rel="modulepreload" href="js/wiki.js">
   <link rel="modulepreload" href="js/search.js">
   <link rel="modulepreload" href="js/sheet.js">
@@ -70,9 +71,17 @@
       </div>
     </div>
 
-    <div class="current-year">
-      <div class="cy-primary" id="cyPrimary">—</div>
-      <div class="cy-secondary" id="cySecondary">—</div>
+    <div class="year-box">
+      <button class="icon-btn" id="yearBack" type="button" data-i18n-title="tl.yearBack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="current-year">
+        <div class="cy-primary" id="cyPrimary">—</div>
+        <div class="cy-secondary" id="cySecondary">—</div>
+      </div>
+      <button class="icon-btn" id="yearOn" type="button" data-i18n-title="tl.yearOn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <div class="top-actions">
@@ -109,6 +118,8 @@
   <main class="stage">
     <div id="map" dir="ltr" data-i18n-aria="map.label" aria-roledescription="map" aria-describedby="mapKeys"></div>
     <span class="sr-only" id="mapKeys" data-i18n="map.keys"></span>
+
+    <div class="play-caption" id="playCaption" role="status" hidden></div>
 
     <section class="welcome" id="welcome" hidden aria-labelledby="welcomeTitle">
       <h2 id="welcomeTitle" data-i18n="welcome.title"></h2>
@@ -620,6 +631,7 @@
         <button type="button" data-speed="100" data-i18n="play.century">Century by century</button>
       </div>
       <label class="po-check"><input type="checkbox" id="poPause"> <span data-i18n="play.pause">Pause at each new border map</span></label>
+      <label class="po-check"><input type="checkbox" id="poSubs"> <span data-i18n="play.subs">Subtitles: say what changes, and wait while they are read</span></label>
       <div class="po-head" data-i18n="play.span">Span</div>
       <p class="po-span" id="poSpanText" aria-live="polite"></p>
       <div class="po-chips">
@@ -637,10 +649,8 @@
 
     <div class="tl-track-wrap">
       <div class="tl-ruler tl-ruler-greg" id="rulerGreg"></div>
-      <canvas class="tl-strip" id="tlStrip" role="img" data-i18n-aria="strip.label"></canvas>
       <div class="tl-track" id="track" role="slider" tabindex="0" aria-valuemin="-3000" aria-valuemax="2026" data-i18n-aria="tl.slider">
         <div class="tl-eras" id="eras"></div>
-        <div class="tl-marks" id="tlMarks" aria-hidden="true"></div>
         <div class="tl-span" id="tlSpan" hidden></div>
         <div class="tl-snaps" id="snaps"></div>
         <div class="tl-thumb" id="thumb"><span class="tl-thumb-label" id="thumbLabel"></span></div>

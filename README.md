@@ -40,6 +40,9 @@ layers on and an invitation to a guided tour.
 - **The world in 1914:** `tools/build_1914_map.py` puts the 1914 map back to July of that year. The dataset had
   British and Italian Somaliland swapped, later names (Botswana, Malawi, Lesotho...), Georgia, Armenia and
   Azerbaijan apart from Russia, the Manchu dynasty still ruling China, and Chad in French West Africa.
+- **The world in 1920:** `tools/build_1920_map.py` puts the 1920 map at the end of that year. The dataset had
+  southern Anatolia in Italy and the east in Armenia (the Treaty of Sèvres, never ratified), the USSR two years
+  early, Yemen in the Hejaz, and later names (Ghana, Zambia, Malaysia...). Smyrna is still Greek-run.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
   `tools/build_mid_maps.py` adds maps for 1950, 1956, 1967, 1976, 1983 and 1992, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Germanys and two Koreas (1950), North
@@ -56,9 +59,6 @@ layers on and an invitation to a guided tour.
   and parts of Donetsk and Luhansk (2014 on). The larger areas Russia has held since 2022 are not
   drawn, because the front line keeps moving. Western Sahara is hatched in amber as a
   non-self-governing territory, the UN's term.
-- **Events strip:** a thin strip above the timeline has a mark for every event, battle, discovery and
-  literary work, stacked where they crowd together, so busy centuries stand out. Pointing at it names
-  the nearest one; a tap goes to its year and opens it.
 - **Names of small peoples:** about 1,450 states on the border maps are peoples with no Wikipedia
   article in Arabic, Persian, Urdu or Russian (Australian nations such as the Gurindji and Yorta Yorta,
   Native American peoples such as the Modoc and Zuni). `tools/translit_names.py` spells them sound by
@@ -219,6 +219,13 @@ layers on and an invitation to a guided tour.
   phone it opens the share sheet. *Print the map* prints that same picture, always in the day
   colours to save ink. If a tile server ever refused copying, the picture is saved without the
   base map, and a message says so.
+- **Subtitles:** Play closes the menus and cards and says, at the foot of the map, what happens in the part
+  of the map on screen: events as they begin, and states that appear, grow, shrink or go. It waits while a
+  subtitle is read; the playback options switch this off.
+- **Moving borders:** when the border map changes, each state's edge sweeps over the land it gains, and land
+  that stays with its state stays still (a state that only changes its name fades to its new colour) (`js/morph.js`). The globe, and devices set to reduce motion, show the new map
+  without movement.
+- **Year by year:** the arrows beside the year in the header go one year back or on; hold one to keep going.
 - **Playback:** the gauge button by Play sets the speed (smooth, or a year, a decade or a
   century per step), whether to stop for a moment at each new border map, and a span to play,
   such as 600 to 1500: *Start here* and *End here* take the current year, and the span is
@@ -383,6 +390,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `js/app.js` | Wires everything together: state, URL (`#y=1258&l=ar`), info card, list |
 | `js/map.js` | Leaflet map, borders, polity labels, person/event markers |
 | `js/globe.js` | The 3D globe view (canvas, orthographic projection) |
+| `js/morph.js` | The movement from one border map to the next, and what changed in the view |
 | `js/timeline.js` | Timeline with a non-linear scale, Gregorian and Hijri rulers, playback |
 | `js/calendar.js` | Gregorian ↔ Hijri conversion (tabular Islamic calendar) |
 | `js/i18n.js` | Interface strings, number formatting, language switching |
@@ -437,6 +445,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_here.py` | Writes `data/here/`: which state held each spot on every border map |
 | `tools/build_africa_maps.py` | Fills in Africa on the 1880 and 1900 maps (needs Natural Earth's ne_50m_admin_0_countries.geojson) |
 | `tools/build_1914_map.py` | Corrects the names, rulers and wrong borders of the 1914 map (run after `build_africa_maps.py`) |
+| `tools/build_1920_map.py` | Corrects the names, rulers and wrong borders of the 1920 map (run after `build_1914_map.py`) |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
 | `tools/build_occupied.py` | Adds the occupied territories to `data/places.json` as regions |
 | `tools/build_names.py`, `tools/build_item_names.py` | Fetch state, person, event, city and ruler names in other languages from Wikipedia |

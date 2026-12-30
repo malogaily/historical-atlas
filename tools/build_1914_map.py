@@ -200,7 +200,7 @@ def main():
     keep = ORIG / 'world_1914.geojson'
     if not keep.exists():
         keep.write_bytes((BORDERS / 'world_1914.geojson').read_bytes())
-    m = fix_1914(load(keep), Map(load(BORDERS / 'world_1900.geojson')), Map(load(BORDERS / 'world_1920.geojson')))
+    m = fix_1914(load(keep), Map(load(BORDERS / 'world_1900.geojson')), Map(load(ORIG / 'world_1920.geojson')))
     (BORDERS / 'world_1914.geojson').write_text(json.dumps(m.gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='')
     print(1914, len(m.feats), 'areas')
 

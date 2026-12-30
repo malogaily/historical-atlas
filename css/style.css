@@ -782,18 +782,6 @@ body.quiz-nomarks .leaflet-marker-pane, body.quiz-nomarks .leaflet-tooltip-pane 
 .tl-era-2 { background: linear-gradient(180deg, #2f3a33, #27302a); }
 .tl-era-3 { background: linear-gradient(180deg, #2c3442, #242b36); }
 
-/* marks where people (faint) and events (category colour) are */
-.tl-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 8px; }
-.tl-mark { position: absolute; top: 0; width: 2px; margin-left: -1px; border-radius: 0 0 1px 1px; }
-.tl-mark-person { height: 5px; background: rgba(243, 231, 207, .35); }
-.tl-mark-event { height: 8px; background: var(--gold); }
-.tl-mark-event.cat-war { background: #d9654f; }
-.tl-mark-event.cat-politics { background: #a98bd6; }
-.tl-mark-event.cat-science { background: #6fb2d4; }
-.tl-mark-event.cat-religion { background: #6cc095; }
-.tl-mark-event.cat-culture { background: #dba653; }
-.tl-mark-event.cat-exploration { background: #6c9fd6; }
-
 .tl-snaps { position: absolute; inset: 0; pointer-events: none; }
 .tl-snap {
   position: absolute; bottom: 3px; width: 7px; height: 7px; margin-left: -3.5px; padding: 0;
@@ -1602,9 +1590,6 @@ button.goods-chip:hover, button.goods-chip:focus-visible { border-color: var(--a
 .dyn-go-ruler { margin-top: 0.45rem; }
 .dyn-ruler[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-/* the strip of events, battles, discoveries and works above the timeline */
-.tl-strip { display: block; inline-size: 100%; block-size: 14px; margin: 2px 0 1px; }
-@media (max-width: 600px) { .tl-strip { block-size: 10px; } }
 .dyn-d-head h3:focus { outline: none; }
 .dyn-d-head h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -1901,7 +1886,7 @@ body:is(.touring, .quizzing) .dock-list, body:not(.panel-hidden) .dock-list, mai
   .tl-controls { gap: 14px; }
   .tl-controls > .icon-btn { width: 44px; height: 44px; }
   .tl-controls > .icon-btn.play { width: 50px; height: 50px; }
-  .tl-marks, .tl-snaps { display: none; }
+  .tl-snaps { display: none; }
   .tl-track:not(.is-dragging) .tl-thumb-label { display: none; }
   .tl-track.is-dragging .tl-thumb-label { padding: 3px 12px; font-size: 16px; }
   .tl-thumb::after { width: 28px; height: 28px; left: -14px; margin-top: -14px; }
@@ -1944,7 +1929,7 @@ body:is(.touring, .quizzing) .dock-list, body:not(.panel-hidden) .dock-list, mai
   :root { --header-h: 50px; }
   .timeline { grid-template-columns: auto 1fr; gap: 12px; padding: 5px 12px; }
   .tl-controls { flex-wrap: nowrap; }
-  .year-jump, .tl-marks, .tl-snaps, .map-badge { display: none; }
+  .year-jump, .tl-snaps, .map-badge { display: none; }
   .tl-track-wrap { padding: 0 14px; }
   .menu { position: fixed; }
 }
@@ -1955,3 +1940,58 @@ body:is(.touring, .quizzing) .dock-list, body:not(.panel-hidden) .dock-list, mai
 .here-blank p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
 .here-blank button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--accent); border-radius: 8px; background: none; color: var(--accent); font: 600 15px/1.3 var(--font-ui); cursor: pointer; }
 .here-blank button:hover { background: var(--accent); color: #fff; }
+
+/* one border map moving into the next (morph.js) */
+.morph-canvas { position: absolute; pointer-events: none; }
+.polity-label.is-new { animation: name-in .9s ease both; }
+@keyframes name-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .polity-label.is-new { animation: none; } }
+
+/* the year in the header, between its two arrows */
+.year-box { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.year-box .current-year { min-width: 128px; text-align: center; }
+.year-box .icon-btn { flex: none; width: 38px; height: 38px; touch-action: manipulation; }
+.year-box .icon-btn:disabled { opacity: .35; cursor: default; }
+[dir="rtl"] .year-box .icon-btn svg { transform: scaleX(-1); }
+@media (min-width: 601px) and (max-width: 900px) { .year-box .current-year { min-width: 104px; } }
+@media (max-width: 600px) {
+  .year-box { justify-content: start; gap: 0; }
+  .year-box .current-year { min-width: 92px; padding-inline: 0; }
+  .year-box .icon-btn { width: 40px; height: 44px; border-color: transparent; background: none; }
+  .topbar { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); gap: 4px; padding: 0 6px 0 4px; }
+  .brand { display: none; }
+  .top-actions { gap: 6px; min-width: 0; }
+  .top-actions .search { flex: none; }
+  .select-wrap { min-width: 0; }
+  .select-wrap select { width: 100%; max-width: 104px; min-width: 0; text-overflow: ellipsis; }
+}
+
+/* subtitles while the years play */
+.play-caption {
+  position: absolute; z-index: 1002; bottom: 40px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(720px, calc(100% - 150px)); padding: 12px 22px 14px; border-radius: 10px;
+  background: rgba(28, 20, 13, .9); color: #fff7e6; box-shadow: var(--shadow); text-align: center;
+  font-size: 18px; line-height: 1.45; pointer-events: none;
+}
+.play-caption p { margin: 0; }
+.play-caption .pc-head { font: 700 21px/1.3 var(--font-display); }
+.play-caption .pc-year { color: var(--gold); }
+.play-caption .pc-kind { color: var(--gold); font-weight: 600; }
+.play-caption button {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto;
+  text-decoration: underline; text-decoration-color: rgba(243, 231, 207, .45); text-underline-offset: 4px;
+}
+.play-caption button:hover { text-decoration-color: currentColor; }
+.play-caption.is-in { animation: name-in .3s ease both; }
+main:has(> .info-card:not([hidden])) .play-caption, body:is(.touring, .quizzing) .play-caption { display: none; }
+main:has(> .play-caption:not([hidden])) .map-badge { display: none; }
+body.playing .dock-btn { display: none; }
+@media (max-width: 600px) {
+  .play-caption { bottom: 30px; width: auto; max-width: none; inset-inline: 10px; left: 10px; right: 10px; transform: none; padding: 10px 14px 12px; font-size: 16.5px; }
+  .play-caption .pc-head { font-size: 19px; }
+  body:not(.playing) .play-caption { bottom: 84px; right: 62px; }
+  html[dir="rtl"] body:not(.playing) .play-caption { right: 10px; left: 62px; }
+  body.playing .leaflet-control-zoom { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .play-caption.is-in { animation: none; } }
+@media print { .play-caption { display: none; } }

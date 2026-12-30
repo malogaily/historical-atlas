@@ -57,13 +57,12 @@ export function yearsPerFrac(y, frac) {
 }
 
 export class Timeline {
-  constructor({ track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snaps, eras, marks, onChange }) {
+  constructor({ track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snaps, eras, onChange }) {
     Object.assign(this, {
-      track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snapsEl: snaps, erasEl: eras, marksEl: marks, onChange,
+      track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snapsEl: snaps, erasEl: eras, onChange,
     });
     this.year = 1;
     this.snapYears = [];
-    this.marks = [];
     this.bind();
     new ResizeObserver(() => this.render()).observe(track);
   }
@@ -146,24 +145,7 @@ export class Timeline {
     }));
     this.renderEras();
     this.renderSnaps();
-    this.renderMarks();
     this.updateThumb();
-  }
-
-  /** Marks along the track where people and events are: [{ year, type, cat }]. */
-  setMarks(list) {
-    this.marks = list;
-    this.renderMarks();
-  }
-
-  renderMarks() {
-    if (!this.marksEl) return;
-    this.marksEl.replaceChildren(...this.marks.map((m) => {
-      const d = document.createElement('span');
-      d.className = `tl-mark tl-mark-${m.type} cat-${m.cat}`;
-      d.style.left = this.css(yearToPos(m.year));
-      return d;
-    }));
   }
 
   gregTicks() {

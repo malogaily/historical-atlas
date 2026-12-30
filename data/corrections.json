@@ -366,20 +366,6 @@
     }
    }
   },
-  "1920": {
-   "Emirate of Bin Shal'an": {
-    "NAME": "Emirate of Nejd and Hasa",
-    "wiki": "Emirate of Nejd and Hasa",
-    "why": {
-     "ar": "كانت إمارة ابن شعلان مشيخةً صغيرة في الجوف، أما وسط الجزيرة العربية فكان بيد آل سعود.",
-     "en": "The Emirate of Bin Shal'an was a small Ruwala chiefdom around al-Jawf; central Arabia was ruled by the House of Saud.",
-     "es": "El emirato de Bin Shalan era una pequeña jefatura ruwala en torno a al-Jawf; Arabia central la gobernaba la casa de Saud.",
-     "de": "Das Emirat der Bin Schaalan war ein kleines Häuptlingstum der Ruwala um al-Dschauf; Zentralarabien beherrschte das Haus Saud.",
-     "id": "Keamiran Bin Sya'lan adalah kepala suku kecil Ruwala di sekitar al-Jauf; Arabia tengah diperintah Bani Saud.",
-     "ru": "Эмират Бин Шаалан был небольшим вождеством племени руала вокруг аль-Джауфа; центральной Аравией правил дом Саудов."
-    }
-   }
-  },
   "1930": {
    "Emirate of Bin Shal'an": {
     "NAME": "Kingdom of Hejaz and Nejd",

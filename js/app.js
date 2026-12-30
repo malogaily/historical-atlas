@@ -256,6 +256,7 @@ async function updateBorders() {
   if (!snap) {
     state.borderYear = null;
     state.borderGj = null;
+    state.shownYear = null;
     atlas.setBorders(null);
     globe?.setBorders(null);
     badge.textContent = t('map.noData');
@@ -270,7 +271,9 @@ async function updateBorders() {
     const keep = state.borderYear === snap.year && state.open?.kind === 'polity' ? state.open.name : null;
     state.borderYear = snap.year;
     state.borderLo = gj === await borderCache.get(`lo/${snap.file}`)?.catch(() => null);
-    atlas.setBorders(gj);
+    // the same year in more detail stays still; a new year's borders move
+    atlas.setBorders(gj, { still: state.shownYear === snap.year, ms: state.playing ? 1700 : 1100 });
+    state.shownYear = snap.year;
     state.borderGj = gj;
     globe?.setBorders(gj);
     if (keep) atlas.selectByName(keep, { fly: false });
@@ -374,9 +377,11 @@ function visibleItems(y) {
       if (y < from || y > lifeEnd(it)) continue;
     } else {
       const end = it.end ?? it.start;
-      if (y < it.start - w || y > end + w) continue;
+      // while the years play, an event stays a little longer after it, so it can be seen
+      const after = state.playing ? w * 3 : w;
+      if (y < it.start - w || y > end + after) continue;
       const d = y < it.start ? it.start - y : y > end ? y - end : 0;
-      fade = 1 - 0.55 * (d / w);
+      fade = 1 - 0.55 * Math.min(1, d / (y > end ? after : w));
     }
     out.push({ item: it, fade });
   }
@@ -404,17 +409,6 @@ function smallThumb(url) {
   const m = path.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/]+)$/);
   if (!m || Number(m[2]) <= 120) return url;
   return `${m[1]}120px-${m[3]}${query ? `?${query}` : ''}`;
-}
-
-// Timeline marks follow the person/event and category filters.
-function renderMarks() {
-  timeline?.setMarks(state.items
-    .filter(passes)
-    .map((it) => ({
-      year: it.type === 'person' ? Math.round((it.start + lifeEnd(it)) / 2) : it.start,
-      type: it.type,
-      cat: it.cat,
-    })));
 }
 
 // Cities and routes in their active years (a city without an end date still exists).
@@ -517,86 +511,6 @@ function renderPop(p) {
  * In the side panel: the five largest cities of the year shown, from the estimates (hidden when
  * fewer than three cities have one then). Each opens the city.
  */
-// ---------- the strip above the timeline: a dot for every event, battle, discovery and work
-const STRIP_KINDS = [['event', '#e2c27a'], ['battle', '#d9654f'], ['science', '#6fb2d4'], ['lit', '#c58bd0']];
-function stripThings() {
-  const out = state.items.filter((it) => it.type === 'event').map((it) => ({ year: it.start, kind: 'event', it }));
-  for (const b of state.places?.battles || []) if (!b.event) out.push({ year: b.start, kind: 'battle', b });
-  for (const d of state.places?.discoveries || []) if (!d.event) out.push({ year: d.start, kind: d.lit ? 'lit' : 'science', d });
-  return out.filter((x) => x.year >= MIN_YEAR && x.year <= MAX_YEAR);
-}
-function renderStrip() {
-  const canvas = $('tlStrip');
-  if (!canvas || !state.items) return;
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (!w || !h) return;
-  const r = window.devicePixelRatio || 1;
-  canvas.width = Math.round(w * r);
-  canvas.height = Math.round(h * r);
-  const ctx = canvas.getContext('2d');
-  ctx.scale(r, r);
-  ctx.clearRect(0, 0, w, h);
-  const rtl = dir() === 'rtl';
-  const BIN = 3;
-  const bins = new Map();
-  const things = stripThings();
-  state.stripThings = things;
-  for (const x of things) {
-    const p = yearToPos(x.year);
-    const i = Math.floor(((rtl ? 1 - p : p) * w) / BIN);
-    const bin = bins.get(i) || {};
-    bin[x.kind] = (bin[x.kind] || 0) + 1;
-    bins.set(i, bin);
-  }
-  // each column: a stack of the kinds, its height growing with the square root of the count
-  for (const [i, bin] of bins) {
-    const total = Object.values(bin).reduce((p, q) => p + q, 0);
-    const full = Math.min(h, 3 + Math.sqrt(total) * (h / 4.5));
-    let y = h;
-    for (const [kind, colour] of STRIP_KINDS) {
-      if (!bin[kind]) continue;
-      const part = (full * bin[kind]) / total;
-      ctx.fillStyle = colour;
-      ctx.fillRect(i * BIN, y - part, BIN - 1, part);
-      y -= part;
-    }
-  }
-}
-/** Where the strip was pointed at: the nearest thing to that spot on the timeline. */
-function stripNearest(ev) {
-  const canvas = $('tlStrip');
-  const box = canvas.getBoundingClientRect();
-  let p = (ev.clientX - box.left) / box.width;
-  if (dir() === 'rtl') p = 1 - p;
-  let best = null;
-  for (const x of state.stripThings || []) {
-    const d = Math.abs(yearToPos(x.year) - p);
-    if (!best || d < best.d) best = { x, d };
-  }
-  return best && best.d * box.width < 24 ? best.x : null;
-}
-const stripName = (x) => pick((x.it || x.b || x.d).name);
-async function openStripThing(x) {
-  timeline.setYear(x.year, 'jump');
-  if (x.it) { openItem(x.it, { focus: true }); atlas.reveal([x.it.lat, x.it.lng]); return; }
-  if (x.d) { openDisc(x.d); return; }
-  showPlaceKind('battle', x.b);
-  openPlace(x.b, 'battle', { focus: true });
-  atlas.focusPlace(x.b, 'battle');
-}
-function bindStrip() {
-  const canvas = $('tlStrip');
-  if (!canvas) return;
-  canvas.addEventListener('mousemove', (ev) => {
-    const x = stripNearest(ev);
-    canvas.title = x ? `${yearLabel(x.year)}: ${stripName(x)}` : '';
-    canvas.style.cursor = x ? 'pointer' : 'default';
-  });
-  canvas.addEventListener('click', (ev) => { const x = stripNearest(ev); if (x) openStripThing(x); });
-  new ResizeObserver(() => renderStrip()).observe(canvas);
-}
-
 function renderBigCities() {
   const box = $('bigCities');
   if (!box) return;
@@ -786,10 +700,10 @@ function showCard(focus) {
   $('infoTitle').focus({ preventScroll: true });
 }
 
-function setPanel(open) {
+function setPanel(open, { keep = true } = {}) {
   document.body.classList.toggle('panel-hidden', !open);
   $('panelToggle').setAttribute('aria-pressed', String(open));
-  try { localStorage.setItem('atlas.listOpen', open ? '1' : '0'); } catch { /* private mode */ }
+  if (keep) try { localStorage.setItem('atlas.listOpen', open ? '1' : '0'); } catch { /* private mode */ }
   setTimeout(() => { atlas.map.invalidateSize(); globe?.draw(); }, 260);
 }
 
@@ -1917,6 +1831,8 @@ function renderYear() {
   const alt = inCals(state.year);
   const lead = calLead(g, alt);
   $('cyPrimary').textContent = lead;
+  $('yearBack').disabled = state.year <= MIN_YEAR;
+  $('yearOn').disabled = state.year >= MAX_YEAR;
   $('cySecondary').textContent = calText(g, alt).split(' · ').filter((x) => x !== lead).join(' · ');
   syncBadge();
   renderEra();
@@ -2068,7 +1984,7 @@ function onYear(y, source) {
   itemsRaf = requestAnimationFrame(renderItems);
   state.bordersReady = updateBorders();
   state.bordersReady.then(updateLifeNav, () => {});
-  if (source !== 'play' && state.playing) stopPlay();
+  if (source !== 'play') { if (state.playing) stopPlay(); hideCaption(); }
   if (source === 'jump' || source === 'step') commitHash('push');
 }
 
@@ -2081,7 +1997,7 @@ const PLAY_TICK = { smooth: 90, 1: 260, 10: 380, 100: 650 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function loadPlayOpts() {
-  const base = { speed: 'smooth', pause: true, from: null, to: null };
+  const base = { speed: 'smooth', pause: true, subs: true, from: null, to: null };
   try {
     const o = { ...base, ...JSON.parse(localStorage.getItem(PLAY_KEY) || '{}') };
     if (!(String(o.speed) in PLAY_TICK)) o.speed = 'smooth';
@@ -2097,50 +2013,159 @@ function playSpan() {
 
 function togglePlay() { if (state.playing) stopPlay(); else startPlay(); }
 
+/** Playing is for watching: whatever lies open over the map closes. */
+function clearStage() {
+  if (state.tour) endTour();
+  closeMenu();
+  closeCard();
+  setExportMenu(false);
+  $('welcomeExplore').closest('.welcome').hidden || $('welcomeExplore').click();
+  for (const [box, btn] of [['playOpts', 'playOptsBtn'], ['calOpts', 'calBtn']]) {
+    $(box).hidden = true;
+    $(btn).setAttribute('aria-expanded', 'false');
+  }
+  setPanel(false, { keep: false });
+}
+
 async function startPlay() {
+  if (document.body.classList.contains('quizzing')) return;
+  clearStage();
   const [from, to] = playSpan();
   if (timeline.year < from || timeline.year >= to) timeline.setYear(from, 'play');
   const token = Symbol('play');
   state.playing = token;
+  document.body.classList.add('playing');
   $('playBtn').setAttribute('aria-pressed', 'true');
+  $('playBtn').focus({ preventScroll: true });
   globe?.setSpin(true); // the globe turns slowly while the years go by
+  loadDesc(lang()).catch(() => {});
   let p = yearToPos(timeline.year);
   let snap = snapshotFor(timeline.year);
+  let era = eraAt(timeline.year);
+  if (state.play.subs) showCaption({ head: era && pick(era.title) });
   while (state.playing === token) {
     const speed = state.play.speed;
     await sleep(PLAY_TICK[speed]);
     if (state.playing !== token) return;
+    const was = timeline.year;
     let y;
     if (speed === 'smooth') {
       p += 0.0006;
       y = posToYear(p);
     } else {
       // whole steps from the start, so a decade-by-decade run lands on 1250, 1260 …
-      y = Math.floor((timeline.year + Number(speed)) / Number(speed)) * Number(speed);
+      y = Math.floor((was + Number(speed)) / Number(speed)) * Number(speed);
       p = yearToPos(y);
     }
-    if (y >= to) { timeline.setYear(to, 'play'); stopPlay(); return; }
-    if (y !== timeline.year) timeline.setYear(y, 'play');
+    const last = y >= to;
+    if (last) y = to;
     const now = snapshotFor(y);
-    if (state.play.pause && now !== snap) {
-      // let the new borders arrive, then give them a moment to be seen
-      try { await state.bordersReady; } catch { /* keep going */ }
-      await sleep(1300);
-    }
+    const newMap = now !== snap;
+    const newEra = eraAt(y) !== era;
     snap = now;
+    era = eraAt(y);
+    const subs = state.play.subs;
+    const events = subs && y !== was ? eventsIn(was, y) : [];
+    if (events.length || (subs && (newMap || newEra))) {
+      // the subtitle on screen is read first
+      await sleep(Math.max(0, captionUntil - performance.now()));
+      if (state.playing !== token) return;
+    }
+    if (y !== was) timeline.setYear(y, 'play');
+    if (newMap) {
+      // let the new borders arrive
+      try { await state.bordersReady; } catch { /* keep going */ }
+      const changes = subs ? await atlas.changed : null;
+      if (state.playing !== token) return;
+      if (subs) showCaption({ head: newEra && era ? pick(era.title) : t('cap.map'), changes, events });
+      if (state.play.pause) await sleep(subs ? Math.max(2200, captionUntil - performance.now()) : 1900);
+      if (state.playing !== token) return;
+    } else if (events.length || (subs && newEra && era)) {
+      showCaption({ head: newEra && era ? pick(era.title) : null, events });
+    } else if (performance.now() > captionUntil + 2500) hideCaption();
+    if (last) { stopPlay(); return; }
   }
 }
 
 function stopPlay() {
   state.playing = null;
+  document.body.classList.remove('playing');
   $('playBtn').setAttribute('aria-pressed', 'false');
   globe?.setSpin(false);
+}
+
+// ---------- subtitles while the years play ----------
+// What happens in the part of the map on screen: the events of the years just passed, and the states
+// that appear, grow, shrink or go when the borders change.
+let captionUntil = 0;
+
+/** The events that began after one year and up to another, in the part of the map on screen. */
+function eventsIn(from, to) {
+  const seen = ({ lat, lng }) => (globe?.on ? Boolean(globe.project(lat, lng)) : atlas.inView([lat, lng]));
+  return state.items.filter((it) => it.type === 'event' && it.start > from && it.start <= to && passes(it) && seen(it))
+    .sort((a, b) => a.start - b.start);
+}
+
+function showCaption({ head = null, changes = null, events = [] }) {
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
+  const box = $('playCaption');
+  const comma = ['ar', 'fa', 'ur'].includes(lang()) ? '، ' : ', ';
+  const lines = [];
+  const title = el('p', 'pc-head');
+  title.append(el('span', 'pc-year', yearLabel(timeline.year)));
+  const link = (it) => {
+    const b = el('button', '', pick(it.name));
+    b.type = 'button';
+    b.addEventListener('click', () => { stopPlay(); openItem(it, { focus: true }); atlas.reveal([it.lat, it.lng]); });
+    return b;
+  };
+  const shown = events.slice(0, 3);
+  if (head) title.append(` · ${head}`);
+  else if (shown.length === 1) title.append(' · ', link(shown[0]));
+  lines.push(title);
+  const renamed = (changes?.renamed || []).map(([from, to]) => [nameOf(from), nameOf(to)]).filter(([x, y]) => x !== y).slice(0, 2);
+  if (renamed.length) {
+    const p = el('p');
+    p.append(el('span', 'pc-kind', `${t('cap.renamed')} `), renamed.map((x) => x.join(dir() === 'rtl' ? ' ← ' : ' → ')).join(comma));
+    lines.push(p);
+  }
+  const kinds = [['added', 'cap.new'], ['gone', 'cap.gone'], ['larger', 'cap.larger'], ['smaller', 'cap.smaller']];
+  for (const [kind, key] of kinds) {
+    const names = [...new Set((changes?.[kind] || []).map((n) => nameOf(n)))].slice(0, isPhone() ? 2 : 3);
+    if (!names.length || lines.length > 3) continue; // three lines are enough to read in passing
+    const p = el('p');
+    p.append(el('span', 'pc-kind', `${t(key)} `), names.join(comma));
+    lines.push(p);
+  }
+  if (shown.length === 1 && !head) {
+    // zoomed in there are few events, so there is time to say what happened
+    const desc = (globe?.on || atlas.map.getZoom() >= 4) && shown[0].desc?.[lang()];
+    if (desc) lines.push(el('p', '', localDigits(desc)));
+  } else for (const it of shown) {
+    const p = el('p');
+    if (it.start !== timeline.year) p.append(el('span', 'pc-kind', `${yearLabel(it.start)} `));
+    p.append(link(it));
+    lines.push(p);
+  }
+  box.replaceChildren(...lines);
+  box.hidden = false;
+  box.classList.remove('is-in');
+  void box.offsetWidth;
+  box.classList.add('is-in');
+  captionUntil = performance.now() + Math.min(6000, 1100 + 34 * box.textContent.length);
+  for (const it of shown) atlas.pulse(it.id);
+}
+
+function hideCaption() {
+  $('playCaption').hidden = true;
+  captionUntil = 0;
 }
 
 function renderPlayOpts() {
   const o = state.play;
   document.querySelectorAll('#poSpeed button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.speed === String(o.speed))));
   $('poPause').checked = o.pause;
+  $('poSubs').checked = o.subs;
   const whole = o.from == null && o.to == null;
   const label = (y) => calBoth(y);
   const [from, to] = playSpan();
@@ -2177,6 +2202,7 @@ function bindPlayOpts() {
     if (b) setPlayOpts({ speed: b.dataset.speed === 'smooth' ? 'smooth' : Number(b.dataset.speed) });
   });
   $('poPause').addEventListener('change', (e) => setPlayOpts({ pause: e.target.checked }));
+  $('poSubs').addEventListener('change', (e) => { setPlayOpts({ subs: e.target.checked }); if (!e.target.checked) hideCaption(); });
   $('poFrom').addEventListener('click', () => setPlayOpts({ from: timeline.year, ...(state.play.to != null && state.play.to <= timeline.year ? { to: null } : {}) }));
   $('poTo').addEventListener('click', () => setPlayOpts({ to: timeline.year, ...(state.play.from != null && state.play.from >= timeline.year ? { from: null } : {}) }));
   $('poClear').addEventListener('click', () => { setPlayOpts({ from: null, to: null }); $('poFrom').focus(); });
@@ -3501,7 +3527,6 @@ async function pickResult(r) {
       if (!it.alive) state.filters.living = false;
       if (!it.woman) state.filters.women = false;
       syncFilterButtons();
-      renderMarks();
     }
     timeline.setYear(y, 'search');
     await nextFrame(); await nextFrame(); // markers are placed on the next frame
@@ -3548,8 +3573,7 @@ function renderLegend() {
         if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
         syncFilterButtons();
         renderItems();
-        renderMarks();
-      },
+        },
     });
     b.dataset.cat = cat;
     b.firstChild.firstChild.style.setProperty('--c', `var(--cat-${cat})`);
@@ -4287,6 +4311,24 @@ function bindControls() {
   renderPlayOpts();
   $('cmpYear').addEventListener('change', (e) => setCompare(Number(e.target.value)));
   $('cmpClose').addEventListener('click', () => setCompare(null));
+  // The arrows by the year: one year a click, and on and on while one is held down.
+  for (const [id, by] of [['yearBack', -1], ['yearOn', 1]]) {
+    const b = $(id);
+    let timer = 0;
+    let held = false;
+    const go = () => timeline.setYear(addYears(state.year, by), 'key');
+    const stop = () => clearTimeout(timer);
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      held = false;
+      stop();
+      const again = () => { held = true; go(); if (!b.disabled) timer = setTimeout(again, 90); };
+      timer = setTimeout(again, 450);
+    });
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) b.addEventListener(ev, stop);
+    b.addEventListener('contextmenu', (e) => { if (held) e.preventDefault(); });
+    b.addEventListener('click', () => { if (!held) go(); held = false; });
+  }
   $('prevBtn').addEventListener('click', () => stepSnapshot(-1));
   $('nextBtn').addEventListener('click', () => stepSnapshot(1));
   $('infoClose').addEventListener('click', () => closeCard());
@@ -4312,7 +4354,7 @@ function bindControls() {
       syncFilterButtons();
       if (k === 'labels') atlas.setLabelsVisible(state.filters[k]);
       else if (k === 'blank') { atlas.setBlanks(state.filters[k]); state.open?.retitle?.(); if (globe) { globe.texDirty = true; if (globe.on) globe.draw(); } }
-      else { renderItems(); renderMarks(); }
+      else renderItems();
       if (k === 'places' && !state.filters.places && state.open?.place) closeCard();
     });
   });
@@ -4372,7 +4414,6 @@ onLangChange(() => {
   // the open card gets its description in the new language once that file is here
   loadDesc(lang()).then(() => { if (state.open?.kind === 'item') showDesc(state.open.item); }, () => {});
   fillSelects();
-  renderStrip();
   if (state.compare != null) fillCompareSelect();
   renderTour();
   renderLegend();
@@ -4457,7 +4498,6 @@ async function boot() {
       battles, monuments: md.monuments || [], discoveries,
     };
     renderBigCities();
-    renderStrip();
     renderItems();
     renderFavs();
     search?.refresh();
@@ -4536,7 +4576,6 @@ async function boot() {
   timeline = new Timeline({
     track: $('track'), thumb: $('thumb'), thumbLabel: $('thumbLabel'),
     rulerGreg: $('rulerGreg'), rulersAlt: $('rulersAlt'), calendars: () => state.cals, snaps: $('snaps'), eras: $('eras'),
-    marks: $('tlMarks'),
     onChange: onYear,
   });
   // Screen readers hear both calendars as the timeline moves.
@@ -4544,7 +4583,6 @@ async function boot() {
     return calText(fmtGreg(y), inCals(y));
   };
   timeline.setSnapshots(state.snapshots.map((s) => s.year));
-  renderMarks();
 
   $('lifePrev').addEventListener('click', () => goLife(-1).catch(console.error));
   $('lifeNext').addEventListener('click', () => goLife(1).catch(console.error));
@@ -4591,7 +4629,6 @@ async function boot() {
   bindAreaCompare();
   bindDynasties();
   bindGoods();
-  bindStrip();
   if (fromHash.item || fromHash.polity || fromHash.city || fromHash.route || fromHash.region || fromHash.journey || fromHash.battle || fromHash.monument || fromHash.discovery || fromHash.here || fromHash.compare != null || fromHash.tour) applyHash().catch(console.error);
   // a shared favourites list (the address was already rewritten from the page's state by now)
   if (fromHash.fav) showSharedFavs(decodeFavs(fromHash.fav));
@@ -4611,7 +4648,7 @@ async function boot() {
 // the border map for a state, and our own changes to that map where there are any.
 const BUILT_MAPS = new Set([1950, 1956, 1967, 1976, 1983, 1992, 2011]); // tools/build_mid_maps.py, patch_borders.py
 const PATCHED_MAPS = new Set([1960, 1994, 2000, 2010]); // tools/patch_borders.py, Natural Earth
-const REDRAWN_MAPS = new Set([1880, 1900, 1914]); // tools/build_africa_maps.py, build_1914_map.py
+const REDRAWN_MAPS = new Set([1880, 1900, 1914, 1920]); // tools/build_africa_maps.py, build_1914_map.py, build_1920_map.py
 const DATASET_URL = 'https://github.com/aourednik/historical-basemaps';
 const enWikiUrl = (title) => (title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null);
 
