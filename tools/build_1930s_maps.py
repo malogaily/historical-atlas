@@ -30,7 +30,7 @@ from shapely.ops import unary_union
 from shapely.validation import make_valid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_mid_maps import Map, load, BORDERS, ORIG, NORTH_YEMEN  # noqa: E402
+from build_mid_maps import Map, load, BORDERS, ORIG, NORTH_YEMEN, east_timor_cut  # noqa: E402
 from build_africa_maps import setgeom, settle  # noqa: E402
 from build_1914_map import add, DODECANESE, GERMAN_NEW_GUINEA, NORTH_BORNEO, BORNEO  # noqa: E402
 from build_1920_map import cut  # noqa: E402
@@ -269,6 +269,7 @@ def fix(year, m, m1914, orig1914, m1920, orig1930, m1945):
     # slivers between lines taken from different maps
     held = unary_union([make_valid(shape(f['geometry'])) for f in m.feats])
     settle(m, everything.difference(held))
+    m.carve('Dutch East Indies', east_timor_cut(), 'Portuguese Timor', PT)
     m.feats[:] = [f for f in m.feats if f['properties'].get('NAME') or make_valid(shape(f['geometry'])).area > 1]
     setgeom(m, IT, m.geom(IT).difference(m.geom('Greece')))
     return m
@@ -280,11 +281,11 @@ def main():
         if not keep.exists():
             keep.write_bytes((BORDERS / f'world_{y}.geojson').read_bytes())
     was = {y: Map(load(ORIG / f'world_{y}.geojson')) for y in (1914, 1930, 1938)}
-    now = {y: Map(load(BORDERS / f'world_{y}.geojson')) for y in (1914, 1920, 1945)}
+    now = {y: Map(load(BORDERS / f'world_{y}.geojson')) for y in (1914, 1920)}
     fix.ireland = was[1938].geom('Ireland')
     fix.germany38 = was[1938].geom('Germany')
     for y in (1930, 1938):
-        m = fix(y, Map(was[y].gj), now[1914], was[1914], now[1920], was[1930], now[1945])
+        m = fix(y, Map(was[y].gj), now[1914], was[1914], now[1920], was[1930], Map(load(ORIG / 'world_1945.geojson')))
         (BORDERS / f'world_{y}.geojson').write_text(json.dumps(m.gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='')
         print(y, len(m.feats), 'areas')
 

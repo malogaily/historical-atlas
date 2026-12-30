@@ -194,6 +194,10 @@
    "file": "world_1960.geojson"
   },
   {
+   "year": 1961,
+   "file": "world_1961.geojson"
+  },
+  {
    "year": 1967,
    "file": "world_1967.geojson"
   },

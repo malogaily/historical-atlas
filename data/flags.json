@@ -501,7 +501,7 @@
   {
    "id": "egypt",
    "match": [
-    "Egypt"
+    "Egypt", "United Arab Republic"
    ],
    "flags": [
     {
@@ -603,6 +603,116 @@
      "file": "Flag of the United States (1795–1818).svg"
     },
     {
+     "start": 1818,
+     "end": 1819,
+     "file": "Flag of the United States (1818–1819).svg"
+    },
+    {
+     "start": 1819,
+     "end": 1820,
+     "file": "Flag of the United States (1819–1820).svg"
+    },
+    {
+     "start": 1820,
+     "end": 1822,
+     "file": "Flag of the United States (1820–1822).svg"
+    },
+    {
+     "start": 1822,
+     "end": 1836,
+     "file": "Flag of the United States (1822–1836).svg"
+    },
+    {
+     "start": 1836,
+     "end": 1837,
+     "file": "Flag of the United States (1836–1837).svg"
+    },
+    {
+     "start": 1837,
+     "end": 1845,
+     "file": "Flag of the United States (1837–1845).svg"
+    },
+    {
+     "start": 1845,
+     "end": 1846,
+     "file": "Flag of the United States (1845–1846).svg"
+    },
+    {
+     "start": 1846,
+     "end": 1847,
+     "file": "Flag of the United States (1846–1847).svg"
+    },
+    {
+     "start": 1847,
+     "end": 1848,
+     "file": "Flag of the United States (1847–1848).svg"
+    },
+    {
+     "start": 1848,
+     "end": 1851,
+     "file": "Flag of the United States (1848–1851).svg"
+    },
+    {
+     "start": 1851,
+     "end": 1858,
+     "file": "Flag of the United States (1851–1858).svg"
+    },
+    {
+     "start": 1858,
+     "end": 1859,
+     "file": "Flag of the United States (1858–1859).svg"
+    },
+    {
+     "start": 1859,
+     "end": 1861,
+     "file": "Flag of the United States (1859–1861).svg"
+    },
+    {
+     "start": 1861,
+     "end": 1863,
+     "file": "Flag of the United States (1861–1863).svg"
+    },
+    {
+     "start": 1863,
+     "end": 1865,
+     "file": "Flag of the United States (1863–1865).svg"
+    },
+    {
+     "start": 1865,
+     "end": 1867,
+     "file": "Flag of the United States (1865–1867).svg"
+    },
+    {
+     "start": 1867,
+     "end": 1877,
+     "file": "Flag of the United States (1867–1877).svg"
+    },
+    {
+     "start": 1877,
+     "end": 1890,
+     "file": "Flag of the United States (1877–1890).svg"
+    },
+    {
+     "start": 1890,
+     "end": 1891,
+     "file": "Flag of the United States (1890–1891).svg"
+    },
+    {
+     "start": 1891,
+     "end": 1896,
+     "file": "Flag of the United States (1891–1896).svg"
+    },
+    {
+     "start": 1896,
+     "end": 1908,
+     "file": "Flag of the United States (1896–1908).svg"
+    },
+    {
+     "start": 1908,
+     "end": 1912,
+     "file": "Flag of the United States (1908–1912).svg"
+    },
+    {
      "start": 1912,
      "end": 1959,
      "file": "Flag of the United States (1912-1959).svg"
@@ -630,7 +740,7 @@
   {
    "id": "brazil",
    "match": [
-    "Kingdom of Brazil",
+    "Empire of Brazil",
     "Brazil"
    ],
    "flags": [
@@ -802,6 +912,26 @@
      "file": "Flag of Iraq (1924–1959).svg"
     },
     {
+     "start": 1959,
+     "end": 1963,
+     "file": "Flag of Iraq (1959–1963).svg"
+    },
+    {
+     "start": 1963,
+     "end": 1991,
+     "file": "Flag of Iraq (1963–1991).svg"
+    },
+    {
+     "start": 1991,
+     "end": 2004,
+     "file": "Flag of Iraq (1991–2004).svg"
+    },
+    {
+     "start": 2004,
+     "end": 2008,
+     "file": "Flag of Iraq (2004–2008).svg"
+    },
+    {
      "start": 2008,
      "end": 2026,
      "file": "Flag of Iraq.svg"
@@ -820,7 +950,27 @@
      "file": "Flag of Syria (1930–1958, 1961–1963).svg"
     },
     {
+     "start": 1961,
+     "end": 1963,
+     "file": "Flag of Syria (1930–1958, 1961–1963).svg"
+    },
+    {
+     "start": 1963,
+     "end": 1972,
+     "file": "Flag of Syria (1963–1972).svg"
+    },
+    {
+     "start": 1972,
+     "end": 1980,
+     "file": "Flag of Syria (1972–1980).svg"
+    },
+    {
      "start": 1980,
+     "end": 2024,
+     "file": "Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg"
+    },
+    {
+     "start": 2025,
      "end": 2026,
      "file": "Flag of Syria (2025-).svg"
     }

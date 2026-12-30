@@ -43,18 +43,28 @@ layers on and an invitation to a guided tour.
 - **The world in 1920:** `tools/build_1920_map.py` puts the 1920 map at the end of that year. The dataset had
   southern Anatolia in Italy and the east in Armenia (the Treaty of Sèvres, never ratified), the USSR two years
   early, Yemen in the Hejaz, and later names (Ghana, Zambia, Malaysia...). Smyrna is still Greek-run.
+- **The world in 1880 and 1900, outside Africa:** `tools/build_late_1800s_maps.py` puts the Caucasus, Kars and Bessarabia
+  in Russia, Alsace-Lorraine in Germany, Crete and Macedonia in the Ottoman Empire (1880) and Cuba, Puerto Rico, the
+  Philippines and Hawaii under the United States (1900), and divides Arabia, Vietnam and Burma as they were.
+- **The world in 1945:** `tools/build_1945_map.py` puts that map at the end of the year: the British Raj undivided,
+  Palestine and Transjordan as mandates, and the African colonies under their names of the time.
 - **The world in 1930 and 1938:** `tools/build_1930s_maps.py` puts the two maps at the end of those years. The dataset had
   eastern Turkey in Armenia, Yemen in the Hejaz, Ireland in the United Kingdom (1930), Izmir in Greece and two owners
   on top of each other in Arabia (1938), and many later names. Manchukuo, Italian East Africa and Burma are drawn in
-  1938; the parts of China that Japan occupied are not. On the 1914 map Kars is Russian and Eastern Thrace Ottoman.
+  1938; the parts of China that Japan occupied are not. On the 1914 map Kars and Bessarabia
+  are Russian, Eastern Thrace Ottoman and Lorraine German. Portuguese Timor is drawn on every map from 1880 to 1967.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
-  `tools/build_mid_maps.py` adds maps for 1950, 1956, 1967, 1976, 1983 and 1992, put together from
+  `tools/build_mid_maps.py` adds maps for 1950, 1956, 1961, 1967, 1976, 1983 and 1992, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Germanys and two Koreas (1950), North
-  and South Vietnam (1956, 1967), North and South Yemen (1967–83), Bangladesh (1976 on), the Soviet
+  and South Vietnam (1956–67), North and South Yemen (1967–83), Bangladesh (1976 on), the Soviet
   Union and Yugoslavia until 1983, Czechoslovakia and a united Ethiopia until 1992. Colonies show
   their ruling power on the card ("part of"), and the 1960 map now shows that year's colonies as
   colonies (Algeria, Kenya, Angola, Aden and others) and Tibet in China. The Vietnam and Yemen lines
   are drawn roughly by hand.
+  The 1950, 1956 and 1960 maps have the names and ruling powers of the end of those years (Belgian Congo until
+  1960, Tanganyika, Malaya without Borneo, Netherlands New Guinea,
+  Egypt and Syria joined in the United Arab Republic). The 1961 map
+  is there to end that union on time.
 - **Occupied territories:** hatched in red over the state they belong to under international law,
   for the years of the occupation, with the occupier and the legal basis (Security Council and
   General Assembly resolutions, the International Court of Justice) on each card: the West Bank and
@@ -424,7 +434,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `data/journeys.json` | Journeys and campaigns: their years, names, descriptions and dated stops (a city id, a named place or an unnamed waypoint) |
 | `data/tours.json` | The guided tours: each stop's year, view, card and text in ten languages |
 | `data/snapshots.json` | Which border map exists for which year, and where to load it from |
-| `data/borders/` | The 55 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
+| `data/borders/` | The 56 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
 | `data/borders/lo/` | Light copies of them for the world view, made by `tools/build_lo_borders.py` |
 | `data/modern.json` | Present-day borders and country names for the Today's borders layer (from the 2011 border map) |
 | `data/corrections.json` | Our fixes to wrong labels in the border maps, each with its reason |
@@ -451,6 +461,8 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_1914_map.py` | Corrects the names, rulers and wrong borders of the 1914 map (run after `build_africa_maps.py`) |
 | `tools/build_1920_map.py` | Corrects the names, rulers and wrong borders of the 1920 map (run after `build_1914_map.py`) |
 | `tools/build_1930s_maps.py` | The same for the 1930 and 1938 maps (run after `build_1920_map.py`) |
+| `tools/build_late_1800s_maps.py` | The same for the 1880 and 1900 maps outside Africa (run after `build_africa_maps.py` and `build_1914_map.py`, with the same Natural Earth file) |
+| `tools/build_1945_map.py` | The same for the 1945 map (run after `build_1930s_maps.py`) |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
 | `tools/build_occupied.py` | Adds the occupied territories to `data/places.json` as regions |
 | `tools/build_names.py`, `tools/build_item_names.py` | Fetch state, person, event, city and ruler names in other languages from Wikipedia |

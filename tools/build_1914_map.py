@@ -30,7 +30,7 @@ from shapely.ops import unary_union
 from shapely.validation import make_valid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_mid_maps import Map, load, BORDERS, ORIG  # noqa: E402
+from build_mid_maps import Map, load, BORDERS, ORIG, east_timor_cut  # noqa: E402
 from build_africa_maps import DARFUR, setgeom, settle  # noqa: E402
 from patch_borders import clean  # noqa: E402
 
@@ -85,6 +85,15 @@ KARS = Polygon([(41.42, 41.55), (41.4, 41.36), (41.62, 41.2), (41.55, 40.98), (4
 DODECANESE = Polygon([(26.2, 37.45), (27.6, 37.45), (28.6, 36.6), (28.6, 35.7), (27.9, 35.7), (26.9, 35.2), (26.2, 36.3)])
 
 
+LORRAINE = Polygon([(5.9, 49.6), (6.0, 49.1), (6.25, 48.9), (6.75, 48.65), (7.1, 48.5), (7.05, 48.1), (6.9, 47.75), (7.1, 47.45),
+                    (7.8, 47.4), (8.5, 49.1), (7.4, 49.4), (6.4, 49.65)])
+
+
+def bessarabia(m1945):
+    """Between the Prut and the Dniester: Russian from 1812 (the south again from 1878) to 1918."""
+    return m1945.geom('USSR').buffer(0.01).intersection(box(26.5, 45, 31, 48.7)).union(box(26.42, 48.27, 28.6, 49))   # with Khotyn
+
+
 def add(m, name, geom, subject=None, wiki=None):
     m.add(name, geom, None, subject)
     p = m.feats[-1]['properties']
@@ -92,10 +101,10 @@ def add(m, name, geom, subject=None, wiki=None):
     p['wikipedia'] = 'https://en.wikipedia.org/wiki/' + (wiki or name).replace(' ', '_')
 
 
-def move(m, piece, host, to):
+def move(m, piece, host, to, least=0.05):
     """Hand land from one state to another."""
     piece = clean(m.geom(host).intersection(piece), 0.02)
-    setgeom(m, host, clean(m.geom(host).difference(piece), 0.05))
+    setgeom(m, host, clean(m.geom(host).difference(piece), least))
     setgeom(m, to, unary_union([m.geom(to), piece]))
 
 
@@ -138,6 +147,8 @@ def fix_1914(src, m1900, m1920, m1945):
     m.merge(RU, [RU, 'Georgia', 'Armenia', 'Azerbaijan', 'Sakhalin (RU)'])
     move(m, KARS, 'Ottoman Empire', RU)
     move(m, m1945.geom('Turkey').buffer(0.05).intersection(box(26, 39.9, 29.5, 42.3)), 'Bulgaria', 'Ottoman Empire')
+    move(m, bessarabia(m1945), 'Romania', RU, 0.0003)
+    move(m, LORRAINE, 'France', 'German Empire', 0.0003)
     china = m.geom('Manchu Empire', 'Xinjiang')
     m.drop('Manchu Empire', 'Xinjiang')
     add(m, 'Republic of China', china, None, 'Republic of China (1912–1949)')
@@ -169,6 +180,8 @@ def fix_1914(src, m1900, m1920, m1945):
     setgeom(m, 'Malaya', malaya.difference(BORNEO))
     add(m, 'North Borneo', borneo.intersection(NORTH_BORNEO), UK)
     add(m, 'Sarawak', borneo.difference(NORTH_BORNEO), UK, 'Raj of Sarawak')
+
+    m.carve('Netherlands Indies', east_timor_cut(), 'Portuguese Timor', PT)
 
     # islands without an owner
     for f, g, to in nameless(m):
@@ -209,7 +222,7 @@ def main():
     if not keep.exists():
         keep.write_bytes((BORDERS / 'world_1914.geojson').read_bytes())
     m = fix_1914(load(keep), Map(load(BORDERS / 'world_1900.geojson')), Map(load(ORIG / 'world_1920.geojson')),
-                 Map(load(BORDERS / 'world_1945.geojson')))
+                 Map(load(ORIG / 'world_1945.geojson')))
     (BORDERS / 'world_1914.geojson').write_text(json.dumps(m.gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='')
     print(1914, len(m.feats), 'areas')
 

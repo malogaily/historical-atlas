@@ -42,8 +42,28 @@ function ownersOf(layer, view, w, h, s, ids) {
   return out;
 }
 
-/** States that only change their name: old number → new, when each covers most of the other. */
-function renamesOf(A, B, names, oldNames, newNames) {
+/** How much of the globe a state covers, in or out of view (the unit does not matter, only the proportion). */
+function wholeSize(layer, name) {
+  const under = (ring) => Math.abs(ring.reduce((sum, [x, y], i) => {
+    const [px, py] = ring[i ? i - 1 : ring.length - 1];
+    return sum + (x - px) * (Math.sin(y * Math.PI / 180) + Math.sin(py * Math.PI / 180));
+  }, 0));
+  let size = 0;
+  layer.eachLayer((l) => {
+    const g = l.feature?.properties?.NAME === name && l.feature.geometry;
+    if (!g) return;
+    for (const [outer, ...holes] of g.type === 'Polygon' ? [g.coordinates] : g.coordinates) {
+      size += under(outer) - holes.reduce((sum, h) => sum + under(h), 0);
+    }
+  });
+  return size;
+}
+
+/**
+ * States that only change their name: old number → new, when each covers most of the other. The whole states
+ * must be alike as well (`alike`): with only Pakistan in view it is still not British India under a new name.
+ */
+function renamesOf(A, B, names, oldNames, newNames, alike) {
   const a = new Uint32Array(names.length);
   const b = new Uint32Array(names.length);
   const both = new Map();
@@ -55,7 +75,8 @@ function renamesOf(A, B, names, oldNames, newNames) {
   for (const [k, n] of both) {
     const from = (k / 1024) | 0;
     const to = k % 1024;
-    if (!newNames.has(names[from]) && !oldNames.has(names[to]) && n > a[from] * 0.55 && n > b[to] * 0.55) out.set(from, to);
+    if (!newNames.has(names[from]) && !oldNames.has(names[to]) && n > a[from] * 0.55 && n > b[to] * 0.55
+        && alike(names[from], names[to])) out.set(from, to);
   }
   return { a, b, renames: out };
 }
@@ -200,7 +221,12 @@ export function compareMaps(oldLayer, newLayer, view, size) {
   const B = ownersOf(newLayer, view, w, h, s, ids);
   const oldNames = namesOf(oldLayer);
   const newNames = namesOf(newLayer);
-  const found = renamesOf(A, B, names, oldNames, newNames);
+  const alike = (from, to) => {
+    const x = wholeSize(oldLayer, from);
+    const y = wholeSize(newLayer, to);
+    return Math.min(x, y) > Math.max(x, y) * 0.55;
+  };
+  const found = renamesOf(A, B, names, oldNames, newNames, alike);
   const changes = changesOf(found, A.length, names, oldNames, newNames);
 
   function play({ pane, oldCanvas, newCanvas, oldAt, newAt, ms, dark, onEnd }) {

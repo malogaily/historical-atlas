@@ -13245,6 +13245,33 @@
    ]
   },
   {
+   "id": "uar",
+   "match": [
+    "United Arab Republic"
+   ],
+   "partial": true,
+   "rulers": [
+    {
+     "start": 1958,
+     "end": 1961,
+     "wiki": "Gamal Abdel Nasser",
+     "name": {
+      "ar": "جمال عبد الناصر",
+      "en": "Gamal Abdel Nasser",
+      "fr": "Gamal Abdel Nasser",
+      "tr": "Cemal Abdünnâsır",
+      "fa": "جمال عبدالناصر",
+      "ur": "جمال عبد الناصر",
+      "es": "Gamal Abdel Nasser",
+      "de": "Gamal Abdel Nasser",
+      "id": "Gamal Abdul Nasir",
+      "ru": "Гамаль Абдель Насер"
+     },
+     "qid": "Q39524"
+    }
+   ]
+  },
+  {
    "id": "egypt",
    "match": [
     "Egypt"
