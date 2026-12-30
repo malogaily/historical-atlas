@@ -7,6 +7,8 @@ War, July 1914:
 
 - British and Italian Somaliland were the wrong way round, and Jubaland was British until 1925.
 - Georgia, Armenia, Azerbaijan and northern Sakhalin were part of the Russian Empire.
+- Kars, Ardahan, Artvin and Igdir had been Russian since 1878. Eastern Thrace, with Edirne and the European
+  side of Istanbul, was Ottoman again since 1913; the dataset gave it to Bulgaria.
 - The Manchu (Qing) dynasty had fallen in 1912: China was a republic and still ruled Xinjiang.
 - Chad belonged to French Equatorial Africa. Darfur governed itself until 1916.
 - Crete and the Aegean islands were Greek, the Dodecanese was held by Italy.
@@ -14,8 +16,8 @@ War, July 1914:
   North Borneo, not Malaya; "British Protectorate" was Oman, the Trucial Coast and Aden's hinterland.
 - Colonies carry the names they had then and the power that ruled them, shown on the card as "part of".
 
-Most lines come from the dataset's own 1920 map. Drawn here by hand, roughly: the New Guinea and
-Borneo lines, and Darfur (from build_africa_maps.py). The untouched map is kept in
+Most lines come from the dataset's own 1920 map. Drawn here by hand, roughly: the 1878 line west of
+Kars, the New Guinea and Borneo lines, and Darfur (from build_africa_maps.py). The untouched map is kept in
 tools/mid_maps_sources/; running this again rebuilds the same file. Run build_africa_maps.py first:
 Zanzibar's islands are taken from its 1900 map.
 """
@@ -76,6 +78,10 @@ RULED = {
 GERMAN_NEW_GUINEA = Polygon([(140, -5), (141, -5), (144, -6), (147, -8), (148.6, -8), (149.5, -7.2), (157, -7.2), (157, 0), (140, 0)])
 NORTH_BORNEO = Polygon([(115.3, 8), (115.4, 4.95), (115.65, 4.3), (115.6, 3.8), (120, 3.8), (120, 8)])
 BORNEO = box(109, 0, 120, 8)
+# the Russian side of the 1878 border, from the Black Sea west of Batumi to Great Ararat
+KARS = Polygon([(41.42, 41.55), (41.4, 41.36), (41.62, 41.2), (41.55, 40.98), (41.85, 40.85), (41.75, 40.62), (42.02, 40.45),
+                (42.3, 40.3), (42.38, 40.12), (42.62, 39.98), (43.1, 39.88), (43.6, 39.93), (43.95, 39.75), (44.3, 39.7),
+                (45.2, 39.4), (45.2, 42), (41.42, 42)])
 DODECANESE = Polygon([(26.2, 37.45), (27.6, 37.45), (28.6, 36.6), (28.6, 35.7), (27.9, 35.7), (26.9, 35.2), (26.2, 36.3)])
 
 
@@ -109,7 +115,7 @@ def nameless(m):
     return out
 
 
-def fix_1914(src, m1900, m1920):
+def fix_1914(src, m1900, m1920, m1945):
     m, h = Map(src), m1920.geom
 
     # Africa
@@ -130,6 +136,8 @@ def fix_1914(src, m1900, m1920):
 
     # Russia and China
     m.merge(RU, [RU, 'Georgia', 'Armenia', 'Azerbaijan', 'Sakhalin (RU)'])
+    move(m, KARS, 'Ottoman Empire', RU)
+    move(m, m1945.geom('Turkey').buffer(0.05).intersection(box(26, 39.9, 29.5, 42.3)), 'Bulgaria', 'Ottoman Empire')
     china = m.geom('Manchu Empire', 'Xinjiang')
     m.drop('Manchu Empire', 'Xinjiang')
     add(m, 'Republic of China', china, None, 'Republic of China (1912–1949)')
@@ -200,7 +208,8 @@ def main():
     keep = ORIG / 'world_1914.geojson'
     if not keep.exists():
         keep.write_bytes((BORDERS / 'world_1914.geojson').read_bytes())
-    m = fix_1914(load(keep), Map(load(BORDERS / 'world_1900.geojson')), Map(load(ORIG / 'world_1920.geojson')))
+    m = fix_1914(load(keep), Map(load(BORDERS / 'world_1900.geojson')), Map(load(ORIG / 'world_1920.geojson')),
+                 Map(load(BORDERS / 'world_1945.geojson')))
     (BORDERS / 'world_1914.geojson').write_text(json.dumps(m.gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='')
     print(1914, len(m.feats), 'areas')
 
