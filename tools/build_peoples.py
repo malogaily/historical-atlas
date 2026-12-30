@@ -31,6 +31,8 @@ STATES = {"Korea, Democratic People's Republic of", 'Maya chiefdoms and states',
 # Peoples of Europe, Asia, Africa and the Pacific whose names hold no telling word. Dynasties
 # (Cholas, Pallavas) and peoples the maps show as a kingdom (Franks, Vandals, Khazars) are left out.
 PEOPLES = {x.strip() for x in """
+Banda | Baoulé | Bemba | Chewa | Chokwe | Ewe | Fang | Gbaya | Herero | Kru | Maasai | Makua | Mangbetu | Mongo | Nama |
+Nganguela | Ngoni | Ovambo | Shona | Somali clans | Tiv | Toubou | Turkana | Yao |
 Afanasevo | Ainu | Ainus | Alamans | Alans | Andronovo | Anglo-Saxons | Arabs | Arameans | Austronesians |
 Azandes | Balts | Banas | Bantu | Bashkirs | Basques | Beaker | Bedouins | Bega | Berbers | Blemmyes | Boii |
 Boihaenum | Bulgars | Burmese | Caucasian Alans | Celtiberians | Celts | Chuds | Chukchi | Cimerians | Curonians |

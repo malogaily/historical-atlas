@@ -32,6 +32,11 @@ layers on and an invitation to a guided tour.
   in 1960 the West Bank is Jordan's and Gaza under Egyptian administration (the dataset had both in
   Israel); from 1994 they are Palestine, inside the 1967 lines; East Timor is separate from 2000 and
   Kosovo from 2010. Zaire and Burma show as the Democratic Republic of the Congo and Myanmar.
+- **Africa in 1880 and 1900:** `tools/build_africa_maps.py` fills in what the dataset leaves mostly blank.
+  1880 gains the larger states, confederations and peoples between the ones it has, in rough outlines drawn
+  by hand; where nothing is recorded the map stays grey. 1900 is put together again from the 1914 and 1920
+  maps as it stood at the start of that year: colonies as the powers had agreed them, with the states that
+  still governed themselves (Sokoto, Wadai, Darfur, the Mauritanian emirates...) cut out of them.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
   `tools/build_mid_maps.py` adds maps for 1950, 1956, 1967, 1976, 1983 and 1992, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Germanys and two Koreas (1950), North
@@ -427,6 +432,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_tiles.py` | Makes the three base maps (`assets/tiles/`) from Natural Earth's public-domain pictures |
 | `tools/build_relief.py` | Makes the globe's relief pictures from Natural Earth's gray shaded relief |
 | `tools/build_here.py` | Writes `data/here/`: which state held each spot on every border map |
+| `tools/build_africa_maps.py` | Fills in Africa on the 1880 and 1900 maps (needs Natural Earth's ne_50m_admin_0_countries.geojson) |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
 | `tools/build_occupied.py` | Adds the occupied territories to `data/places.json` as regions |
 | `tools/build_names.py`, `tools/build_item_names.py` | Fetch state, person, event, city and ruler names in other languages from Wikipedia |
