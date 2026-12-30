@@ -1836,7 +1836,7 @@ function setMedia(src, alt, caption = '') {
   $('infoMedia').replaceChildren(...parts);
 }
 
-const localDigits = (s) => s.replace(/\d+/g, (d) => num(Number(d)));
+const localDigits = (s) => s.replace(/\d/g, (d) => num(Number(d))); // one by one: "28,000" keeps its zeros
 
 function trim(s, n) {
   if (!s || s.length <= n) return s || '';
@@ -2133,7 +2133,7 @@ function stepSnapshot(delta) {
 // Tours are fetched the first time someone opens one (or an address names one).
 let toursLoad = null;
 function loadTours() {
-  toursLoad ??= fetch('data/tours.json').then((r) => r.json()).then((d) => { state.tours = d.tours || []; })
+  toursLoad ??= fetch('data/tours.json').then((r) => r.json()).then((d) => { state.tours = (d.tours || []).sort((x, y) => x.steps[0].year - y.steps[0].year); })
     .catch(() => { toursLoad = null; });
   return toursLoad;
 }

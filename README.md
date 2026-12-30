@@ -6,7 +6,7 @@ events of each era. The timeline shows Gregorian and Hijri years. The interface 
 English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
 in the browser's language, or in Arabic if it is none of these.
 
-It has 1050 people and events (666 people, 384 events, up to 2025; 133 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
+It has 1487 people and events (1032 people, 455 events, up to 2025; 202 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
 events and states in any period (press `/` to jump to it), a map key, and side-panel filters whose
 “More layers” button shows or hides each kind of entry and layer. A first visit starts with fewer
@@ -188,14 +188,14 @@ layers on and an invitation to a guided tour.
   beside the current one, for example 1200 against 1279. Drag the divider, or use the arrow keys
   on it. The current year stays on the side where reading starts: left in English, right in
   Arabic. The address keeps it: `#y=1200&l=en&cmp=1279`.
-- **Guided tours:** the flag button opens short narrated tours. They are *The rise of Islam,
-  610–750* (8 stops), *The Crusades, 1095–1291* (7), *The Mongol Empire, 1206–1405* (6),
-  *Al-Andalus, 711–1492* (9), *The Ottoman Empire, 1299–1922* (10), *Ancient Egypt, 2670–30 BCE* (9)
-  *The Age of Exploration, 1405–1532* (9) and *The modern world, 1945–today* (11: the UN, partition of
-  India, Bandung, the Year of Africa, the Cuban missile crisis, the Moon landing, 1973, the Berlin Wall,
-  the end of the USSR, the Arab Spring and today's connected world), *The Silk Road, 138 BCE – 1500* (8),
-  *Kingdoms of Africa, 300 BCE – 1896* (8), *The two world wars, 1914–1945* (8) and
-  *The Pacific, 1500 BCE – 1992* (10) and *Women who shaped history, 2285 BCE – 2014* (10).
+- **Guided tours:** the flag button opens short narrated tours, listed from the earliest start to the
+  latest: *Ancient Egypt, 2670–30 BCE* (9 stops), *Women who shaped history, 2285 BCE – 2014* (10),
+  *The Pacific, 1500 BCE – 1992* (10), *Kingdoms of Africa, 300 BCE – 1896* (8), *The Silk Road,
+  138 BCE – 1500* (8), *The rise of Islam, 610–750* (8), *Al-Andalus, 711–1492* (9), *The Crusades,
+  1095–1291* (7), *The Mongol Empire, 1206–1405* (6), *The Ottoman Empire, 1299–1922* (10), *The Age of
+  Exploration, 1405–1532* (9), *The two world wars, 1914–1945* (8) and *The modern world, 1945–today*
+  (11: the UN, partition of India, Bandung, the Year of Africa, the Cuban missile crisis, the Moon
+  landing, 1973, the Berlin Wall, the end of the USSR, the Arab Spring and today's connected world).
   The map and the globe draw the tour's path: dashed arcs from stop to stop and a numbered badge
   at each, the current one filled; click a badge to go to that stop.
   Each stop sets the year and the view and opens the matching card. Some stops show two maps
@@ -469,7 +469,7 @@ python tools/build_peoples.py
 
 ### Adding a tour
 
-Add a tour to `data/tours.json`. Each stop has a `year`, a map `center` (`[lat, lng]`) and
+Add a tour to `data/tours.json`. The list sorts itself by each tour's first stop. Each stop has a `year`, a map `center` (`[lat, lng]`) and
 `zoom`, a `title` and `text` in each language, and optionally one of `item` (a person or event
 id), `polity` (a state name as on that year's map), `city` or `route` (ids from
 `data/places.json`), `region` or `journey` (from `data/journeys.json`), whose card opens. It can also have `compare`: a border-map year to show
@@ -538,7 +538,7 @@ Names taken from Wikipedia are checked against the hand-curated Arabic list; Eng
 match the wrong article (the weather "Hail", NASA...) are listed in `tools/names_skip.json` and stay in
 English. A file `data/names/it.overrides.json` can correct any name by hand.
 
-All 1050 descriptions are written in all ten languages. State names are translated wherever
+All 1161 descriptions are written in all ten languages. State names are translated wherever
 Wikipedia or the overrides have them. About 1,600 names stay in English in every language:
 these are mostly Native American nations on the 1492–1815 maps, which are proper names.
 
