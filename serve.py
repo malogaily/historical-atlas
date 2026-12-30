@@ -1,4 +1,4 @@
-"""Local development server for the Historical Atlas.
+"""Local development server for Atlas through Time.
 
 Usage:  python serve.py [port]      (default port 8080)
 Then open http://127.0.0.1:8080
@@ -28,5 +28,5 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", port), NoCacheHandler) as httpd:
-        print(f"Historical Atlas running at http://127.0.0.1:{port}")
+        print(f"Atlas through Time running at http://127.0.0.1:{port}")
         httpd.serve_forever()

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Historical Atlas</title>
+  <title>Atlas through Time</title>
   <meta name="description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
@@ -11,18 +11,18 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="canonical" href="https://malogaily.github.io/historical-atlas/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Historical Atlas">
-  <meta property="og:title" content="Historical Atlas: the world through the ages">
+  <meta property="og:site_name" content="Atlas through Time">
+  <meta property="og:title" content="Atlas through Time: the world through the ages">
   <meta property="og:description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <meta property="og:url" content="https://malogaily.github.io/historical-atlas/">
   <meta property="og:image" content="https://malogaily.github.io/historical-atlas/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Historical Atlas: a globe showing the world's states in 1250 CE">
+  <meta property="og:image:alt" content="Atlas through Time: a globe showing the world's states in 1250 CE">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Historical Atlas: the world through the ages">
+  <meta name="twitter:title" content="Atlas through Time: the world through the ages">
   <meta name="twitter:description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <meta name="twitter:image" content="https://malogaily.github.io/historical-atlas/assets/og.jpg">
   <meta name="theme-color" content="#1d1711">
@@ -35,7 +35,7 @@
   <script>try{var t=localStorage.getItem('atlas.theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
   <!-- Start the files the first map needs at once, rather than one after another from the scripts:
        js/i18n.js takeEarly() hands each response to the code that asks for it. -->
-  <script>(function(){var E=window.__early={},g=function(u){E[u]=fetch(u)};try{var h=new URLSearchParams(location.hash.slice(1)),l=h.get('l')||localStorage.getItem('atlas.lang')||(navigator.languages||[navigator.language]).map(function(x){return String(x).toLowerCase().split('-')[0].replace(/^in$/,'id')}).find(function(x){return /^(ar|en|fr|tr|fa|ur|es|de|id|ru)$/.test(x)})||'en',y=parseInt(h.get('y'),10);if(!/^[a-z]{2,3}$/.test(l))l='en';document.documentElement.lang=l;document.documentElement.dir=/^(ar|fa|ur)$/.test(l)?'rtl':'ltr';if(isNaN(y))y=1500;['locales/index.json','locales/en.json','data/items.json','data/corrections.json'].forEach(g);if(l!=='en'){g('locales/'+l+'.json');g('data/names/'+l+'.json')}E['data/snapshots.json']=fetch('data/snapshots.json').then(function(r){r.clone().json().then(function(d){var s=null;d.snapshots.forEach(function(x){if(x.year<=y)s=x});if(s&&!h.get('z'))g(d.localUrl+'lo/'+s.file)}).catch(function(){});return r})}catch(e){}})();</script>
+  <script>(function(){var E=window.__early={},g=function(u){E[u]=fetch(u)};try{var h=new URLSearchParams(location.hash.slice(1)),l=h.get('l')||localStorage.getItem('atlas.lang')||'en',y=parseInt(h.get('y'),10);if(!/^[a-z]{2,3}$/.test(l))l='en';document.documentElement.lang=l;document.documentElement.dir=/^(ar|fa|ur)$/.test(l)?'rtl':'ltr';if(isNaN(y))y=1500;['locales/index.json','locales/en.json','data/items.json','data/corrections.json'].forEach(g);if(l!=='en'){g('locales/'+l+'.json');g('data/names/'+l+'.json')}E['data/snapshots.json']=fetch('data/snapshots.json').then(function(r){r.clone().json().then(function(d){var s=null;d.snapshots.forEach(function(x){if(x.year<=y)s=x});if(s&&!h.get('z'))g(d.localUrl+'lo/'+s.file)}).catch(function(){});return r})}catch(e){}})();</script>
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="modulepreload" href="js/app.js">
   <link rel="modulepreload" href="js/i18n.js">
@@ -64,7 +64,7 @@
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 16h26M16 3c-4.5 4-6.5 8.5-6.5 13s2 9 6.5 13M16 3c4.5 4 6.5 8.5 6.5 13s-2 9-6.5 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
       <div>
-        <h1 data-i18n="app.title">Historical Atlas</h1>
+        <h1 data-i18n="app.title">Atlas through Time</h1>
         <p class="tagline" data-i18n="app.tagline">The world through the ages</p>
       </div>
     </div>
@@ -423,8 +423,9 @@
         <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener" data-i18n="about.wikipedia"></a> <bdi>(CC BY-SA 4.0)</bdi>: <span data-i18n="about.srcWiki"></span></li>
         <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> <bdi>(BSD-2-Clause)</bdi>: <span data-i18n="about.srcLeaflet"></span></li>
         <li><a href="https://github.com/aliftype/amiri" target="_blank" rel="noopener">Amiri</a>, <a href="https://github.com/IBM/plex" target="_blank" rel="noopener">IBM Plex Sans Arabic</a> <bdi>(SIL OFL 1.1)</bdi>: <span data-i18n="about.srcFonts"></span></li>
+        <li><a href="https://github.com/malogaily/historical-atlas/blob/main/LICENSES.md" target="_blank" rel="noopener" data-i18n="app.title"></a> <bdi>(GPL-3.0, CC BY-SA 4.0)</bdi>: <span data-i18n="about.srcOwn"></span></li>
       </ul>
-      <p><a href="privacy.html" data-i18n="about.privacy">Privacy</a></p>
+      <p><a href="privacy.html" data-i18n="about.privacy">Privacy</a> · <bdi>© 2027 Atlas through Time</bdi></p>
     </div>
   </dialog>
   <dialog class="about family-tree" id="familyTree" aria-labelledby="ftTitle">

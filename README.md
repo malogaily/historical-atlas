@@ -1,11 +1,11 @@
-# Historical Atlas · الأطلس التاريخي
+# Atlas through Time · أطلس عبر الزمن
 
 An interactive world map through time. Drag the timeline and the borders of
 civilizations, kingdoms and countries change, along with the major people and
 events of each era. The timeline shows Gregorian years, and
 one other calendar if you add it. The interface is in Arabic (RTL),
 English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
-in the browser's language, or in English if it is none of these.
+in English, whatever the browser's language; the choice made in the header is remembered.
 
 It has 1487 people and events (1032 people, 455 events, up to 2025; 202 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
@@ -323,7 +323,7 @@ site doesn't depend on any CDN.
   Border maps fade into each other.
 - **Calendars:** the calendar button beside the year box adds one calendar to the Gregorian one, on the
   timeline, the header, the cards, the lists and search: Hijri, Persian (Solar Hijri), Hebrew, Buddhist
-  (Thai), Indian (Saka), Ethiopian or Coptic. Arabic and Urdu start with Hijri, Persian with Solar Hijri.
+  (Thai), Indian (Saka), Ethiopian or Coptic. Every language starts with Gregorian only.
   The year box's calendar menu says which comes first. A calendar other than Hijri is left out of dates
   before its first year. They are listed in `CALENDARS` in `js/calendar.js`.
 - **App:** the atlas can be installed on phones and computers, and works offline
@@ -411,6 +411,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `data/polities.json` | Generated index of every state name and the maps it appears on (for search) |
 | `data/names/*.json` | State names per language: Arabic curated by hand, the others from Wikipedia plus hand-translated `*.overrides.json` |
 | `locales/*.json` | Interface strings per language |
+| `LICENSE`, `LICENSES.md` | The GPL-3.0 text, and which licence covers which part |
 | `vendor/` | Leaflet 1.9.4 and the Amiri and IBM Plex Sans Arabic fonts (OFL), copied locally |
 | `tools/build_polity_index.py` | Rebuilds `data/polities.json` |
 | `tools/build_peoples.py` | Writes `data/peoples.json`: the names on the border maps that are peoples and cultures, which the map writes more lightly than states |
@@ -549,6 +550,12 @@ Wikipedia or the overrides have them. About 1,600 names stay in English in every
 these are mostly Native American nations on the 1492–1815 maps, which are proper names.
 
 Wikipedia summaries and images switch language automatically.
+
+## Licence
+
+© 2027 Atlas through Time. The code is under [GPL-3.0](LICENSE), and the texts and data written for the atlas are under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The border maps, base maps, fonts and
+other parts made by others keep their own licences: [LICENSES.md](LICENSES.md) lists which is which.
 
 ## Putting it online
 

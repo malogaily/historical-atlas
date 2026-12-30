@@ -89,10 +89,9 @@ function fmtHijriSpan(a, b) {
 // ------------------------------------------------------------------ calendars
 
 // Gregorian years are always shown. One other calendar (CALENDARS in js/calendar.js) can be
-// added with the calendar button beside the year box; until someone chooses, Arabic and Urdu start with
-// Hijri and Persian with Solar Hijri, and so does whoever had already put Hijri years first. Another
-// calendar needs a line in CALENDARS and its name and era in the locales (cal.<id>, era.<id>).
-const LANG_CALS = { ar: ['hijri'], ur: ['hijri'], fa: ['persian'] };
+// added with the calendar button beside the year box; until someone chooses, there is none, in any
+// language (except for whoever had already put Hijri years first). Another calendar needs a line in
+// CALENDARS and its name and era in the locales (cal.<id>, era.<id>).
 const WIDE = '  ·  ';
 /** A date in the calendars shown, the leading one first. `alt` is inCals' or fmtDay's object. */
 function calText(g, alt, sep = ' · ') {
@@ -108,7 +107,7 @@ function applyCalendars() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('atlas.cals')); } catch { /* not a list */ }
   const first = localStorage.getItem('atlas.cal');
-  const want = Array.isArray(saved) ? saved : first === 'hijri' ? ['hijri'] : LANG_CALS[lang()] || [];
+  const want = Array.isArray(saved) ? saved : first === 'hijri' ? ['hijri'] : [];
   state.cals = Object.keys(CALENDARS).filter((id) => want.includes(id)).slice(0, 1);
   state.primaryCal = state.cals.includes(first) ? first : 'greg';
   document.body.classList.toggle('one-cal', !state.cals.length);
