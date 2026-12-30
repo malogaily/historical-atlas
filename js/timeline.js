@@ -206,7 +206,7 @@ export class Timeline {
   renderRuler(el, ticks) {
     const width = this.track.clientWidth || 800;
     // room for the longest label ("1500 éthiopien")
-    const minGap = Math.max(74, ...ticks.map((x) => `${x.label} ${x.era}`.length * 7 + 10));
+    const minGap = Math.max(84, ...ticks.map((x) => `${x.label} ${x.era}`.length * 8 + 10));
     const placed = [];
     ticks.slice().sort((a, b) => a.pr - b.pr).forEach((tk) => {
       const x = tk.p * width;

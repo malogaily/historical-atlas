@@ -12,6 +12,7 @@ from them are cut to fit the coarser borders of each map, so neighbours stay sea
               (the Occupied Palestinian Territory: UN Security Council 242, 2334; ICJ 2004, 2024).
   2000-2011   East Timor, left inside Indonesia by the dataset (UN administration 1999, independent 2002).
   2010-2011   Kosovo (declared independence 2008; ICJ advisory opinion 2010).
+  1967-2011   Switzerland, whose name the dataset leaves empty.
   2011        new map, copied from 2010 with South Sudan (independent 9 July 2011).
 
 It also writes tools/occupied_shapes.json, the occupied territories as rings for
@@ -131,6 +132,15 @@ def main(ne_path, disp_path):
         if any(did):
             path.write_text(json.dumps(gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             changed.append(year)
+
+    # Switzerland's name is empty in the dataset's maps from 1967 on
+    for path in [*BORDERS.glob('world_*.geojson'), *(BORDERS / 'lo').glob('world_*.geojson')]:
+        gj = json.loads(path.read_text(encoding='utf-8'))
+        swiss = [f for f in gj['features'] if f['properties'].get('NAME') == '']
+        for f in swiss:
+            f['properties'].update(dict.fromkeys(('NAME', 'ABBREVN', 'SUBJECTO', 'PARTOF'), 'Switzerland'))
+        if swiss:
+            path.write_text(json.dumps(gj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     snaps_path = ROOT / 'data' / 'snapshots.json'
     snaps = json.loads(snaps_path.read_text(encoding='utf-8'))

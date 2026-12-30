@@ -22,7 +22,7 @@ const $ = (id) => document.getElementById(id);
 
 const state = {
   year: 1500,
-  filters: { person: true, event: true, labels: true, places: true, living: false, women: false },
+  filters: { person: true, event: true, labels: true, places: true, living: false, women: false, blank: true },
   places: { cities: [], routes: [], regions: [], journeys: [], battles: [], monuments: [], discoveries: [] }, // data/places.json, journeys.json, battles.json, monuments.json
   battleParties: {},
   journeyStop: null, // { journey, index }: the stop picked in a journey's card
@@ -711,7 +711,7 @@ function showPlaceKind(kind, place) {
 
 function renderItems() {
   // "Living people only" is offered in years it can match someone (or while it is on, to switch it off)
-  document.querySelector('.chip[data-filter="living"]').hidden = !state.filters.living
+  document.querySelector('.key-row[data-filter="living"]').hidden = !state.filters.living
     && !state.items.some((it) => it.alive && activeFrom(it) <= state.year);
   atlas.setPlaces(visiblePlaces(state.year));
   if (state.open?.kind === 'journey') markStops(state.open.place);
@@ -789,6 +789,7 @@ function showCard(focus) {
 function setPanel(open) {
   document.body.classList.toggle('panel-hidden', !open);
   $('panelToggle').setAttribute('aria-pressed', String(open));
+  try { localStorage.setItem('atlas.listOpen', open ? '1' : '0'); } catch { /* private mode */ }
   setTimeout(() => { atlas.map.invalidateSize(); globe?.draw(); }, 260);
 }
 
@@ -2375,7 +2376,7 @@ function endTour({ history: h = 'replace' } = {}) {
   atlas.toursBtn?.setAttribute('aria-pressed', 'false');
   // A comparison the tour opened goes with it.
   if (step?.compare != null && state.compare === step.compare) setCompare(null);
-  if (hadFocus) atlas.toursBtn?.focus({ preventScroll: true });
+  if (hadFocus) $(isPhone() ? 'dockTools' : 'menuBtn').focus({ preventScroll: true });
   if (h) commitHash(h);
 }
 
@@ -2814,7 +2815,7 @@ function endQuiz() {
   atlas.setQuizMark(null);
   atlas.select(null);
   atlas.quizBtn?.setAttribute('aria-pressed', 'false');
-  if (hadFocus) atlas.quizBtn?.focus({ preventScroll: true });
+  if (hadFocus) $(isPhone() ? 'dockTools' : 'menuBtn').focus({ preventScroll: true });
 }
 
 // The snapshots with states worth asking about (the oldest maps hold mostly cultures).
@@ -3518,49 +3519,64 @@ async function pickResult(r) {
   if (f) openPolity(f, { focus: true });
 }
 
-function renderLegend() {
-  const box = $('legendCats');
-  box.replaceChildren(...Object.entries(CAT_GLYPH).map(([cat, glyph]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'cat-chip';
-    b.dataset.cat = cat;
-    b.style.setProperty('--c', `var(--cat-${cat})`);
-    b.setAttribute('aria-pressed', String(state.cats.has(cat)));
-    b.innerHTML = '<span class="cg" aria-hidden="true"></span><span class="cl"></span>';
-    b.querySelector('.cg').textContent = glyph;
-    b.querySelector('.cl').textContent = t(`cat.${cat}`);
-    b.title = t('legend.toggle');
-    b.addEventListener('click', () => {
-      if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
-      b.setAttribute('aria-pressed', String(state.cats.has(cat)));
-      renderItems();
-      renderMarks();
-    });
-    return b;
-  }));
+/** A row of the map key: its symbol, its name, and whether it is shown; pressing it switches it. */
+function keyRow({ sym, name, on, only = false, press }) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'key-row';
+  b.innerHTML = '<span class="key-sym" aria-hidden="true"></span><span class="key-name"></span><span class="key-state" aria-hidden="true"></span>';
+  b.firstChild.innerHTML = sym;
+  b.children[1].textContent = name;
+  b.dataset.only = only ? '1' : '';
+  b.addEventListener('click', press);
+  setKey(b, on);
+  return b;
 }
 
-/** The map's other layers (battles, monuments, religions...), switched on and off in the side panel. */
-function renderLayerChips() {
-  $('layerChips').replaceChildren(...Object.entries(atlas.overlays).map(([key, layer]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.dataset.layer = key;
-    b.textContent = t(`overlay.${key}`, { year: num(2011) });
-    b.addEventListener('click', () => (atlas.map.hasLayer(layer) ? layer.remove() : layer.addTo(atlas.map)));
+function setKey(b, on) {
+  const only = b.dataset.only || ['women', 'living'].includes(b.dataset.filter);
+  b.classList.toggle('is-on', on);
+  b.setAttribute('aria-pressed', String(on));
+  b.lastElementChild.textContent = t(only ? (on ? 'key.on' : 'key.off') : (on ? 'key.shown' : 'key.hidden'));
+}
+
+function renderLegend() {
+  $('legendCats').replaceChildren(...Object.entries(CAT_GLYPH).map(([cat, glyph]) => {
+    const b = keyRow({
+      sym: `<span class="cg cat-${cat}">${glyph}</span>`, name: t(`cat.${cat}`), on: state.cats.has(cat),
+      press: () => {
+        if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
+        syncFilterButtons();
+        renderItems();
+        renderMarks();
+      },
+    });
+    b.dataset.cat = cat;
+    b.firstChild.firstChild.style.setProperty('--c', `var(--cat-${cat})`);
     return b;
   }));
-  syncLayerChips();
+  syncFilterButtons();
+}
+
+/** The map's other layers (battles, monuments, religions...), switched on and off in the menu. */
+function renderLayerChips() {
+  const sym = {
+    battles: 'pt-battle', monuments: 'pt-monument', discoveries: 'pt-discovery', literature: 'pt-lit',
+  };
+  $('layerChips').replaceChildren(...Object.entries(atlas.overlays).map(([key, layer]) => {
+    const b = keyRow({
+      sym: sym[key] ? `<span class="pt ${sym[key]}"><span class="pt-icon">${atlas.layerIcons[key]}</span></span>` : `<span class="${key === 'modern' ? 'lk-modern' : 'key-rel'}"></span>`,
+      name: t(`overlay.${key}`, { year: num(2011) }),
+      on: atlas.map.hasLayer(layer),
+      press: () => (atlas.map.hasLayer(layer) ? layer.remove() : layer.addTo(atlas.map)),
+    });
+    b.dataset.layer = key;
+    return b;
+  }));
 }
 
 function syncLayerChips() {
-  for (const b of $('layerChips').children) {
-    const on = atlas.map.hasLayer(atlas.overlays[b.dataset.layer]);
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-pressed', String(on));
-  }
+  for (const b of $('layerChips').children) setKey(b, atlas.map.hasLayer(atlas.overlays[b.dataset.layer]));
 }
 
 function setPlacesFilter(on) {
@@ -3570,11 +3586,11 @@ function setPlacesFilter(on) {
 }
 
 function syncFilterButtons() {
-  document.querySelectorAll('.chip[data-filter]').forEach((b) => {
-    b.classList.toggle('is-on', state.filters[b.dataset.filter]);
-    b.setAttribute('aria-pressed', String(state.filters[b.dataset.filter]));
-  });
-  document.querySelectorAll('.cat-chip').forEach((b) => b.setAttribute('aria-pressed', String(state.cats.has(b.dataset.cat))));
+  document.querySelectorAll('.key-row[data-filter]').forEach((b) => setKey(b, state.filters[b.dataset.filter]));
+  document.querySelectorAll('.key-row[data-cat]').forEach((b) => setKey(b, state.cats.has(b.dataset.cat)));
+  // the list says when part of it is switched off
+  const f = state.filters;
+  $('shownBtn').classList.toggle('is-filtered', !f.person || !f.event || f.women || f.living || state.cats.size < Object.keys(CAT_GLYPH).length);
 }
 
 let toastTimer = null;
@@ -3616,6 +3632,7 @@ function pictureInfo() {
   if (has('.region-state')) keys.push({ label: t('legend.region'), kind: 'dot', color: v('--region-state') });
   if (has('.region-occupied')) keys.push({ label: t('type.region.occupied'), kind: 'dot', color: v('--region-occupied') });
   if (has('.region-nsgt')) keys.push({ label: t('type.region.nsgt'), kind: 'dot', color: v('--region-nsgt') });
+  if (state.filters.blank && !atlas.relMode && atlas.polities.getLayers().some((l) => l.feature.properties.blank)) keys.push({ label: t('blank.name'), kind: 'dot', color: '#969a9f' });
   const badge = $('bordersBadge');
   const sub = [$('cySecondary').textContent, badge.hidden ? '' : badge.textContent].filter(Boolean).join(' · ');
   const credit = (document.querySelector('.leaflet-control-attribution')?.textContent || '').replace(/^\s*Leaflet\s*\|\s*/, '');
@@ -3725,61 +3742,119 @@ async function printPicture() {
 
 const isPhone = () => matchMedia('(max-width: 600px)').matches;
 
-/** The phone's tools sheet: every map tool with its name, then the night theme, the guide and the base map. */
-function openToolSheet() {
-  const dlg = $('toolSheet');
+// ---------- the menu: every tool by name, the map key as switches, the settings and the guide
+
+const iconOf = (id) => [...$(id).querySelectorAll('svg')].find((s) => !s.classList.contains('i-sun'))?.innerHTML || '';
+
+/** The parts of the menu that depend on the language or on what is on. The key is drawn by renderLegend. */
+function renderMenu() {
   const tile = ({ svg, title, pressed, on }) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span></span>`;
     b.lastChild.textContent = title;
     if (pressed != null) b.setAttribute('aria-pressed', String(pressed));
-    b.addEventListener('click', () => { dlg.close(); on(); });
+    b.addEventListener('click', () => { closeMenu(); on(); });
     return b;
   };
-  const own = (id, title) => ({
-    svg: [...$(id).querySelectorAll('svg')].find((s) => getComputedStyle(s).display !== 'none')?.innerHTML || '', title, on: () => $(id).click(),
-  });
+  const list = (tab) => () => { if (document.body.classList.contains('panel-hidden')) $('panelToggle').click(); setPanelTab(tab, { focus: true }); };
+  const tools = atlas.toolList.map((x) => ({
+    ...x,
+    // "What happened here? (click a spot on the map)": the hint comes when it is chosen
+    title: x.title.replace(/\s*[(（].*$/, ''),
+    // only a tool that stays on says so
+    pressed: ['compareBtn', 'globeBtn', 'hereBtn'].includes(x.key) ? atlas[x.key]?.getAttribute('aria-pressed') === 'true' : null,
+  }));
   $('toolGrid').replaceChildren(...[
-    ...atlas.toolList.map((x) => ({
-      ...x,
-      // "What happened here? (click a spot on the map)": the hint comes when it is chosen
-      title: x.title.replace(/\s*[(（].*$/, ''),
-      // only a tool that stays on says so
-      pressed: ['compareBtn', 'globeBtn', 'hereBtn'].includes(x.key) ? atlas[x.key]?.getAttribute('aria-pressed') === 'true' : null,
-    })),
-    { ...own('themeBtn', t('theme.night')), pressed: isDark() },
-    own('helpBtn', t('help.open')),
+    { svg: $('dockList').querySelector('svg').innerHTML, title: t('menu.list'), on: list('era') },
+    { svg: iconOf('jumpBtn'), title: t('day.tab'), on: list('day') },
+    { svg: '<path d="M12 4l2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5-4-3.8 5.5-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>', title: t('fav.tab'), on: list('fav') },
+    ...tools.filter((x) => x.key !== 'exportBtn'),
   ].map(tile));
   $('toolBases').replaceChildren(...Object.keys(atlas.bases).map((k) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = t(`base.${k}`);
     b.setAttribute('aria-pressed', String(atlas.baseKey === k));
-    b.addEventListener('click', () => { atlas.setBase(k); dlg.close(); });
+    b.addEventListener('click', () => {
+      atlas.setBase(k);
+      for (const x of $('toolBases').children) x.setAttribute('aria-pressed', String(x === b));
+    });
     return b;
   }));
-  dlg.showModal();
+  const sym = (inner) => `<svg viewBox="0 0 24 24">${inner}</svg>`;
+  const night = keyRow({ sym: sym(iconOf('themeBtn')), name: t('theme.night'), on: isDark(), only: true, press: () => { toggleTheme(); setKey(night, isDark()); } });
+  const thick = keyRow({
+    sym: sym('<path d="M4 17l5-8 5 4 6-8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>'),
+    name: t('menu.thick'), on: Boolean(atlas.thick), only: true,
+    press: () => { setThick(!atlas.thick); setKey(thick, atlas.thick); },
+  });
+  $('menuSettings').replaceChildren(night, thick);
+  const link = (title, on) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = title;
+    b.addEventListener('click', () => { closeMenu(); on(); });
+    return b;
+  };
+  $('menuLinks').replaceChildren(...[
+    link(t('export.open'), () => setExportMenu(true)),
+    link(t('help.open'), () => $('helpBtn').click()),
+    link(t('about.open'), () => $('aboutBtn').click()),
+    link(t('report.open'), () => $('infoReport').click()),
+    !$('installBtn').hidden && link(t('app.install'), () => $('installBtn').click()),
+  ].filter(Boolean));
 }
 
-function bindDock() {
-  const dlg = $('toolSheet');
-  $('dockTools').addEventListener('click', openToolSheet);
-  $('dockList').addEventListener('click', () => $('panelToggle').click());
-  $('toolSheetClose').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+function setThick(on) {
+  atlas.setThick(on);
+  try { localStorage.setItem('atlas.thick', on ? '1' : '0'); } catch { /* private mode */ }
+  globe?.restyle();
+}
+
+function openMenu({ at = null } = {}) {
+  const dlg = $('menu');
+  renderMenu();
+  if (!dlg.open) {
+    // beside the map on a computer, so its switches can be seen working; over it on a phone
+    if (isPhone()) dlg.showModal(); else dlg.show();
+  }
+  $('menuBtn').setAttribute('aria-expanded', 'true');
+  dlg.scrollTop = 0;
+  if (at) { at.focus({ preventScroll: true }); at.scrollIntoView({ block: 'start' }); } else $('menuClose').focus({ preventScroll: true });
+}
+
+function closeMenu() {
+  if ($('menu').open) $('menu').close();
+}
+
+function bindMenu() {
+  const dlg = $('menu');
+  $('menuBtn').addEventListener('click', () => (dlg.open ? closeMenu() : openMenu()));
+  $('dockTools').addEventListener('click', () => openMenu());
+  $('dockList').addEventListener('click', () => { closeMenu(); $('panelToggle').click(); });
+  $('shownBtn').addEventListener('click', () => openMenu({ at: $('menuKey') }));
+  $('menuClose').addEventListener('click', closeMenu);
+  $('panelClose').addEventListener('click', () => { setPanel(false); $('dockList').focus({ preventScroll: true }); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg && isPhone()) closeMenu(); });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); } });
+  dlg.addEventListener('close', () => {
+    $('menuBtn').setAttribute('aria-expanded', 'false');
+    $(isPhone() ? 'dockTools' : 'menuBtn').focus({ preventScroll: true });
+  });
+  atlas.setThick(localStorage.getItem('atlas.thick') === '1');
 }
 
 function setExportMenu(open) {
   const menu = $('exportMenu');
-  const btn = isPhone() ? $('dockTools') : atlas.exportBtn;
+  const btn = $(isPhone() ? 'dockTools' : 'menuBtn');
   if (open) {
     const b = btn.getBoundingClientRect();
     menu.hidden = false;
     const m = menu.getBoundingClientRect();
     const rtl = dir() === 'rtl';
-    menu.style.top = `${Math.max(8, Math.min(b.top + b.height / 2 - m.height / 2, innerHeight - m.height - 8))}px`;
-    menu.style.left = `${rtl ? b.right + 8 : b.left - m.width - 8}px`;
+    menu.style.top = `${b.bottom + 14}px`;
+    menu.style.left = `${rtl ? b.right - m.width : b.left}px`;
     if (isPhone()) { // above its button, not beside it
       menu.style.top = `${Math.max(8, b.top - m.height - 8)}px`;
       menu.style.left = `${rtl ? b.left : b.right - m.width}px`;
@@ -3789,11 +3864,10 @@ function setExportMenu(open) {
     if (menu.contains(document.activeElement)) btn?.focus();
     menu.hidden = true;
   }
-  btn?.setAttribute('aria-expanded', String(open));
 }
 
 function initExport() {
-  bindDock();
+  bindMenu();
   const menu = $('exportMenu');
   $('exportSave').addEventListener('click', () => { setExportMenu(false); savePicture(); });
   $('exportPrint').addEventListener('click', () => { setExportMenu(false); printPicture(); });
@@ -4231,22 +4305,16 @@ function bindControls() {
   cardSheet = makeSheet($('infoCard'), { steps: ['peek', 'half', 'full'], start: 'half', onClose: () => closeCard() });
   const panelSheet = makeSheet($('sidePanel'), { steps: ['half', 'full'], onClose: () => setPanel(false) });
   $('panelToggle').addEventListener('click', () => { panelSheet.reset(); $('sidePanel').scrollTop = 0; });
-  document.querySelectorAll('.chip[data-filter]').forEach((b) => {
+  document.querySelectorAll('.key-row[data-filter]').forEach((b) => {
     b.addEventListener('click', () => {
       const k = b.dataset.filter;
       state.filters[k] = !state.filters[k];
-      b.classList.toggle('is-on', state.filters[k]);
-      b.setAttribute('aria-pressed', String(state.filters[k]));
+      syncFilterButtons();
       if (k === 'labels') atlas.setLabelsVisible(state.filters[k]);
+      else if (k === 'blank') { atlas.setBlanks(state.filters[k]); state.open?.retitle?.(); if (globe) { globe.texDirty = true; if (globe.on) globe.draw(); } }
       else { renderItems(); renderMarks(); }
       if (k === 'places' && !state.filters.places && state.open?.place) closeCard();
     });
-  });
-  $('moreLayersBtn').addEventListener('click', () => {
-    const open = $('moreLayers').hidden;
-    $('moreLayers').hidden = !open;
-    $('moreLayersBtn').setAttribute('aria-expanded', String(open));
-    if (open) $('moreLayers').scrollIntoView({ block: 'nearest' });
   });
   // Keyboard shortcuts (the list is in the ? dialog). Letters go by the key's place (e.code), so
   // they work with an Arabic, Persian or Russian layout too.
@@ -4308,6 +4376,7 @@ onLangChange(() => {
   if (state.compare != null) fillCompareSelect();
   renderTour();
   renderLegend();
+  if ($('menu').open) renderMenu();
   search?.refresh();
   renderYear();
   timeline?.render();
@@ -4430,6 +4499,7 @@ async function boot() {
     nameOf,
     isPeople,
     onPolityClick: (f, at) => (state.herePick ? openHere(at) : openPolity(f, { focus: true })),
+    onBlankClick: (at) => { if (state.herePick || !(state.tour || state.quiz)) openHere(at); },
     onItemClick: (it) => { openItem(it, { focus: true }); atlas.reveal([it.lat, it.lng]); },
     onPlaceClick: (p, kind, at) => {
       const ev = (kind === 'battle' || kind === 'discovery') && p.event && state.items.find((it) => it.id === p.event);
@@ -4448,7 +4518,7 @@ async function boot() {
     onZoom: () => updateBorders(),
     covers: () => [
       document.body.classList.contains('touring') ? $('tour') : document.body.classList.contains('quizzing') ? $('quiz') : $('sidePanel'),
-      $('infoCard'),
+      $('infoCard'), $('menu'),
     ],
   });
   renderLayerChips();
@@ -4507,11 +4577,10 @@ async function boot() {
   renderLegend();
 
   bindControls();
-  // Phones and tablets start with the list closed, so the map has the room.
-  if (matchMedia('(max-width: 900px)').matches) {
-    document.body.classList.add('panel-hidden');
-    $('panelToggle').setAttribute('aria-pressed', 'false');
-  }
+  // The atlas opens with the map alone; on a computer the list stays open for whoever left it so.
+  const listOpen = !matchMedia('(max-width: 900px)').matches && localStorage.getItem('atlas.listOpen') === '1';
+  document.body.classList.toggle('panel-hidden', !listOpen);
+  $('panelToggle').setAttribute('aria-pressed', String(listOpen));
   fillSelects();
   timeline.render();
   timeline.setYear(fromHash.year ?? state.year, 'api');
@@ -4612,7 +4681,11 @@ function reportRepo() {
 }
 
 function reportSubject() {
-  const what = $('infoTitle').textContent.trim();
+  if ($('infoCard').hidden) { // from the menu: about the map itself
+    return { kind: t('app.title'), what: state.borderYear == null ? t('map.noData') : t('map.bordersAsOf', { year: fmtGreg(state.borderYear) }), year: calText(fmtGreg(state.year), inCals(state.year)), link: location.href };
+  }
+  const at = state.open?.kind === 'here' ? ` (${$('infoDates').textContent.trim()})` : '';
+  const what = $('infoTitle').textContent.trim() + at;
   return { kind: $('infoKicker').textContent.trim(), what, year: calText(fmtGreg(state.year), inCals(state.year)), link: location.href };
 }
 
@@ -4655,6 +4728,7 @@ function bindReport() {
     dlg.showModal();
     $('reportText').focus();
   });
+  $('hereBlankBtn').addEventListener('click', () => $('infoReport').click());
   $('reportClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => $('infoReport').focus({ preventScroll: true }));
@@ -4783,7 +4857,10 @@ async function openHere(at, { history: h = 'push', focus = true, km = null } = {
   $('infoKicker').textContent = t('here.kicker');
   const title = () => {
     const f = atlas.featureAt(spot);
-    $('infoTitle').textContent = f ? nameOf(f.properties.NAME) : t('here.title');
+    const blank = !f && atlas.blankAt(spot);
+    $('infoTitle').textContent = f ? nameOf(f.properties.NAME) : t(blank ? 'blank.name' : 'here.title');
+    $('hereBlank').hidden = !blank;
+    if (blank) $('hereBlankText').textContent = t('blank.note', { year: fmtGreg(state.borderYear) });
   };
   title();
   state.open.retitle = title; // the year's map changes: the state there now
@@ -4953,15 +5030,16 @@ function globeColors() {
       tour: v('--tour', '#9b1d64'),
     };
   }
-  return { ...globeCss, relFill: globeRelFill(dark), relAlpha: dark ? 0.6 : 0.68,
+  return { ...globeCss, lineW: atlas?.thick ? 2.4 : 1.2, relFill: globeRelFill(dark), relAlpha: dark ? 0.6 : 0.68,
+    blank: state.filters.blank && !atlas?.relMode ? (dark ? '#565a60' : '#adb0b3') : null,
     // the sky behind the globe, as in the page (style.css .globe), for saved pictures
     sky: dark ? ['#121a28', '#080b12', '#040508'] : ['#4a5a6e', '#2b3546', '#1b2230'], ...(dark ? {
     // as the flat map at night: deep fills, light borders in each state's own hue, a dark sea
-    sea: '#122635', land: '#2c2820', line: 'rgba(255,255,255,.3)', stroke: (h) => `hsl(${h} 55% 74% / .7)`,
+    sea: '#122635', land: '#2c2820', line: 'rgba(255,255,255,.3)', stroke: (h) => (atlas?.thick ? '#fff3d6' : `hsl(${h} 45% 82% / .85)`),
     fill: (h) => `hsl(${h} 42% 40% / .88)`, reliefAlpha: 0.9, light: 0.04,
     label: '#f3e9d4', halo: 'rgba(8,10,16,.82)', glow: 'rgba(120,170,230,.28)', rim: 'rgba(0,0,0,.62)', select: '#ffd27a',
   } : {
-    sea: '#a7c6d6', land: '#efe6d0', line: 'rgba(40,30,20,.5)', stroke: (h) => `hsl(${h} 45% 28% / .7)`,
+    sea: '#a7c6d6', land: '#efe6d0', line: 'rgba(40,30,20,.5)', stroke: (h) => (atlas?.thick ? '#1c1510' : `hsl(${h} 40% 20% / .85)`),
     fill: (h) => `hsl(${h} 52% 66% / .85)`, light: 0.1,
     label: '#241b12', halo: 'rgba(255,255,255,.85)', glow: 'rgba(110,160,210,.45)', rim: 'rgba(10,20,40,.38)', select: '#9a4f1c',
   }) };
@@ -4996,6 +5074,7 @@ function makeGlobe() {
     // the compare divider of the flat map, which stays over the globe
     split: () => (atlas.cmp ? { x: atlas.map.getSize().x * atlas.cmp.frac, mainLeft: document.documentElement.dir !== 'rtl' } : null),
     colors: globeColors,
+    blankTip: () => (state.filters.blank ? t('blank.name') : ''),
     year: () => state.year,
     labels: { role: t('globe.role'), help: t('globe.help') },
     onItem: (it) => openItem(it, { focus: true }),
@@ -5030,6 +5109,7 @@ function makeGlobe() {
     onClick: (ll, f) => {
       if (state.herePick) { openHere(ll); return; }
       if (f) openPolity(f, { focus: true });
+      else if (!(state.tour || state.quiz) && atlas.blankAt(ll)) openHere(ll);
       else closeCard();
     },
     onContext: (ll) => openHere(ll),

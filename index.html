@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="panel-hidden">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <pattern id="hatch-occupied" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(179,38,30,.10)"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b3261e" stroke-width="2.4" stroke-opacity=".7"/></pattern>
     <pattern id="hatch-nsgt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="rgba(138,90,0,.08)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#8a5a00" stroke-width="2" stroke-opacity=".6"/></pattern>
@@ -61,6 +61,7 @@
 
   <a class="skip-link" href="#track" data-i18n="a11y.skipToTimeline">Skip to the timeline</a>
   <header class="topbar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="menu.open">Menu</span></button>
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 16h26M16 3c-4.5 4-6.5 8.5-6.5 13s2 9 6.5 13M16 3c4.5 4 6.5 8.5 6.5 13s-2 9-6.5 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
       <div>
@@ -119,10 +120,57 @@
       </div>
     </section>
 
+    <dialog class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="menu-head">
+        <h2 id="menuTitle" data-i18n="menu.open">Menu</h2>
+        <button class="close" id="menuClose" type="button" data-i18n-title="common.close">×</button>
+      </div>
+      <h3 data-i18n="menu.explore">Explore</h3>
+      <div class="menu-tools" id="toolGrid"></div>
+      <h3 id="menuKey" tabindex="-1" data-i18n="panel.filters">What the map shows</h3>
+      <div class="key" role="group" aria-labelledby="menuKey">
+          <button type="button" class="key-row is-on" aria-pressed="true" data-filter="person"><span class="key-sym" aria-hidden="true"><span class="lk-person"></span></span><span class="key-name" data-i18n="filter.persons"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row key-sub" aria-pressed="false" data-filter="women"><span class="key-sym" aria-hidden="true"></span><span class="key-name" data-i18n="filter.women"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row key-sub" aria-pressed="false" data-filter="living"><span class="key-sym" aria-hidden="true"></span><span class="key-name" data-i18n="filter.living"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row is-on" aria-pressed="true" data-filter="event"><span class="key-sym" aria-hidden="true"><span class="lk-event">◆</span></span><span class="key-name" data-i18n="filter.events"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row is-on" aria-pressed="true" data-filter="labels"><span class="key-sym" aria-hidden="true"><b class="key-aa">Aa</b></span><span class="key-name" data-i18n="filter.labels"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row is-on" aria-pressed="true" data-filter="places"><span class="key-sym" aria-hidden="true"><span class="lk-city"></span><span class="lk-route"></span></span><span class="key-name" data-i18n="filter.places"></span><span class="key-state" aria-hidden="true"></span></button>
+          <button type="button" class="key-row is-on" aria-pressed="true" data-filter="blank"><span class="key-sym" aria-hidden="true"><span class="lk-blank"></span></span><span class="key-name" data-i18n="blank.name"></span><span class="key-state" aria-hidden="true"></span></button>
+      </div>
+      <h4 id="layersKinds" data-i18n="layers.kinds">Kinds of people and events</h4>
+      <div class="key" id="legendCats" role="group" aria-labelledby="layersKinds"></div>
+      <h4 id="layersAlso" data-i18n="layers.also">Also on the map</h4>
+      <div class="key" id="layerChips" role="group" aria-labelledby="layersAlso"></div>
+      <details class="legend" id="legend">
+        <summary data-i18n="legend.title">Map key</summary>
+        <div class="legend-keys">
+          <span class="lk"><span class="lk-person" aria-hidden="true"></span><span data-i18n="legend.person">Person (picture or initial)</span></span>
+          <span class="lk"><span class="lk-event" aria-hidden="true">◆</span><span data-i18n="legend.event">Event</span></span>
+          <span class="lk"><span class="lk-state" aria-hidden="true"></span><span data-i18n="legend.state">State or civilization (click for details)</span></span>
+          <span class="lk"><span class="lk-people" aria-hidden="true"></span><span data-i18n="legend.people">People or culture (lighter name)</span></span>
+          <span class="lk"><span class="lk-city" aria-hidden="true"></span><span data-i18n="legend.city">Major city</span></span>
+          <span class="lk"><span class="lk-route" aria-hidden="true"></span><span data-i18n="type.route.trade">Trade route</span></span>
+          <span class="lk"><span class="lk-route route-sea" aria-hidden="true"></span><span data-i18n="type.route.sea">Sea route</span></span>
+          <span class="lk"><span class="lk-route route-pilgrimage" aria-hidden="true"></span><span data-i18n="type.route.pilgrimage">Hajj route</span></span>
+          <span class="lk"><span class="lk-journey journey-journey" aria-hidden="true"></span><span data-i18n="type.journey.journey">Journey</span></span>
+          <span class="lk"><span class="lk-journey journey-campaign" aria-hidden="true"></span><span data-i18n="type.journey.campaign">Military campaign</span></span>
+          <span class="lk"><span class="lk-modern" aria-hidden="true"></span><span data-i18n="legend.modern">Today’s borders (turn on under “More layers”)</span></span>
+          <span class="lk"><span class="lk-region region-crusader" aria-hidden="true"></span><span data-i18n="type.region.crusader">Crusader state</span></span>
+          <span class="lk"><span class="lk-region region-state" aria-hidden="true"></span><span data-i18n="legend.region">State the border maps leave out</span></span>
+          <span class="lk"><span class="lk-region region-occupied" aria-hidden="true"></span><span data-i18n="type.region.occupied">Occupied territory (international law)</span></span>
+          <span class="lk"><span class="lk-region region-nsgt" aria-hidden="true"></span><span data-i18n="type.region.nsgt">Non-self-governing territory (UN)</span></span>
+        </div>
+      </details>
+      <h3 data-i18n="menu.settings">Map and settings</h3>
+      <h4 id="toolBaseHead" data-i18n="map.layers">Base map</h4>
+      <div class="menu-bases" id="toolBases" role="group" aria-labelledby="toolBaseHead"></div>
+      <div class="key" id="menuSettings"></div>
+      <div class="menu-links" id="menuLinks"></div>
+    </dialog>
     <div class="map-badge" id="bordersBadge" hidden></div>
-    <!-- phones: the list and the tools, within reach of the thumb -->
-    <button type="button" class="dock-btn dock-list" id="dockList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg><span data-i18n="panel.title">In this era</span></button>
-    <button type="button" class="dock-btn dock-tools" id="dockTools" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg><span data-i18n="menu.open">Tools</span></button>
+    <!-- the list; on a phone also the menu, within reach of the thumb -->
+    <button type="button" class="dock-btn dock-list" id="dockList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="4.8" cy="6" r="1.5" fill="currentColor"/><circle cx="4.8" cy="12" r="1.5" fill="currentColor"/><circle cx="4.8" cy="18" r="1.5" fill="currentColor"/></svg><span data-i18n="panel.title">In this era</span></button>
+    <button type="button" class="dock-btn dock-tools" id="dockTools" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="menu.open">Menu</span></button>
     <section class="rel-legend" id="relLegend" hidden aria-labelledby="relLegendTitle">
       <h2 id="relLegendTitle" data-i18n="rel.title"></h2>
       <ul id="relLegendList"></ul>
@@ -186,6 +234,7 @@
 
     <aside class="side-panel" id="sidePanel">
       <div class="panel-head">
+        <button type="button" class="panel-close" id="panelClose" data-i18n-title="common.close">×</button>
         <div class="panel-tabs" role="tablist">
           <button type="button" role="tab" class="panel-tab" id="tabEra" aria-selected="true" aria-controls="itemList"><h2 data-i18n="panel.title">In this era</h2></button>
           <button type="button" role="tab" class="panel-tab" id="tabDay" aria-selected="false" aria-controls="dayPane" tabindex="-1">
@@ -206,21 +255,7 @@
           <ol class="bc-list" id="bigCitiesList"></ol>
           <p class="bc-note" data-i18n="big.note"></p>
         </details>
-        <div class="filters" role="group" data-i18n-aria="panel.filters">
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="person" data-i18n="filter.persons">People</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="event" data-i18n="filter.events">Events</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="labels" data-i18n="filter.labels">State names</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="places" data-i18n="filter.places">Cities &amp; routes</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="living" data-i18n="filter.living">Living people only</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="women" data-i18n="filter.women">Women only</button>
-          <button type="button" class="chip chip-more" id="moreLayersBtn" aria-expanded="false" aria-controls="moreLayers"><span data-i18n="filter.more">More layers</span></button>
-        </div>
-        <div class="more-layers" id="moreLayers" hidden>
-          <h3 id="layersKinds" data-i18n="layers.kinds">Kinds of people and events</h3>
-          <div class="legend-cats" id="legendCats" role="group" aria-labelledby="layersKinds"></div>
-          <h3 id="layersAlso" data-i18n="layers.also">Also on the map</h3>
-          <div class="layer-chips" id="layerChips" role="group" aria-labelledby="layersAlso"></div>
-        </div>
+        <button type="button" class="shown-btn" id="shownBtn"><span data-i18n="panel.filters">What the map shows</span></button>
       </div>
       <ul class="item-list" id="itemList"></ul>
       <div class="fav-pane" id="favPane" role="tabpanel" aria-labelledby="tabFav">
@@ -243,26 +278,6 @@
         <p class="day-note" data-i18n="day.note">Dates from Wikidata: Julian before 15 October 1582, Gregorian after.</p>
       </div>
       <p class="empty" id="emptyList" hidden data-i18n="panel.empty">No people or events recorded near this date.</p>
-      <details class="legend" id="legend">
-        <summary data-i18n="legend.title">Map key</summary>
-        <div class="legend-keys">
-          <span class="lk"><span class="lk-person" aria-hidden="true"></span><span data-i18n="legend.person">Person (picture or initial)</span></span>
-          <span class="lk"><span class="lk-event" aria-hidden="true">◆</span><span data-i18n="legend.event">Event</span></span>
-          <span class="lk"><span class="lk-state" aria-hidden="true"></span><span data-i18n="legend.state">State or civilization (click for details)</span></span>
-          <span class="lk"><span class="lk-people" aria-hidden="true"></span><span data-i18n="legend.people">People or culture (lighter name)</span></span>
-          <span class="lk"><span class="lk-city" aria-hidden="true"></span><span data-i18n="legend.city">Major city</span></span>
-          <span class="lk"><span class="lk-route" aria-hidden="true"></span><span data-i18n="type.route.trade">Trade route</span></span>
-          <span class="lk"><span class="lk-route route-sea" aria-hidden="true"></span><span data-i18n="type.route.sea">Sea route</span></span>
-          <span class="lk"><span class="lk-route route-pilgrimage" aria-hidden="true"></span><span data-i18n="type.route.pilgrimage">Hajj route</span></span>
-          <span class="lk"><span class="lk-journey journey-journey" aria-hidden="true"></span><span data-i18n="type.journey.journey">Journey</span></span>
-          <span class="lk"><span class="lk-journey journey-campaign" aria-hidden="true"></span><span data-i18n="type.journey.campaign">Military campaign</span></span>
-          <span class="lk"><span class="lk-modern" aria-hidden="true"></span><span data-i18n="legend.modern">Today’s borders (turn on under “More layers”)</span></span>
-          <span class="lk"><span class="lk-region region-crusader" aria-hidden="true"></span><span data-i18n="type.region.crusader">Crusader state</span></span>
-          <span class="lk"><span class="lk-region region-state" aria-hidden="true"></span><span data-i18n="legend.region">State the border maps leave out</span></span>
-          <span class="lk"><span class="lk-region region-occupied" aria-hidden="true"></span><span data-i18n="type.region.occupied">Occupied territory (international law)</span></span>
-          <span class="lk"><span class="lk-region region-nsgt" aria-hidden="true"></span><span data-i18n="type.region.nsgt">Non-self-governing territory (UN)</span></span>
-        </div>
-      </details>
     </aside>
 
     <section class="info-card" id="infoCard" hidden aria-labelledby="infoTitle">
@@ -334,6 +349,7 @@
         </section>
         <p class="info-desc" id="infoDesc"></p>
         <section class="info-here" id="infoHere" hidden>
+          <div class="here-blank" id="hereBlank" hidden><p id="hereBlankText"></p><button type="button" id="hereBlankBtn" data-i18n="blank.help"></button></div>
           <h4 id="hereHeldTitle" data-i18n="here.held"></h4>
           <div class="here-strip" aria-hidden="true"><div class="here-bars"></div><div class="here-now"></div><div class="here-ticks"></div></div>
           <ol class="here-held" id="hereHeld" aria-labelledby="hereHeldTitle"></ol>
@@ -357,15 +373,6 @@
     </section>
   </main>
 
-  <dialog class="tool-sheet" id="toolSheet" aria-labelledby="toolSheetTitle">
-    <div class="about-head">
-      <h2 id="toolSheetTitle" data-i18n="menu.open">Tools</h2>
-      <button class="close" id="toolSheetClose" type="button" data-i18n-title="common.close">×</button>
-    </div>
-    <div class="ts-grid" id="toolGrid"></div>
-    <h3 id="toolBaseHead" data-i18n="map.layers">Base map</h3>
-    <div class="ts-bases" id="toolBases" role="group" aria-labelledby="toolBaseHead"></div>
-  </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   <div class="export-menu" id="exportMenu" role="menu" hidden>
     <button type="button" role="menuitem" id="exportSave" data-i18n="export.save">Save as a picture</button>

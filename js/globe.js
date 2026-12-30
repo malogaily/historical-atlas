@@ -3,7 +3,7 @@
 // states are painted once onto a flat world picture (equirectangular), and each frame every pixel
 // of the globe looks up its latitude and longitude there (orthographic projection).
 
-import { polityHue, featureSpot } from './map.js';
+import { polityHue, featureSpot, blanksOf } from './map.js';
 
 const RAD = Math.PI / 180;
 // From this zoom the world picture is stretched past its pixels: borders are drawn as sharp lines instead.
@@ -73,6 +73,7 @@ export class Globe {
 
   setBorders(gj) {
     this.feats = this.prep(gj);
+    this.blanks = this.prep({ features: blanksOf(gj) }, true);
     this.texDirty = true;
     if (this.selected) this.selected = this.feats.find((x) => x.f.properties.NAME === this.selected.f.properties.NAME) || null;
     if (this.on) this.draw();
@@ -83,7 +84,7 @@ export class Globe {
    * split() gives { x, mainLeft }: the divider's place (CSS pixels) and the current year's side.
    */
   setCompare(opts) {
-    this.cmp = opts ? { year: opts.year, feats: this.prep(opts.geojson) } : null;
+    this.cmp = opts ? { year: opts.year, feats: this.prep(opts.geojson), blanks: this.prep({ features: blanksOf(opts.geojson) }, true) } : null;
     this.texDirty = true;
     if (this.on) this.draw();
   }
@@ -96,8 +97,8 @@ export class Globe {
     return (sx < s.x) === s.mainLeft ? 'main' : 'other';
   }
 
-  prep(gj) {
-    return (gj?.features || []).filter((f) => f.geometry && f.properties?.NAME).map((f) => {
+  prep(gj, blank = false) {
+    return (gj?.features || []).filter((f) => f.geometry && (blank || f.properties?.NAME)).map((f) => {
       let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
       for (const poly of polygonsOf(f.geometry)) {
         for (const [x, y] of poly[0]) {
@@ -338,9 +339,9 @@ export class Globe {
   buildTexture() {
     const big = Math.min(screen.width, screen.height) > 700 && (navigator.deviceMemory ?? 8) >= 4;
     this.loadRelief(big);
-    this.tex = this.paint(this.feats, big ? 4096 : 2048, this.opts.year?.(), { plain: true });
+    this.tex = this.paint(this.feats, big ? 4096 : 2048, this.opts.year?.(), { plain: true, blanks: this.blanks });
     // the other year of a comparison, in less detail (it is half the globe at most)
-    this.texB = this.cmp ? this.paint(this.cmp.feats, 2048, this.cmp.year) : null;
+    this.texB = this.cmp ? this.paint(this.cmp.feats, 2048, this.cmp.year, { blanks: this.cmp.blanks }) : null;
     this.texDirty = false;
     this.texVer = (this.texVer || 0) + 1;
     this.detail = null;
@@ -350,7 +351,7 @@ export class Globe {
    * The flat world picture of a list of states, W pixels wide. With plain, also the same picture
    * without the border lines (zoomed in, they are drawn sharp over it: see drawBorders).
    */
-  paint(feats, W, year, { plain = false, win = null, H = W / 2 } = {}) {
+  paint(feats, W, year, { plain = false, win = null, H = W / 2, blanks = [] } = {}) {
     // win: only this part of the world ({ w, e, s, n } in degrees), without border lines
     const box = win || { w: -180, e: 180, s: -90, n: 90 };
     const c = document.createElement('canvas');
@@ -373,6 +374,11 @@ export class Globe {
     };
     g.fillStyle = col.land;
     for (const f of this.land) { path(f.geometry); g.fill('evenodd'); }
+    // land where the map names no state
+    if (col.blank) {
+      g.fillStyle = col.blank;
+      for (const { f, box: b } of blanks) if (meets(b)) { path(f.geometry); g.fill('evenodd'); }
+    }
     g.lineJoin = 'round';
     for (const { f, box: b } of feats) {
       if (!meets(b)) continue;
@@ -583,7 +589,7 @@ export class Globe {
       const perDeg = r * RAD; // screen pixels a degree, at the middle of the view
       const scale = Math.min(1, 4096 / ((e - w) * perDeg), 4096 / ((n - s) * perDeg));
       const pw = Math.max(64, Math.round((e - w) * perDeg * scale)); const ph = Math.max(64, Math.round((n - s) * perDeg * scale));
-      this.detail = { ...this.paint(this.feats, pw, this.opts.year?.(), { win: { w, e, s, n }, H: ph }), key, ver: this.texVer };
+      this.detail = { ...this.paint(this.feats, pw, this.opts.year?.(), { win: { w, e, s, n }, H: ph, blanks: this.blanks }), key, ver: this.texVer };
       this.draw();
     }, 180);
   }
@@ -606,7 +612,7 @@ export class Globe {
     };
     ctx.save();
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(1, 0.9 * dpr);
+    ctx.lineWidth = Math.max(1, (col.lineW || 1.2) * dpr);
     const one = !col.stroke;
     if (one) { ctx.strokeStyle = col.line; ctx.beginPath(); }
     for (const { f, box } of this.feats) {
@@ -1117,6 +1123,7 @@ export class Globe {
       if (!text) {
         const f = ll && this.featureAt(ll.lat, ll.lng, main ? this.feats : this.cmp.feats);
         text = f ? this.opts.tipFor(f.properties.NAME, main ? undefined : this.cmp.year) : '';
+        if (!f && ll && this.opts.blankTip && this.featureAt(ll.lat, ll.lng, main ? this.blanks : this.cmp.blanks)) text = this.opts.blankTip();
       }
       this.canvas.style.cursor = pt || place ? 'pointer' : 'grab';
       this.tip.hidden = !text;

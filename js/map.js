@@ -7,8 +7,7 @@ import { t, dir, num } from './i18n.js';
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Portraits (42px and their ring) closer than this share one marker while the zoom is below 5.
-const CLUSTER_PX = 52;
-const CLUSTER_PX_PHONE = 58; // there events share a marker too, not only people
+const CLUSTER_PX = 58;
 const CLUSTER_BELOW = 5;
 
 const PHONE = matchMedia('(max-width: 600px)');
@@ -173,6 +172,31 @@ document.fonts?.addEventListener('loadingdone', () => widths.clear());
 /** How much two boxes [x0, y0, x1, y1] overlap, in square pixels. */
 const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 
+/**
+ * Land where a border map names no state, as features of their own (properties.blank). Left out:
+ * Antarctica, islets (nobody's blank: the maps skip most of them) and what a named state covers.
+ */
+export function blanksOf(geojson) {
+  if (!geojson?.features) return [];
+  if (!geojson._blanks) {
+    const named = geojson.features.filter((f) => f.geometry && f.properties?.NAME).flatMap((f) => polysOf(f.geometry));
+    const covered = ({ lat, lng }) => named.some((p) => insideRing({ lat, lng }, p[0]) && !p.slice(1).some((h) => insideRing({ lat, lng }, h)));
+    geojson._blanks = geojson.features.filter((f) => f.geometry && !f.properties?.NAME).flatMap((f) => polysOf(f.geometry))
+      .filter((p) => {
+        const lats = p[0].map((q) => q[1]);
+        if (Math.max(...lats) < -58) return false;
+        const mid = lats.reduce((a, b) => a + b, 0) / lats.length;
+        const deg = Math.abs(ringArea(p[0])) - p.slice(1).reduce((a, h) => a + Math.abs(ringArea(h)), 0);
+        return deg * 12364 * Math.cos((mid * Math.PI) / 180) > BLANK_KM2;
+      })
+      .map((p) => ({ type: 'Feature', properties: { blank: true }, geometry: { type: 'Polygon', coordinates: p } }))
+      .filter((f) => !covered(labelInfo(f.geometry).anchor));
+  }
+  return geojson._blanks;
+}
+const BLANK_KM2 = 20000;
+const polysOf = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []);
+
 function insideRing({ lat, lng }, ring) {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -206,7 +230,7 @@ L.Marker.addInitHook(function onInit() {
 });
 
 export class AtlasMap {
-  constructor(el, { nameOf, onPolityClick, onItemClick, onPlaceClick, onCompare, onTours, onQuiz, onExport, onZoom, onOverlay, onDynasties, onHere, onGlobe, covers, isPeople }) {
+  constructor(el, { nameOf, onPolityClick, onBlankClick, onItemClick, onPlaceClick, onCompare, onTours, onQuiz, onExport, onZoom, onOverlay, onDynasties, onHere, onGlobe, covers, isPeople }) {
     this.onHere = onHere;
     this.onGlobe = onGlobe;
     this.nameOf = nameOf;
@@ -218,6 +242,7 @@ export class AtlasMap {
     this.onZoom = onZoom;
     this.onOverlay = onOverlay;
     this.onDynasties = onDynasties;
+    this.onBlankClick = onBlankClick;
     this.onItemClick = onItemClick;
     this.onPlaceClick = onPlaceClick;
     this.onCompare = onCompare;
@@ -321,7 +346,7 @@ export class AtlasMap {
     for (const [key, layer] of Object.entries(this.pointLayers)) if (this.show[key]) layer.addTo(this.map);
     this.bindKeys();
     this.setControls();
-    PHONE.addEventListener('change', () => { this.leadCtl?.setPosition(this.leadPos()); this.layoutItems(); });
+    PHONE.addEventListener('change', () => this.leadCtl?.setPosition(this.leadPos()));
   }
 
   /**
@@ -411,6 +436,7 @@ export class AtlasMap {
         svg: '<rect x="3.5" y="5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 15.5l4.6-4.4 3.4 3.1 2.6-2.3 5.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="8.8" r="1.4" fill="currentColor"/>' },
     ].filter(Boolean);
     this.toolList = tools;
+    this.layerIcons = { battles: SWORDS, monuments: BUILDING, discoveries: BULB, literature: BOOK };
     const bar = (list, cls, position = pos) => {
       if (!list.length) return null;
       const Ctl = L.Control.extend({
@@ -506,26 +532,39 @@ export class AtlasMap {
     return r ? `${this.nameOf(name)} · ${r.label}` : this.nameOf(name);
   }
 
+  /** Show or hide the grey on land where the border map names no state. */
+  setBlanks(on) {
+    this.noBlanks = !on;
+    this.restyle();
+  }
+
   styleFor(f, year) {
+    if (f.properties.blank) {
+      // (the religions layer has its own meaning for uncoloured land)
+      const show = !this.noBlanks;
+      return { stroke: false, fill: true, interactive: show, fillColor: this.dark ? '#a3a7ad' : '#5c636d', fillOpacity: !show || this.relMode ? 0 : this.dark ? 0.32 : 0.46 };
+    }
     const rel = this.relMode && this.religionOf ? this.religionOf(f.properties.NAME, year) : undefined;
+    const hue = polityHue(f.properties.NAME || '?');
+    // Dark lines (light ones at night) with a little of the state's own hue, so neighbours stand apart
+    // without relying on colour. "Thicker borders" in the menu makes them plain and wide.
+    const line = this.thick
+      ? { color: this.dark ? '#fff3d6' : '#1c1510', weight: 2.6, opacity: 0.95 }
+      : { color: rel !== undefined ? (this.dark ? '#d9ccb0' : '#33271a') : `hsl(${hue} ${this.dark ? '45% 82%' : '40% 20%'})`, weight: 1.4, opacity: 0.85 };
     if (rel !== undefined) {
       // the religions layer: one colour per religion; a state with none listed is left almost clear
-      return rel
-        ? { color: this.dark ? 'rgba(255,255,255,.45)' : 'rgba(40,30,20,.55)', weight: 0.7, opacity: 0.8, fillColor: rel.color, fillOpacity: this.dark ? 0.55 : 0.62 }
-        : { color: this.dark ? 'rgba(255,255,255,.3)' : 'rgba(40,30,20,.35)', weight: 0.6, opacity: 0.7, fillColor: '#888', fillOpacity: 0.06 };
+      return rel ? { ...line, fillColor: rel.color, fillOpacity: this.dark ? 0.55 : 0.62 }
+        : { ...line, opacity: line.opacity * 0.7, fillColor: '#888', fillOpacity: 0.06 };
     }
-    const hue = polityHue(f.properties.NAME || '?');
-    // At night the borders are light lines and the fills a little deeper, over darkened tiles.
-    if (this.dark) {
-      return {
-        color: `hsl(${hue} 55% 74%)`, weight: 0.9, opacity: 0.7,
-        fillColor: `hsl(${hue} 50% 50%)`, fillOpacity: 0.36,
-      };
-    }
-    return {
-      color: `hsl(${hue} 45% 28%)`, weight: 0.9, opacity: 0.75,
-      fillColor: `hsl(${hue} 55% 58%)`, fillOpacity: 0.38,
-    };
+    return this.dark
+      ? { ...line, fillColor: `hsl(${hue} 50% 50%)`, fillOpacity: 0.36 }
+      : { ...line, fillColor: `hsl(${hue} 55% 58%)`, fillOpacity: 0.38 };
+  }
+
+  setThick(on) {
+    if (this.thick === on) return;
+    this.thick = on;
+    this.restyle();
   }
 
   /** Switch the border colours between the day and night themes. */
@@ -538,7 +577,7 @@ export class AtlasMap {
   select(layer) {
     if (this.selected) this.polities.resetStyle(this.selected);
     this.selected = layer;
-    if (layer) layer.setStyle({ weight: 2.6, opacity: 1, fillOpacity: 0.6 });
+    if (layer) layer.setStyle({ weight: this.thick ? 4.4 : 3, opacity: 1, fillOpacity: 0.6 });
   }
 
   /** Select the polity with this dataset NAME and fit the map to it; returns its feature or null. */
@@ -612,7 +651,7 @@ export class AtlasMap {
   }
 
   /** The state of the shown border map at a place ({ lat, lng }), or null. */
-  featureAt({ lat, lng }) {
+  featureAt({ lat, lng }, blank = false) {
     const inRing = (x, y, ring) => {
       let inside = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -624,6 +663,7 @@ export class AtlasMap {
     const x = ((lng + 540) % 360) - 180;
     let best = null; let bestA = Infinity;
     this.polities.eachLayer((l) => {
+      if (Boolean(l.feature.properties.blank) !== blank) return;
       const b = l.getBounds?.();
       if (!b || !b.contains([lat, x])) return;
       const g = l.feature.geometry;
@@ -635,6 +675,11 @@ export class AtlasMap {
       }
     });
     return best;
+  }
+
+  /** Whether a place is on land where the shown border map names no state. */
+  blankAt(at) {
+    return !this.noBlanks && !this.featureAt(at) && Boolean(this.featureAt(at, true));
   }
 
   // How much of each map edge is hidden by the panel or the card, in pixels.
@@ -690,6 +735,11 @@ export class AtlasMap {
       renderer: L.canvas({ padding: 0.5 }),
       style: (f) => this.styleFor(f),
       onEachFeature: (f, l) => {
+        if (f.properties.blank) {
+          l.bindTooltip(() => t('blank.name'), { sticky: true, direction: 'top', className: 'polity-tip', opacity: 1 });
+          l.on('click', (ev) => { L.DomEvent.stopPropagation(ev); this.select(null); this.onBlankClick?.(ev.latlng); });
+          return;
+        }
         l.bindTooltip(() => this.tipFor(f.properties.NAME), { sticky: true, direction: 'top', className: 'polity-tip', opacity: 1 });
         l.on('click', (ev) => { L.DomEvent.stopPropagation(ev); this.select(l); this.onPolityClick?.(f, ev.latlng); });
         l.on('mouseover', () => { if (l !== this.selected) l.setStyle({ fillOpacity: 0.55 }); });
@@ -705,7 +755,7 @@ export class AtlasMap {
     this.polities = this.makePolityLayer().addTo(this.map);
     this.labelInfo = [];
     const feats = geojson ? geojson.features.filter((f) => f.geometry && f.properties?.NAME) : [];
-    this.polities.addData({ type: 'FeatureCollection', features: feats });
+    this.polities.addData({ type: 'FeatureCollection', features: [...blanksOf(geojson), ...feats] });
 
     // The renderer's canvas exists once shapes are added: fade it in, fade the old one out.
     const canvas = this.polities.options.renderer._container;
@@ -769,11 +819,16 @@ export class AtlasMap {
       this.cmp.geojson = opts.geojson;
       if (this.cmp.layer) this.map.removeLayer(this.cmp.layer);
       const feats = opts.geojson ? opts.geojson.features.filter((f) => f.geometry && f.properties?.NAME) : [];
-      this.cmp.layer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
+      this.cmp.layer = L.geoJSON({ type: 'FeatureCollection', features: [...blanksOf(opts.geojson), ...feats] }, {
         pane: 'cmp',
         renderer: L.canvas({ pane: 'cmp', padding: 0.5 }),
         style: (f) => this.styleFor(f, this.cmp?.year),
         onEachFeature: (f, l) => {
+          if (f.properties.blank) {
+            l.bindTooltip(() => t('blank.name'), { sticky: true, direction: 'top', className: 'polity-tip', opacity: 1 });
+            l.on('click', (ev) => L.DomEvent.stopPropagation(ev));
+            return;
+          }
           l.bindTooltip(() => this.tipFor(f.properties.NAME, this.cmp?.year), { sticky: true, direction: 'top', className: 'polity-tip', opacity: 1 });
           l.on('click', (ev) => L.DomEvent.stopPropagation(ev));
           l.on('mouseover', () => l.setStyle({ fillOpacity: 0.55 }));
@@ -934,7 +989,7 @@ export class AtlasMap {
 
   /** The size and lines of a name in an area w by h pixels, or null when it doesn't fit. */
   fitLabel(text, w, h, people, ltr) {
-    const [min, max] = people ? [11, 14.5] : [11, 21];
+    const [min, max] = people ? [12.5, 15.5] : [12.5, 21];
     const words = text.split(' ');
     const splits = [[text]];
     for (let i = 1; i < words.length; i++) splits.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
@@ -1054,20 +1109,18 @@ export class AtlasMap {
     if (g && g.textContent !== ch) g.textContent = ch;
   }
 
-  // Zoomed out, people whose portraits would touch share one, with their number on it: the open
-  // card's person if they are among them, else the first. The rest are tucked away.
+  // Zoomed out, people and events whose markers would touch share one, with their number on it: the
+  // open card's if it is among them, else the first person. The rest are tucked away.
   clusterPeople(z) {
     const open = this.openItemId?.();
-    const phone = PHONE.matches;
-    const px = phone ? CLUSTER_PX_PHONE : CLUSTER_PX;
-    const people = [...this.markers.values()].filter((m) => m.person || phone || m.tucked || m.cluster)
+    const people = [...this.markers.values()]
       .sort((a, b) => (b.itemId === open) - (a.itemId === open) || b.person - a.person)
       .map((m) => ({ m, p: this.map.project(m.getLatLng(), z) }));
     const taken = new Set();
     for (const a of people) {
       if (taken.has(a.m)) continue;
-      const near = z >= CLUSTER_BELOW || !(a.m.person || phone) ? [a]
-        : people.filter((b) => !taken.has(b.m) && (b.m.person || phone) && a.p.distanceTo(b.p) < px);
+      const near = z >= CLUSTER_BELOW ? [a]
+        : people.filter((b) => !taken.has(b.m) && a.p.distanceTo(b.p) < CLUSTER_PX);
       near.forEach((b) => { taken.add(b.m); b.m.tucked = b !== a; b.m.cluster = null; });
       if (near.length > 1) a.m.cluster = near.map((b) => b.m);
     }
