@@ -14,7 +14,7 @@ is a summary; the licences themselves are what counts.
 | **Texts and data written for the atlas:** `locales/`, the text of `privacy.html`, `README.md`, and the files in `data/` that are not named below (people, events, stories, tours, rulers, cities, journeys, battles, monuments, discoveries, religions and so on) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) |
 
 To credit the texts, write for example: “Atlas through Time
-(https://github.com/malogaily/historical-atlas), CC BY-SA 4.0”, and say if you changed them.
+(https://atlasthroughtime.com), CC BY-SA 4.0”, and say if you changed them.
 
 ## Work by others
 

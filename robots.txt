@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malogaily.github.io/historical-atlas/sitemap.xml
+Sitemap: https://atlasthroughtime.com/sitemap.xml

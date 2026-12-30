@@ -566,6 +566,9 @@ It is a static site, so any static host works, and there is nothing to build.
 2. In the repository, open Settings → Pages, choose *Deploy from a branch* → `main` / root.
 3. The site goes live at `https://<user>.github.io/<repo>/`.
 
+The atlas is published this way, at https://atlasthroughtime.com/ : the `CNAME` file names the domain for GitHub Pages,
+and the old github.io address leads there.
+
 **Option B: Netlify or Cloudflare Pages (free)**
 - Drag and drop this folder in the Netlify dashboard, or connect the GitHub repository.
 - No build command. The publish directory is the root.
@@ -582,7 +585,7 @@ python tools/update_sw.py
 Offline use and installing need HTTPS, which all three options above provide (or `localhost`).
 
 Before launch, consider:
-- On a new address, replace `https://malogaily.github.io/historical-atlas/` in `index.html`, `privacy.html`,
+- On a new address, replace `https://atlasthroughtime.com/` in `index.html`, `privacy.html`,
   `sitemap.xml` and `robots.txt`, and the host's name in `privacy.html`. Reports of mistakes go to the
   GitHub project named in the `atlas-issues` tag of `index.html`, on any address.
 - GitHub Pages limits a site to 1 GB and files to 100 MB; the border maps (61 MB in all, the largest 3.5 MB) fit.
