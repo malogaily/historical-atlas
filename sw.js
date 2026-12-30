@@ -8,7 +8,7 @@
 // The list and version between the markers are written by tools/update_sw.py.
 
 // <precache>
-const VERSION = '540d6105f6';
+const VERSION = '4d509377b0';
 const PRECACHE = [
   './',
   'assets/favicon.svg',
@@ -99,6 +99,7 @@ const PRECACHE = [
   'locales/tr.json',
   'locales/ur.json',
   'manifest.webmanifest',
+  'privacy.html',
   'vendor/fonts/Amiri-400-arabic.woff2',
   'vendor/fonts/Amiri-400-latin-ext.woff2',
   'vendor/fonts/Amiri-400-latin.woff2',
@@ -124,12 +125,10 @@ const PRECACHE = [
 
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const BORDERS_CACHE = 'atlas-borders-2bc211e-i5km-p3';
-const TILES_CACHE = 'atlas-tiles-v2'; // v2: drops CARTO tiles saved as "API key required" notices
+const TILES_CACHE = 'atlas-tiles-v3'; // v3: the atlas's own tiles (assets/tiles) in place of Esri's
 const MAX_TILES = 1500;
 const VOICE_CACHE = 'atlas-voice-ar-v1'; // the built-in Arabic voice (js/piper-worker.js)
 const KEEP = [SHELL_CACHE, BORDERS_CACHE, TILES_CACHE, VOICE_CACHE];
-
-const TILE_HOSTS = ['server.arcgisonline.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -169,7 +168,7 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.endsWith('.geojson') || /\/assets\/relief(-2k)?\.jpg$/.test(url.pathname)) {
     event.respondWith(cacheFirst(req, BORDERS_CACHE));
-  } else if (TILE_HOSTS.some((h) => url.hostname.endsWith(h))) {
+  } else if (url.origin === self.location.origin && url.pathname.includes('/assets/tiles/')) {
     event.respondWith(tile(req, event));
   } else if (url.origin === self.location.origin) {
     event.respondWith(networkFirst(req));
@@ -204,8 +203,7 @@ async function tile(req, event) {
   const cache = await caches.open(TILES_CACHE);
   const hit = await cache.match(req);
   const refresh = fetch(req).then(async (res) => {
-    // Only CORS responses: opaque ones count as several MB each against the storage quota.
-    if (res.ok && res.type === 'cors') {
+    if (res.ok) {
       await cache.put(req, res.clone());
       trim(cache);
     }

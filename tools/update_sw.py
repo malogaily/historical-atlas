@@ -23,7 +23,7 @@ import build_site_data  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATTERNS = [
-    'index.html', 'manifest.webmanifest', 'favicon.ico', 'css/*.css', 'js/*.js', 'locales/*.json',
+    'index.html', 'privacy.html', 'manifest.webmanifest', 'favicon.ico', 'css/*.css', 'js/*.js', 'locales/*.json',
     'data/*.json', 'data/desc/*.json', 'data/shapes/*.json', 'data/names/*.json', 'assets/*.svg', 'assets/icons/*.png',
     'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/leaflet/images/layers*.png',
     'vendor/fonts/*.css', 'vendor/fonts/*.woff2',

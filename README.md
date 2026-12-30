@@ -1,10 +1,11 @@
-# الأطلس التاريخي · Historical Atlas
+# Historical Atlas · الأطلس التاريخي
 
 An interactive world map through time. Drag the timeline and the borders of
 civilizations, kingdoms and countries change, along with the major people and
-events of each era. The timeline shows Gregorian and Hijri years. The interface is in Arabic (RTL),
+events of each era. The timeline shows Gregorian years, and
+one other calendar if you add it. The interface is in Arabic (RTL),
 English, French, Spanish, German, Turkish, Persian, Urdu, Indonesian and Russian. A first visit opens
-in the browser's language, or in Arabic if it is none of these.
+in the browser's language, or in English if it is none of these.
 
 It has 1487 people and events (1032 people, 455 events, up to 2025; 202 of the people are women) from every continent (Oceania and the Pacific too: Lapita and Polynesian voyagers, Nan Madol,
 the moai, Waitangi, Kamehameha, the Mabo case), a search box for people,
@@ -178,9 +179,9 @@ layers on and an invitation to a guided tour.
   `data/here/` (quarter-degree grid, 10° tiles fetched as needed; `tools/build_here.py`).
 - **Sources and corrections:** every card names its sources (the Wikipedia article, the border map
   and whether the atlas built or corrected it, ruler lists, population estimates, the UN and ICJ
-  texts for occupied territories) and has a **Report a mistake** button. On GitHub Pages the report
-  opens as a new issue of the site's repository; `<meta name="atlas-issues" content="owner/repo">`
-  in `index.html` names another one. Anywhere else (such as on this computer) it is copied for pasting.
+  texts for occupied territories) and has a **Report a mistake** button. The report opens as a
+  new issue of the GitHub project named by `<meta name="atlas-issues" content="owner/repo">` in
+  `index.html`, whatever the site's address. Without that tag it is copied for pasting, except on GitHub Pages.
 - **Today's borders:** “More layers” in the side panel can draw present-day country borders (as of the 2011
   map) as thin dashed lines over any historical map, with country names from zoom level 4, so you
   can see which modern countries an old empire covered. The choice is remembered.
@@ -260,7 +261,7 @@ layers on and an invitation to a guided tour.
   that map.
 - **Year search:** typing a year in search offers it first: `1453`, `-44`, `500 BC`, `857 AH`,
   `٨٥٧ هـ`, `500 v. Chr.`, in any of the ten languages and their digits. A plain number is offered as
-  a Gregorian year and, when it can be one, a Hijri year.
+  a Gregorian year and, when it can be one, a year of the other calendar shown.
 - **Date search:** a full date works too: `29 May 1453`, `July 4, 1776`, `1453-05-29`, `29/5/1453`,
   `٢٩ أيار ١٤٥٣`, `29 мая 1453 г.`, or a Hijri date such as `15 Ramadan 1400` or `17 رمضان 2 هـ`. Month
   names come from the browser in English, Arabic and the reader's language, plus the common Arabic
@@ -272,7 +273,7 @@ layers on and an invitation to a guided tour.
   people and events, cards, map tools, tours and quiz, On this day and favourites, search, languages);
   on a first visit a note points to it.
 - **Share previews:** the page carries Open Graph and Twitter tags with a 1200×630 picture
-  (`assets/og.jpg`: the globe in 1250 with the title in Arabic and English), so a link shows a card
+  (`assets/og.jpg`: the globe in 1250 with the title in English), so a link shows a card
   in chats and posts.
 - **Keyboard shortcuts:** ← → move a year (with Shift, ten), `[` `]` the previous or next border
   map, Space plays, `/` searches, `Y` types a year, `+` `−` zoom, `L` the side panel, `F`
@@ -309,7 +310,7 @@ layers on and an invitation to a guided tour.
   button, and the credits take one line until tapped. Touch screens get bigger buttons and a
   bigger timeline handle. On a tablet the list starts closed and the card sits at the side.
 
-Everything except the map tiles and Wikipedia is served from this folder, so the
+Everything except Wikipedia is served from this folder, so the
 site doesn't depend on any CDN.
 
 - **Links:** the address names the year, the language and any open card, for
@@ -318,9 +319,13 @@ site doesn't depend on any CDN.
   it, or opens the share sheet on phones. Back and Forward step through what you
   opened, searched or jumped to; dragging the timeline doesn't add history entries.
 - **Timeline:** marks along the top of the track show where events (in their
-  category colour) and people (faint, at mid-life) are. A row below the track shows the line of
-  caliphs: Rashidun, Umayyad, Abbasid, Abbasid in Cairo, Ottoman. Click a band to jump there.
+  category colour) and people (faint, at mid-life) are.
   Border maps fade into each other.
+- **Calendars:** the calendar button beside the year box adds one calendar to the Gregorian one, on the
+  timeline, the header, the cards, the lists and search: Hijri, Persian (Solar Hijri), Hebrew, Buddhist
+  (Thai), Indian (Saka), Ethiopian or Coptic. Arabic and Urdu start with Hijri, Persian with Solar Hijri.
+  The year box's calendar menu says which comes first. A calendar other than Hijri is left out of dates
+  before its first year. They are listed in `CALENDARS` in `js/calendar.js`.
 - **App:** the atlas can be installed on phones and computers, and works offline
   after the first visit. The page's files are saved at once; 15 seconds after the first map is drawn,
   and only when the page is quiet, the light world-view copy of every border map (about 4 MB) is saved
@@ -335,9 +340,9 @@ site doesn't depend on any CDN.
 - **Accessibility:** everything works from the keyboard (the map is one Tab stop: Enter steps onto its
   places, the arrows move between them, Enter opens a card,
   Esc closes it and returns to where you were). Controls are labelled in each language, the
-  timeline announces both calendars, text meets WCAG AA contrast, and map movements are
+  timeline announces the calendars shown, text meets WCAG AA contrast, and map movements are
   instant when the system asks for reduced motion. States on the map can't be reached with Tab;
-  search finds them instead. On touch screens the small timeline dots and the caliph bands have
+  search finds them instead. On touch screens the small timeline dots have
   finger-sized tap areas; the dots stay out of the Tab order, since Previous/Next map does the same.
 - **Speed:** the page starts with what the first view needs. The tours and the state-name index
   for search (about 100 KB each) load when first used, and marker pictures are fetched as
@@ -418,6 +423,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/validate_data.py` | Checks the data for mistakes (run it after editing; see below) |
 | `tools/build_modern.py` | Rebuilds `data/modern.json` from the 2011 border map |
 | `tools/patch_borders.py` | Fixes the late maps from Natural Earth shapes and makes the 2011 map; writes `tools/occupied_shapes.json` |
+| `tools/build_tiles.py` | Makes the three base maps (`assets/tiles/`) from Natural Earth's public-domain pictures |
 | `tools/build_relief.py` | Makes the globe's relief pictures from Natural Earth's gray shaded relief |
 | `tools/build_here.py` | Writes `data/here/`: which state held each spot on every border map |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
@@ -494,8 +500,8 @@ switch in the legend shows just them. (A person with neither is shown for 60 yea
 Add `"woman": true` to a woman's entry: the "Women only" switch shows just them. A `"day": "MM-DD"`
 (the Gregorian day it began, or a person's birthday) and `"endDay"` (the day it ended, or died) feed
 the **On this day** tab beside *In this era* and *Favourites*: it lists who was born or died and what
-happened on today's date, in both calendars, with how many years ago; on a day with nothing it shows
-the next day that has something. A card with a known day gives it in full, in both calendars
+happened on today's date, in the calendars shown, with how many years ago; on a day with nothing it shows
+the next day that has something. A card with a known day gives it in full, in the calendars shown
 ("Born 14 June 1928 CE · 25 Dhuʻl-Hijjah 1346 AH"). Days are written as the sources give them: in the
 Julian calendar before 15 October 1582 (the card says so), in the Gregorian after; the Hijri date is
 worked out from the same day. Most days come from Wikidata, taken only where its year matches the card's.
@@ -569,5 +575,7 @@ python tools/update_sw.py
 Offline use and installing need HTTPS, which all three options above provide (or `localhost`).
 
 Before launch, consider:
-- Map tiles come from Esri (all three base maps). Check their terms for your expected traffic.
+- On a new address, replace `https://malogaily.github.io/historical-atlas/` in `index.html`, `privacy.html`,
+  `sitemap.xml` and `robots.txt`, and the host's name in `privacy.html`. Reports of mistakes go to the
+  GitHub project named in the `atlas-issues` tag of `index.html`, on any address.
 - GitHub Pages limits a site to 1 GB and files to 100 MB; the border maps (61 MB in all, the largest 3.5 MB) fit.

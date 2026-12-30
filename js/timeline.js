@@ -1,8 +1,8 @@
 // The timeline: a piecewise-linear scale (recent centuries get more room),
-// a Gregorian ruler above the track, a Hijri ruler below it, era bands, and
+// a Gregorian ruler above the track, a ruler below it for each other calendar shown, era bands, and
 // dots where the border map changes. Follows the page direction (RTL in Arabic).
 
-import { normalizeYear, gregOfHijriYear } from './calendar.js';
+import { normalizeYear, gregOfHijriYear, gregOfCalYear, calRange } from './calendar.js';
 import { t, num, dir, fmtGreg } from './i18n.js';
 
 export const MIN_YEAR = -3000;
@@ -12,15 +12,6 @@ export const MAX_YEAR = 2026;
 const STOPS = [
   [-3000, 0], [-1000, 0.12], [-500, 0.2], [1, 0.3], [500, 0.42],
   [1000, 0.55], [1500, 0.70], [1800, 0.84], [MAX_YEAR, 1],
-];
-
-// The line of caliphs, shown as a thin row under the track.
-const CALIPHATES = [
-  { key: 'dyn.rashidun', from: 632, to: 661 },
-  { key: 'dyn.umayyad', from: 661, to: 750 },
-  { key: 'dyn.abbasid', from: 750, to: 1258 },
-  { key: 'dyn.abbasidCairo', from: 1261, to: 1517 },
-  { key: 'dyn.ottoman', from: 1517, to: 1924 },
 ];
 
 const ERAS = [
@@ -66,9 +57,9 @@ export function yearsPerFrac(y, frac) {
 }
 
 export class Timeline {
-  constructor({ track, thumb, thumbLabel, rulerGreg, rulerHijri, snaps, eras, marks, dynasties, onChange }) {
+  constructor({ track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snaps, eras, marks, onChange }) {
     Object.assign(this, {
-      track, thumb, thumbLabel, rulerGreg, rulerHijri, snapsEl: snaps, erasEl: eras, marksEl: marks, dynEl: dynasties, onChange,
+      track, thumb, thumbLabel, rulerGreg, rulersAlt, calendars, snapsEl: snaps, erasEl: eras, marksEl: marks, onChange,
     });
     this.year = 1;
     this.snapYears = [];
@@ -147,11 +138,15 @@ export class Timeline {
 
   render() {
     this.renderRuler(this.rulerGreg, this.gregTicks());
-    this.renderRuler(this.rulerHijri, this.hijriTicks());
+    this.rulersAlt.replaceChildren(...this.calendars().map((id) => {
+      const el = document.createElement('div');
+      el.className = 'tl-ruler tl-ruler-alt';
+      this.renderRuler(el, id === 'hijri' ? this.hijriTicks() : this.calTicks(id));
+      return el;
+    }));
     this.renderEras();
     this.renderSnaps();
     this.renderMarks();
-    this.renderDynasties();
     this.updateThumb();
   }
 
@@ -169,34 +164,6 @@ export class Timeline {
       d.style.left = this.css(yearToPos(m.year));
       return d;
     }));
-  }
-
-  renderDynasties() {
-    if (!this.dynEl) return;
-    const width = this.track.clientWidth || 800;
-    const rtl = dir() === 'rtl';
-    const caption = document.createElement('span');
-    caption.className = 'tl-dyn-caption';
-    caption.textContent = t('dyn.caption');
-    caption.style.left = this.css(yearToPos(CALIPHATES[0].from));
-    const bands = CALIPHATES.map((c, i) => {
-      const a = yearToPos(c.from);
-      const b = yearToPos(c.to);
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = `tl-dyn tl-dyn-${i}`;
-      el.style.left = this.css(rtl ? b : a);
-      el.style.width = `${(b - a) * 100}%`;
-      const name = t(c.key);
-      el.title = `${name} · ${fmtGreg(c.from)} – ${fmtGreg(c.to)}`;
-      el.setAttribute('aria-label', el.title);
-      // Only write the name where it fits; the narrow bands keep it in the tooltip.
-      if ((b - a) * width > name.length * 6.5 + 12) el.textContent = name;
-      el.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-      el.addEventListener('click', () => this.setYear(c.from, 'jump'));
-      return el;
-    });
-    this.dynEl.replaceChildren(caption, ...bands);
   }
 
   gregTicks() {
@@ -224,9 +191,22 @@ export class Timeline {
     return out.filter((x) => x.p >= 0 && x.p <= 1);
   }
 
+  calTicks(id) {
+    const era = t(`era.${id}`);
+    const first = Math.max(1, calRange(id, -3000)[1]);
+    const last = calRange(id, 2026)[0];
+    const out = first === 1 ? [{ p: yearToPos(gregOfCalYear(id, 1)), pr: 0, label: num(1), era, mark: true }] : [];
+    for (let n = Math.ceil(first / 50) * 50; n <= last; n += 50) {
+      const pr = n % 1000 === 0 ? 1 : n % 500 === 0 ? 2 : n % 100 === 0 ? 3 : 4;
+      out.push({ p: yearToPos(gregOfCalYear(id, n)), pr, label: num(n), era });
+    }
+    return out.filter((x) => x.p >= 0 && x.p <= 1);
+  }
+
   renderRuler(el, ticks) {
     const width = this.track.clientWidth || 800;
-    const minGap = 74;
+    // room for the longest label ("1500 éthiopien")
+    const minGap = Math.max(74, ...ticks.map((x) => `${x.label} ${x.era}`.length * 7 + 10));
     const placed = [];
     ticks.slice().sort((a, b) => a.pr - b.pr).forEach((tk) => {
       const x = tk.p * width;

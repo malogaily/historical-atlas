@@ -1,4 +1,4 @@
-// Gregorian ↔ Hijri conversion.
+// Gregorian ↔ Hijri conversion, and the other calendars the atlas can show (CALENDARS, below).
 //
 // Years in the app are *historical* years: negative = BCE, there is no year 0
 // (…, -2, -1, 1, 2, …). Hijri years ≤ 0 from the tabular formula are shown as
@@ -79,4 +79,29 @@ export function splitHijri(h) {
 
 export function splitGreg(y) {
   return y > 0 ? { n: y, before: false } : { n: -y, before: true };
+}
+
+// The calendars that can be shown beside the Gregorian one, in the order they are listed. A Gregorian
+// year covers parts of two of their years: [lo, hi] are what to add to its (astronomical) number for the
+// one on 1 January and the one on 31 December, and `main` for the one covering most of it. `intl` is the
+// browser's name for the calendar, used for exact days. Only Hijri counts years before its first.
+export const CALENDARS = {
+  hijri: { intl: 'islamic-umalqura' },
+  persian: { intl: 'persian', lo: -622, hi: -621, main: -621 }, // Solar Hijri, from the March equinox
+  hebrew: { intl: 'hebrew', lo: 3760, hi: 3761, main: 3760 }, // from Tishri, in September or October
+  buddhist: { intl: 'buddhist', lo: 543, hi: 543, main: 543 }, // the Thai count, from 1 January
+  indian: { intl: 'indian', lo: -79, hi: -78, main: -78 }, // the national Saka calendar, from 22 March
+  ethiopic: { intl: 'ethiopic', lo: -8, hi: -7, main: -8 }, // from 11 or 12 September
+  coptic: { intl: 'coptic', lo: -284, hi: -283, main: -284 }, // the Era of the Martyrs, from the same day
+};
+
+/** The years of a calendar in effect on 1 January and 31 December of a historical Gregorian year. */
+export function calRange(id, y) {
+  if (id === 'hijri') return hijriRangeOfGregYear(y);
+  return [toAstro(y) + CALENDARS[id].lo, toAstro(y) + CALENDARS[id].hi];
+}
+
+/** The historical Gregorian year that most of a calendar's year falls in. */
+export function gregOfCalYear(id, n) {
+  return id === 'hijri' ? gregOfHijriYear(n) : fromAstro(n - CALENDARS[id].main);
 }

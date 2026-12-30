@@ -2,7 +2,7 @@ import {
   initI18n, setLang, resolveLang, languages, lang, t, onLangChange, dir,
   fmtGreg, fmtHijri, num, pick, parseNum, takeEarly,
 } from './i18n.js';
-import { hijriRangeOfGregYear, gregOfHijriYear, hijriOfGregYear, splitHijri, addYears } from './calendar.js';
+import { hijriRangeOfGregYear, gregOfHijriYear, splitHijri, addYears, CALENDARS, calRange, gregOfCalYear } from './calendar.js';
 import { Timeline, yearToPos, posToYear, yearsPerFrac, MIN_YEAR, MAX_YEAR } from './timeline.js';
 import { AtlasMap, CAT_GLYPH, featureSpot, polityHue } from './map.js';
 import { Globe } from './globe.js';
@@ -21,7 +21,7 @@ import { allFavs, isFav, onFavs, toggleFav, removeFav, addFavs, encodeFavs, deco
 const $ = (id) => document.getElementById(id);
 
 const state = {
-  year: 800,
+  year: 1500,
   filters: { person: true, event: true, labels: true, places: true, living: false, women: false },
   places: { cities: [], routes: [], regions: [], journeys: [], battles: [], monuments: [], discoveries: [] }, // data/places.json, journeys.json, battles.json, monuments.json
   battleParties: {},
@@ -29,7 +29,8 @@ const state = {
   cats: new Set(Object.keys(CAT_GLYPH)),
   polityNames: null, // name -> snapshot years, for search
   bordersReady: Promise.resolve(),
-  primaryCal: localStorage.getItem('atlas.cal') || 'greg',
+  primaryCal: localStorage.getItem('atlas.cal') || 'greg', // which calendar comes first
+  cals: [], // the calendar shown beside the Gregorian one, if any: an id of CALENDARS (applyCalendars)
   snapshots: [],
   borderUrls: [],
   corrections: {},
@@ -57,14 +58,61 @@ function fmtHijriRange(y) {
   return `${fmtHijri(a)} – ${fmtHijri(b)}`;
 }
 
+// A Gregorian year or span in one of the other calendars, or '' if it starts before that calendar's
+// first year (Hijri goes on, as years before the Hijra).
+function fmtCal(id, a, b = null) {
+  if (id === 'hijri') return b == null || a === b ? fmtHijriRange(a) : fmtHijriSpan(a, b);
+  const from = calRange(id, a);
+  if (from[1] < 1) return '';
+  const lo = Math.max(1, from[0]);
+  const hi = b == null || a === b ? from[1] : calRange(id, b)[1];
+  const sep = b == null || a === b ? '–' : ' – ';
+  return `${lo === hi ? num(lo) : `${num(lo)}${sep}${num(hi)}`} ${t(`era.${id}`)}`;
+}
+/** The same in every calendar shown: { hijri: '583 AH', … }, for calText and calLead. */
+const inCals = (a, b) => Object.fromEntries(state.cals.map((id) => [id, fmtCal(id, a, b)]));
+
+/** A year or span: { g: in the Gregorian calendar, alt: in the others shown }. */
 function fmtSpan(a, b) {
-  if (b == null || a === b) return { g: fmtGreg(a), h: fmtHijriRange(a) };
+  if (b == null || a === b) return { g: fmtGreg(a), alt: inCals(a) };
   const sameEra = (a < 0) === (b < 0);
   const g = sameEra ? `${num(Math.abs(a))} – ${fmtGreg(b)}` : `${fmtGreg(a)} – ${fmtGreg(b)}`;
+  return { g, alt: inCals(a, b) };
+}
+
+function fmtHijriSpan(a, b) {
   const ha = hijriRangeOfGregYear(a)[0]; const hb = hijriRangeOfGregYear(b)[1];
   const sa = splitHijri(ha); const sb = splitHijri(hb);
-  const h = sa.before === sb.before ? `${num(sa.n)} – ${fmtHijri(hb)}` : `${fmtHijri(ha)} – ${fmtHijri(hb)}`;
-  return { g, h };
+  return sa.before === sb.before ? `${num(sa.n)} – ${fmtHijri(hb)}` : `${fmtHijri(ha)} – ${fmtHijri(hb)}`;
+}
+
+// ------------------------------------------------------------------ calendars
+
+// Gregorian years are always shown. One other calendar (CALENDARS in js/calendar.js) can be
+// added with the calendar button beside the year box; until someone chooses, Arabic and Urdu start with
+// Hijri and Persian with Solar Hijri, and so does whoever had already put Hijri years first. Another
+// calendar needs a line in CALENDARS and its name and era in the locales (cal.<id>, era.<id>).
+const LANG_CALS = { ar: ['hijri'], ur: ['hijri'], fa: ['persian'] };
+const WIDE = '  ·  ';
+/** A date in the calendars shown, the leading one first. `alt` is inCals' or fmtDay's object. */
+function calText(g, alt, sep = ' · ') {
+  const all = { greg: g, ...alt };
+  return [state.primaryCal, 'greg', ...state.cals].filter((id, i, a) => a.indexOf(id) === i && all[id]).map((id) => all[id]).join(sep);
+}
+/** A date in the leading calendar alone (Gregorian where that calendar has no such year). */
+const calLead = (g, alt) => alt[state.primaryCal] || g;
+/** A year in the leading calendar, with the Gregorian one after it: "583 AH (1187 CE)". */
+const calBoth = (y) => { const g = fmtGreg(y); const lead = calLead(g, inCals(y)); return lead === g ? g : `${lead} (${g})`; };
+const calKey = () => `${state.primaryCal}|${state.cals}`;
+function applyCalendars() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('atlas.cals')); } catch { /* not a list */ }
+  const first = localStorage.getItem('atlas.cal');
+  const want = Array.isArray(saved) ? saved : first === 'hijri' ? ['hijri'] : LANG_CALS[lang()] || [];
+  state.cals = Object.keys(CALENDARS).filter((id) => want.includes(id)).slice(0, 1);
+  state.primaryCal = state.cals.includes(first) ? first : 'greg';
+  document.body.classList.toggle('one-cal', !state.cals.length);
+  renderCalList();
 }
 
 // A living person ("alive": true) has no end year: shown up to today and dated "1961 –".
@@ -79,7 +127,7 @@ const passes = (it) => state.filters[it.type] && state.cats.has(it.cat) && (!sta
 // A person's age in a year of their life, or null (only the birth year is known, so it is "about").
 const ageIn = (it, y) => (it.type === 'person' && y >= it.start && y <= lifeEnd(it) ? y - it.start : null);
 // Exact days ("day" and "endDay", "MM-DD") are written as the sources give them: in the Julian calendar
-// before 15 October 1582, in the Gregorian after. A day's Hijri date is worked out from the same day.
+// before 15 October 1582, in the Gregorian after. Its date in another calendar is that of the same day.
 const isJulian = (y, m, d) => y < 1582 || (y === 1582 && (m < 10 || (m === 10 && d < 15)));
 function dayToDate(y, m, d) {
   const a = Math.floor((14 - m) / 12); const yy = (y < 0 ? y + 1 : y) + 4800 - a; const mm = m + 12 * a - 3;
@@ -88,19 +136,31 @@ function dayToDate(y, m, d) {
   return { jd, date: new Date((jd - 2440588) * 86400000) };
 }
 const HIJRA_JD = 1948440; // 16 July 622 (Julian), 1 Muharram 1 AH
-/** A day of a year as "23 April 1564 CE" and its Hijri date ("2 Rajab 971 AH"), in the chosen language. */
+/** A day of a year as "23 April 1564 CE" and in the other calendars shown, in the chosen language. */
 function fmtDay(y, key) {
   const [m, d] = key.split('-').map(Number);
   const loc = lang() === 'en' ? 'en-GB' : lang(); // "14 June", not "June 14"
   let g = `${new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(2000, m - 1, d))} ${fmtGreg(y)}`;
   if (isJulian(y, m, d)) g += ` ${t('card.julian')}`;
   const { jd, date } = dayToDate(y, m, d);
-  let h = '';
-  if (jd >= HIJRA_JD) {
-    try { h = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date); } catch { /* no Hijri calendar here */ }
+  g = localDigits(g);
+  const alt = {};
+  for (const id of state.cals) {
+    if (id === 'hijri' ? jd >= HIJRA_JD : calRange(id, y)[0] >= 1) alt[id] = calDay(id, date, y);
   }
-  g = localDigits(g); h = localDigits(h);
-  return h ? (state.primaryCal === 'hijri' ? `${h} · ${g}` : `${g} · ${h}`) : g;
+  return calText(g, alt);
+}
+/** A day in another calendar, in the chosen language: "2 Rajab 971 AH", "13 Esfand 571 SH". */
+function calDay(id, date, y) {
+  if (id === 'buddhist') return fmtCal(id, y); // its days are the Gregorian ones: only the year differs
+  const loc = lang() === 'en' ? 'en-GB' : lang();
+  try {
+    const f = new Intl.DateTimeFormat(`${loc}-u-ca-${CALENDARS[id].intl}`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    if (id === 'hijri') return localDigits(f.format(date));
+    // the browser's own era marks differ ("AP", "ERA1"): the atlas's go in their place
+    const p = Object.fromEntries(f.formatToParts(date).map((x) => [x.type, x.value]));
+    return localDigits(`${p.day.replace(/^0/, '')} ${p.month} ${p.year} ${t(`era.${id}`)}`);
+  } catch { return ''; } // no such calendar here
 }
 /** The card's exact days: born and died, or the day an event happened and ended. */
 function renderDays(it) {
@@ -113,7 +173,7 @@ function renderDays(it) {
 }
 function itemSpan(it) {
   if (!it.alive || it.end != null) return fmtSpan(it.start, it.end);
-  return { g: `${fmtGreg(it.start)} –`, h: `${fmtHijriRange(it.start)} –` };
+  return { g: `${fmtGreg(it.start)} –`, alt: Object.fromEntries(Object.entries(inCals(it.start)).map(([id, v]) => [id, v && `${v} –`])) };
 }
 
 const nameOf = (n) => polityName(n, lang());
@@ -607,7 +667,7 @@ function renderStops(j) {
     b.dataset.index = String(i);
     const yr = document.createElement('span');
     yr.className = 'stop-year';
-    yr.textContent = state.primaryCal === 'hijri' ? fmtHijriRange(s.year) : fmtGreg(s.year);
+    yr.textContent = calLead(fmtGreg(s.year), inCals(s.year));
     b.append(yr, document.createTextNode(stopName(s)));
     b.addEventListener('click', () => goToStop(j, i));
     li.append(b);
@@ -683,7 +743,7 @@ function renderList(vis) {
         <span class="item-type"></span>
       </button>`;
     li.querySelector('.item-name').textContent = pick(item.name);
-    li.querySelector('.item-date').textContent = state.primaryCal === 'hijri' ? `${span.h} · ${span.g}` : `${span.g} · ${span.h}`;
+    li.querySelector('.item-date').textContent = calText(span.g, span.alt);
     li.querySelector('.item-type').textContent = t(`cat.${item.cat}`);
     li.querySelector('.item-glyph').textContent = item.type === 'person' ? initialOf(pick(item.name)) : (CAT_GLYPH[item.cat] || '◆');
     li.querySelector('button').addEventListener('click', () => { openItem(item, { focus: true }); atlas.focus(item); });
@@ -1067,7 +1127,7 @@ async function renderBio(box, r, extra = null) {
 
 function reignText(r) {
   const span = fmtSpan(r.start, r.end);
-  return state.primaryCal === 'hijri' ? `${span.h}  ·  ${span.g}` : `${span.g}  ·  ${span.h}`;
+  return calText(span.g, span.alt, WIDE);
 }
 
 async function renderRulers() {
@@ -1079,7 +1139,7 @@ async function renderRulers() {
   if (!list) { box.hidden = true; return; }
   const y = state.year;
   // drawn again only when something it shows changed (the timeline calls this on every move)
-  const key = `${name}|${y}|${lang()}|${state.primaryCal}`;
+  const key = `${name}|${y}|${lang()}|${calKey()}`;
   if (box.dataset.key === key && !box.hidden) return;
   box.dataset.key = key;
   const now = rulersAt(list, y);
@@ -1275,7 +1335,7 @@ function renderRel(item) {
     const span = fmtSpan(o.start, o.end);
     b.innerHTML = '<span class="rel-name"></span><span class="rel-years"></span>';
     b.firstChild.textContent = pick(o.name);
-    b.lastChild.textContent = state.primaryCal === 'hijri' ? span.h : span.g;
+    b.lastChild.textContent = calLead(span.g, span.alt);
     b.addEventListener('click', () => {
       // stay in this year if they were alive then, else go to the nearest year of their life
       const y = Math.min(Math.max(state.year, activeFrom(o)), lifeEnd(o));
@@ -1325,7 +1385,7 @@ async function openItem(item, { history: h = 'push', focus = false } = {}) {
   const span = itemSpan(item);
   $('infoKicker').textContent = `${t(`type.${item.type}`)} · ${t(`cat.${item.cat}`)}${item.alive ? ` · ${t('person.living')}` : ''}`;
   $('infoTitle').textContent = pick(item.name);
-  $('infoDates').textContent = state.primaryCal === 'hijri' ? `${span.h}  ·  ${span.g}` : `${span.g}  ·  ${span.h}`;
+  $('infoDates').textContent = calText(span.g, span.alt, WIDE);
   const age = ageIn(item, state.year);
   if (age != null && age > 0) $('infoDates').textContent += `  ·  ${t('person.ageIn', { n: num(age), year: fmtGreg(state.year) })}`;
   renderDays(item);
@@ -1742,10 +1802,10 @@ function renderCityNames(city) {
 }
 
 function placeDates(p) {
-  if (p.sides || p.field) { const sp = fmtSpan(p.start, p.start); return state.primaryCal === 'hijri' ? `${sp.h}  ·  ${sp.g}` : `${sp.g}  ·  ${sp.h}`; }
+  if (p.sides || p.field) { const sp = fmtSpan(p.start, p.start); return calText(sp.g, sp.alt, WIDE); }
   if (p.end == null) return t('info.since', { year: fmtGreg(p.start) });
   const span = fmtSpan(p.start, p.end);
-  return state.primaryCal === 'hijri' ? `${span.h}  ·  ${span.g}` : `${span.g}  ·  ${span.h}`;
+  return calText(span.g, span.alt, WIDE);
 }
 
 async function openPlace(place, kind, { history: h = 'push', focus = false, at = null } = {}) {
@@ -1848,9 +1908,10 @@ function trim(s, n) {
 
 function renderYear() {
   const g = fmtGreg(state.year);
-  const h = fmtHijriRange(state.year);
-  $('cyPrimary').textContent = state.primaryCal === 'hijri' ? h : g;
-  $('cySecondary').textContent = state.primaryCal === 'hijri' ? g : h;
+  const alt = inCals(state.year);
+  const lead = calLead(g, alt);
+  $('cyPrimary').textContent = lead;
+  $('cySecondary').textContent = calText(g, alt).split(' · ').filter((x) => x !== lead).join(' · ');
   renderEra();
   renderBigCities();
   if (state.open?.kind === 'polity') { renderRulers().catch(console.error); renderPolityMedia().catch(console.error); renderPolityReligion(); }
@@ -1876,13 +1937,13 @@ function renderEra() {
   const box = $('eraNote');
   box.hidden = !e;
   if (!e) return;
-  const key = `${e.from}|${lang()}|${state.primaryCal}`;
+  const key = `${e.from}|${lang()}|${calKey()}`;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   if (speakingKey() === 'era') stopSpeaking();
   const span = fmtSpan(e.from, e.to);
   $('eraTitle').textContent = pick(e.title);
-  $('eraDates').textContent = state.primaryCal === 'hijri' ? span.h : span.g;
+  $('eraDates').textContent = calLead(span.g, span.alt);
   // years in the text follow the language's digits, like every other number on the page
   $('eraText').textContent = localDigits(pick(e.text));
 }
@@ -2074,7 +2135,7 @@ function renderPlayOpts() {
   document.querySelectorAll('#poSpeed button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.speed === String(o.speed))));
   $('poPause').checked = o.pause;
   const whole = o.from == null && o.to == null;
-  const label = (y) => (state.primaryCal === 'hijri' ? `${fmtHijriRange(y)} (${fmtGreg(y)})` : fmtGreg(y));
+  const label = (y) => calBoth(y);
   const [from, to] = playSpan();
   $('poSpanText').textContent = whole ? t('play.whole') : t('play.spanText', { from: label(from), to: label(to) });
   $('poClear').disabled = whole;
@@ -2652,7 +2713,7 @@ const QUIZ_LEN = 8;
 const NOT_A_STATE = /\?|cultur|nomad|tribe|hunter|farmer|gatherer|pastoral|peoples|settlers|herders|\bminor\b|city-states|\b(kingdoms|principalities|chiefdoms|sultanates|emirates|khanates)\b|\bcelts\b/i;
 const rand = (n) => Math.floor(Math.random() * n);
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const yearLabel = (y) => (state.primaryCal === 'hijri' ? `${fmtHijriRange(y)} (${fmtGreg(y)})` : fmtGreg(y));
+const yearLabel = (y) => calBoth(y);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wideScreen = () => !window.matchMedia('(max-width: 900px)').matches;
 let quizToken = 0;
@@ -3230,7 +3291,8 @@ function bindQuiz() {
 const nextFrame = () => new Promise((r) => { requestAnimationFrame(() => r()); setTimeout(r, 120); });
 
 // A year typed in search: "1453", "-500", "500 BC", "857 هـ", "١٤٥٣", "MÖ 500"... in any of the
-// languages. A bare number is read as Gregorian and, when it can be one, also as a Hijri year.
+// languages. A bare number is read as Gregorian and, when it can be one, also as a year of
+// the other calendars shown; a marked year ("857 AH", "1404 SH") is always understood.
 const ERA_MARKS = {
   bce: ['bc', 'bce', 'قم', 'پم', 'avjc', 'ac', 'vchr', 'mö', 'mo', 'sm', 'донэ', 'дон'],
   ce: ['ad', 'ce', 'م', 'ء', 'میلادی', 'aprjc', 'apjc', 'dc', 'nchr', 'ms', 'm', 'нэ'],
@@ -3245,19 +3307,26 @@ function parseYearQuery(raw) {
   const mark = `${m.groups.pre}${m.groups.post}`.toLowerCase().replace(/[\s.\u200c\u200d'’-]/g, '');
   const n = Number(m.groups.n);
   if (!n) return [];
-  const greg = (y) => (y >= -3000 && y <= 2026 ? { year: y, label: `${fmtGreg(y)}  ·  ${fmtHijri(hijriOfGregYear(y))}` } : null);
+  const greg = (y) => (y >= -3000 && y <= 2026 ? { year: y, label: calText(fmtGreg(y), inCals(y), WIDE) } : null);
   const hijri = (h) => {
     const y = gregOfHijriYear(h);
     return y >= -3000 && y <= 2026 ? { year: y, label: `${fmtHijri(h)}  ·  ${fmtGreg(y)}` } : null;
+  };
+  const other = (id, k) => {
+    const y = gregOfCalYear(id, k);
+    return y >= -3000 && y <= 2026 ? { year: y, label: `${num(k)} ${t(`era.${id}`)}  ·  ${fmtGreg(y)}` } : null;
   };
   // the current language's own markers too ("v. Chr.", "до н. э."...)
   const own = (k) => t(k).toLowerCase().replace(/[\s.\u200c\u200d'’-]/g, '');
   // the reader's own language decides first: Spanish "a. H." is before the Hijra, English "AH" after
   const KEYS = { bce: 'era.greg.before', ce: 'era.greg.after', bh: 'era.hijri.before', ah: 'era.hijri.after' };
-  const kind = Object.keys(KEYS).find((k) => mark === own(KEYS[k])) || Object.keys(KEYS).find((k) => ERA_MARKS[k].includes(mark));
+  const ownKind = Object.keys(KEYS).find((k) => mark === own(KEYS[k]));
+  const marked = ownKind || !mark ? null : Object.keys(CALENDARS).find((id) => id !== 'hijri' && mark === own(`era.${id}`));
+  const kind = ownKind || (marked ? null : Object.keys(KEYS).find((k) => ERA_MARKS[k].includes(mark)));
   const neg = Boolean(m.groups.neg);
   let out;
-  if (!mark) out = neg ? [greg(-n)] : [greg(n), n <= 1448 ? hijri(n) : null];
+  if (!mark) out = neg ? [greg(-n)] : [greg(n), ...state.cals.map((id) => (id === 'hijri' ? hijri(n) : other(id, n)))];
+  else if (marked) out = neg ? [] : [other(marked, n)];
   else if (kind === 'bh') out = [hijri(1 - n)];
   else if (kind === 'ah') out = [hijri(neg ? 1 - n : n)];
   else if (kind === 'bce') out = [greg(-n)];
@@ -3719,12 +3788,11 @@ function favView(f) {
     const span = itemSpan(item);
     return {
       name: pick(item.name), type: t(`type.${item.type}`), cls: `item-${item.type} cat-${item.cat}`,
-      date: state.primaryCal === 'hijri' ? `${span.h} · ${span.g}` : `${span.g} · ${span.h}`,
+      date: calText(span.g, span.alt),
       glyph: item.type === 'person' ? initialOf(pick(item.name)) : (CAT_GLYPH[item.cat] || '◆'), item,
     };
   }
-  const g = fmtGreg(f.y), h = fmtHijriRange(f.y);
-  const date = state.primaryCal === 'hijri' ? `${h} · ${g}` : `${g} · ${h}`;
+  const date = calText(fmtGreg(f.y), inCals(f.y));
   if (f.k === 's') return { name: nameOf(f.id), type: t('type.polity'), cls: 'fav-state', date, glyph: initialOf(nameOf(f.id)) };
   const kind = FAV_KIND[f.k];
   const place = state.places?.[PLACE_LIST[kind]]?.find((p) => p.id === f.id);
@@ -3841,9 +3909,10 @@ function renderDay() {
     list = v.list;
     const loc = lang();
     const greg = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(v.date);
-    let hij = '';
-    try { hij = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch { /* no Hijri calendar here */ }
-    $('dayDate').textContent = v.later ? t('day.next', { date: greg }) : `${greg}${hij ? ` · ${hij}` : ''}`;
+    const today = new Date();
+    const noon = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12));
+    const others = state.cals.map((id) => calDay(id, noon, today.getFullYear())).filter(Boolean);
+    $('dayDate').textContent = v.later ? t('day.next', { date: greg }) : [greg, ...others].join(' · ');
     $('dayNone').textContent = t('day.none');
     $('dayNone').hidden = !v.later;
   }
@@ -3973,15 +4042,70 @@ function fillSelects() {
   ls.replaceChildren(...languages().map((l) => new Option(l.name, l.code, false, l.code === lang())));
   const era = $('eraSelect');
   const cal = $('calSelect');
-  const isH = cal.value ? cal.value === 'hijri' : state.primaryCal === 'hijri';
+  const id = state.primaryCal;
   const eraVal = era.value || 'after';
-  cal.replaceChildren(new Option(t('cal.greg'), 'greg'), new Option(t('cal.hijri'), 'hijri'));
-  cal.value = isH ? 'hijri' : 'greg';
+  cal.replaceChildren(...['greg', ...state.cals].map((c) => new Option(t(`cal.${c}`), c)));
+  cal.value = id;
+  // only Gregorian and Hijri years are counted back from their first as well
+  const two = id === 'greg' || id === 'hijri';
   era.replaceChildren(
-    new Option(t(isH ? 'era.hijri.after' : 'era.greg.after'), 'after'),
-    new Option(t(isH ? 'era.hijri.before' : 'era.greg.before'), 'before'),
+    new Option(t(two ? `era.${id}.after` : `era.${id}`), 'after'),
+    ...(two ? [new Option(t(`era.${id}.before`), 'before')] : []),
   );
-  era.value = eraVal;
+  era.value = two ? eraVal : 'after';
+}
+
+// Write every date on the page again, after a change of calendar.
+function redate() {
+  fillSelects();
+  renderYear();
+  timeline.render();
+  renderItems();
+  renderPlayOpts();
+  renderFavs();
+  search?.refresh();
+  renderTour();
+  redrawCard();
+}
+
+// The list of calendars: Gregorian alone, or with one of the others.
+function renderCalList() {
+  const now = state.cals[0] || 'greg';
+  $('calList').replaceChildren(...['greg', ...Object.keys(CALENDARS)].map((id) => {
+    const label = document.createElement('label');
+    label.className = 'po-check';
+    const pick1 = Object.assign(document.createElement('input'), { type: 'radio', name: 'cal', value: id, checked: id === now });
+    const name = document.createElement('span');
+    name.textContent = t(id === 'greg' ? 'cal.only' : `cal.${id}`);
+    label.append(pick1, name);
+    return label;
+  }));
+}
+
+// The calendar button beside the year box, and its list of calendars.
+function bindCalendars() {
+  const box = $('calOpts');
+  const btn = $('calBtn');
+  const set = (on) => {
+    box.hidden = !on;
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) $('calList').querySelector('input:checked')?.focus();
+  };
+  btn.addEventListener('click', () => set(box.hidden));
+  $('calList').addEventListener('change', (e) => {
+    const id = e.target.value;
+    const cals = id === 'greg' ? [] : [id];
+    try { localStorage.setItem('atlas.cals', JSON.stringify(cals)); } catch { /* private mode */ }
+    applyCalendars();
+    $('calList').querySelector(`input[value="${id}"]`)?.focus();
+    redate();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); set(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) set(false);
+  }, true);
 }
 
 function bindControls() {
@@ -3989,19 +4113,16 @@ function bindControls() {
   $('calSelect').addEventListener('change', (e) => {
     state.primaryCal = e.target.value;
     try { localStorage.setItem('atlas.cal', state.primaryCal); } catch { /* */ }
-    fillSelects();
-    renderYear();
-    renderItems();
-    renderPlayOpts();
-    renderFavs();
+    redate();
   });
+  bindCalendars();
   $('yearForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Math.abs(parseNum($('yearInput').value));
     if (!Number.isFinite(n) || n === 0) return;
     const before = $('eraSelect').value === 'before';
     let y;
-    if ($('calSelect').value === 'hijri') y = gregOfHijriYear(before ? 1 - n : n);
+    if (state.primaryCal !== 'greg') y = gregOfCalYear(state.primaryCal, before ? 1 - n : n);
     else y = before ? -n : n;
     timeline.setYear(y, 'jump');
     if (jumpOpen()) setJump(false);
@@ -4119,6 +4240,7 @@ async function switchLang(code) {
 
 onLangChange(() => {
   if (!atlas || !timeline) return;
+  applyCalendars();
   // the open card gets its description in the new language once that file is here
   loadDesc(lang()).then(() => { if (state.open?.kind === 'item') showDesc(state.open.item); }, () => {});
   fillSelects();
@@ -4138,11 +4260,17 @@ onLangChange(() => {
   renderFavs();
   writeHash();
   borderCache.get(snapshotFor(state.year)?.file)?.then(translateVisibleNames);
+  if (!redrawCard() && state.open) closeCard();
+});
+
+// Open the open card again, in the language and calendars now chosen; false if it cannot be.
+function redrawCard() {
   if (state.open?.kind === 'item') openItem(state.open.item, { history: 'replace' });
   else if (state.open?.place) openPlace(state.open.place, state.open.kind, { history: 'replace' });
   else if (state.open && atlas.selected) openPolity(atlas.selected.feature, { history: 'replace' });
-  else if (state.open) closeCard();
-});
+  else return false;
+  return true;
+}
 
 // ------------------------------------------------------------------ boot
 
@@ -4157,6 +4285,7 @@ async function boot() {
   await loadNames(code);
 
   await setLang(code);
+  applyCalendars();
   const [snaps, items, fixes] = await Promise.all([
     takeEarly('data/snapshots.json').then((r) => r.json()),
     takeEarly('data/items.json').then((r) => r.json()),
@@ -4276,15 +4405,13 @@ async function boot() {
   if (atlas.relMode) atlas.onReligionMode(true);
   timeline = new Timeline({
     track: $('track'), thumb: $('thumb'), thumbLabel: $('thumbLabel'),
-    rulerGreg: $('rulerGreg'), rulerHijri: $('rulerHijri'), snaps: $('snaps'), eras: $('eras'),
-    marks: $('tlMarks'), dynasties: $('tlDyn'),
+    rulerGreg: $('rulerGreg'), rulersAlt: $('rulersAlt'), calendars: () => state.cals, snaps: $('snaps'), eras: $('eras'),
+    marks: $('tlMarks'),
     onChange: onYear,
   });
   // Screen readers hear both calendars as the timeline moves.
   timeline.valueText = (y) => {
-    const g = fmtGreg(y);
-    const h = fmtHijriRange(y);
-    return state.primaryCal === 'hijri' ? `${h} · ${g}` : `${g} · ${h}`;
+    return calText(fmtGreg(y), inCals(y));
   };
   timeline.setSnapshots(state.snapshots.map((s) => s.year));
   renderMarks();
@@ -4312,7 +4439,7 @@ async function boot() {
     placeMeta: (p, kind) => `${placeKindName(p, kind)} · ${placeDates(p).split('  ·  ')[0]}`,
     nameOf,
     initialOf,
-    spanOf: (it) => { const sp = itemSpan(it); return state.primaryCal === 'hijri' ? sp.h : sp.g; },
+    spanOf: (it) => { const sp = itemSpan(it); return calLead(sp.g, sp.alt); },
     onPick: (r) => pickResult(r).catch(console.error),
     parseYear: parseYearQuery,
     parseDate: parseDateQuery,
@@ -4410,10 +4537,10 @@ const renderSource = (loc) => setSource(sourcesFor(state.open, loc));
 
 // ------------------------------------------------------------------ report a mistake
 
-// A reader who finds a mistake on a card can say so. Online, on GitHub Pages, the report opens as
-// a new issue of the site's repository (the reader sees it first and sends it from GitHub, with
-// their own account); a <meta name="atlas-issues"> in index.html can name another repository.
-// Elsewhere the report is copied, ready to paste.
+// A reader who finds a mistake on a card can say so. The report opens as a new issue of the GitHub
+// project named by <meta name="atlas-issues"> in index.html (the reader sees it first and sends it
+// from GitHub, with their own account). Without that tag, GitHub Pages names its own repository
+// and anywhere else the report is copied, ready to paste.
 function reportRepo() {
   const meta = document.querySelector('meta[name="atlas-issues"]')?.content?.trim();
   if (meta) return meta;
@@ -4426,7 +4553,7 @@ function reportRepo() {
 
 function reportSubject() {
   const what = $('infoTitle').textContent.trim();
-  return { kind: $('infoKicker').textContent.trim(), what, year: `${fmtGreg(state.year)} · ${fmtHijriRange(state.year)}`, link: location.href };
+  return { kind: $('infoKicker').textContent.trim(), what, year: calText(fmtGreg(state.year), inCals(state.year)), link: location.href };
 }
 
 function reportText() {
@@ -4707,7 +4834,7 @@ function renderNear(all = false) {
     b.innerHTML = '<span class="here-glyph" aria-hidden="true"></span><span class="here-years"></span><span class="here-name"></span><span class="here-type"></span>';
     b.children[0].textContent = x.glyph || '•';
     const sp = fmtSpan(x.start, x.k === 'i' ? x.end : x.k === 'c' ? null : x.end);
-    b.children[1].textContent = state.primaryCal === 'hijri' ? sp.h : sp.g;
+    b.children[1].textContent = calLead(sp.g, sp.alt);
     b.children[2].textContent = x.name;
     b.children[3].textContent = x.type;
     b.addEventListener('click', () => openFav({ k: x.k, id: x.id, y: x.start }));

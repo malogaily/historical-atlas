@@ -12,21 +12,13 @@ const CLUSTER_BELOW = 5;
 
 const PHONE = matchMedia('(max-width: 600px)');
 
-const BASES = {
-  physical: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
-    opts: { maxNativeZoom: 8, attribution: 'Tiles &copy; Esri &mdash; US National Park Service' },
-  },
-  relief: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
-    opts: { maxNativeZoom: 13, attribution: 'Tiles &copy; Esri &mdash; Source: Esri' },
-  },
-  plain: {
-    // Esri's Ocean Base: pale land, blue sea, rivers, and no place names (CARTO's free tiles now need a key)
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
-    opts: { maxNativeZoom: 10, attribution: 'Tiles &copy; Esri &mdash; GEBCO, NOAA, National Geographic' },
-  },
-};
+// The atlas's own tiles, made from Natural Earth's public-domain pictures by tools/build_tiles.py:
+// 512 px, sharp up to map zoom 6 and enlarged beyond it.
+const NE = 'Relief: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>';
+const BASES = Object.fromEntries(['physical', 'relief', 'plain'].map((k) => [k, {
+  url: `assets/tiles/${k}/{z}/{x}/{y}.webp`,
+  opts: { tileSize: 512, zoomOffset: -1, minNativeZoom: 1, maxNativeZoom: 6, attribution: NE },
+}]));
 
 export const CAT_GLYPH = {
   war: '⚔', politics: '♛', science: '✦', religion: '۞', culture: '◆', exploration: '⚓',

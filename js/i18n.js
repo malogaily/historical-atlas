@@ -28,7 +28,7 @@ export const languages = () => index.languages;
 export const lang = () => current.code;
 export const dir = () => current.dir;
 
-/** The language asked for (a link's or the saved one), else the browser's first one we have, else Arabic. */
+/** The language asked for (a link's or the saved one), else the browser's first one we have, else English. */
 export function resolveLang(wanted) {
   const codes = index.languages.map((l) => l.code);
   if (wanted && codes.includes(wanted)) return wanted;

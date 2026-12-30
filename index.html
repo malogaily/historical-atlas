@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>الأطلس التاريخي</title>
-  <meta name="description" content="أطلس تاريخي تفاعلي: خريطة العالم عبر الزمن مع الحضارات والممالك والدول والشخصيات والأحداث">
+  <title>Historical Atlas</title>
+  <meta name="description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="canonical" href="https://malogaily.github.io/historical-atlas/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="الأطلس التاريخي · Historical Atlas">
-  <meta property="og:title" content="الأطلس التاريخي · Historical Atlas">
-  <meta property="og:description" content="خريطة العالم عبر الزمن: الدول والحضارات والشخصيات والأحداث، بالتقويمين الميلادي والهجري · The world through time: states, people and events, in Gregorian and Hijri years">
+  <meta property="og:site_name" content="Historical Atlas">
+  <meta property="og:title" content="Historical Atlas: the world through the ages">
+  <meta property="og:description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <meta property="og:url" content="https://malogaily.github.io/historical-atlas/">
   <meta property="og:image" content="https://malogaily.github.io/historical-atlas/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="الأطلس التاريخي: كرة أرضية تُظهر دول العالم سنة ١٢٥٠م · Historical Atlas: a globe showing the world's states in 1250 CE">
-  <meta property="og:locale" content="ar_AR">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image:alt" content="Historical Atlas: a globe showing the world's states in 1250 CE">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="الأطلس التاريخي · Historical Atlas">
-  <meta name="twitter:description" content="خريطة العالم عبر الزمن · The world through time: states, people and events">
+  <meta name="twitter:title" content="Historical Atlas: the world through the ages">
+  <meta name="twitter:description" content="An interactive map of world history: watch states and borders change from 3000 BCE to today, with the people, events, cities and battles of every age.">
   <meta name="twitter:image" content="https://malogaily.github.io/historical-atlas/assets/og.jpg">
   <meta name="theme-color" content="#1d1711">
+  <!-- The GitHub project that readers' reports of mistakes go to, whatever address the atlas is served from. -->
+  <meta name="atlas-issues" content="malogaily/historical-atlas">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -33,7 +35,7 @@
   <script>try{var t=localStorage.getItem('atlas.theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
   <!-- Start the files the first map needs at once, rather than one after another from the scripts:
        js/i18n.js takeEarly() hands each response to the code that asks for it. -->
-  <script>(function(){var E=window.__early={},g=function(u){E[u]=fetch(u)};try{var h=new URLSearchParams(location.hash.slice(1)),l=h.get('l')||localStorage.getItem('atlas.lang')||(navigator.languages||[navigator.language]).map(function(x){return String(x).toLowerCase().split('-')[0].replace(/^in$/,'id')}).find(function(x){return /^(ar|en|fr|tr|fa|ur|es|de|id|ru)$/.test(x)})||'ar',y=parseInt(h.get('y'),10);if(!/^[a-z]{2,3}$/.test(l))l='ar';if(isNaN(y))y=800;['locales/index.json','locales/en.json','data/items.json','data/corrections.json'].forEach(g);if(l!=='en'){g('locales/'+l+'.json');g('data/names/'+l+'.json')}E['data/snapshots.json']=fetch('data/snapshots.json').then(function(r){r.clone().json().then(function(d){var s=null;d.snapshots.forEach(function(x){if(x.year<=y)s=x});if(s&&!h.get('z'))g(d.localUrl+'lo/'+s.file)}).catch(function(){});return r})}catch(e){}})();</script>
+  <script>(function(){var E=window.__early={},g=function(u){E[u]=fetch(u)};try{var h=new URLSearchParams(location.hash.slice(1)),l=h.get('l')||localStorage.getItem('atlas.lang')||(navigator.languages||[navigator.language]).map(function(x){return String(x).toLowerCase().split('-')[0].replace(/^in$/,'id')}).find(function(x){return /^(ar|en|fr|tr|fa|ur|es|de|id|ru)$/.test(x)})||'en',y=parseInt(h.get('y'),10);if(!/^[a-z]{2,3}$/.test(l))l='en';document.documentElement.lang=l;document.documentElement.dir=/^(ar|fa|ur)$/.test(l)?'rtl':'ltr';if(isNaN(y))y=1500;['locales/index.json','locales/en.json','data/items.json','data/corrections.json'].forEach(g);if(l!=='en'){g('locales/'+l+'.json');g('data/names/'+l+'.json')}E['data/snapshots.json']=fetch('data/snapshots.json').then(function(r){r.clone().json().then(function(d){var s=null;d.snapshots.forEach(function(x){if(x.year<=y)s=x});if(s&&!h.get('z'))g(d.localUrl+'lo/'+s.file)}).catch(function(){});return r})}catch(e){}})();</script>
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="modulepreload" href="js/app.js">
   <link rel="modulepreload" href="js/i18n.js">
@@ -57,13 +59,13 @@
     <pattern id="hatch-nsgt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="rgba(138,90,0,.08)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#8a5a00" stroke-width="2" stroke-opacity=".6"/></pattern>
   </defs></svg>
 
-  <a class="skip-link" href="#track" data-i18n="a11y.skipToTimeline">تخطَّ إلى الخط الزمني</a>
+  <a class="skip-link" href="#track" data-i18n="a11y.skipToTimeline">Skip to the timeline</a>
   <header class="topbar">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 16h26M16 3c-4.5 4-6.5 8.5-6.5 13s2 9 6.5 13M16 3c4.5 4 6.5 8.5 6.5 13s-2 9-6.5 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
       <div>
-        <h1 data-i18n="app.title">الأطلس التاريخي</h1>
-        <p class="tagline" data-i18n="app.tagline">العالم عبر العصور</p>
+        <h1 data-i18n="app.title">Historical Atlas</h1>
+        <p class="tagline" data-i18n="app.tagline">The world through the ages</p>
       </div>
     </div>
 
@@ -77,7 +79,7 @@
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input id="searchInput" type="search" data-i18n-aria="search.placeholder" autocomplete="off" spellcheck="false"
                role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"
-               data-i18n-placeholder="search.placeholder" placeholder="ابحث عن شخصية أو حدث أو دولة">
+               data-i18n-placeholder="search.placeholder" placeholder="Search people, events, states">
         <ul class="search-results" id="searchResults" role="listbox" hidden></ul>
       </div>
       <button class="icon-btn" id="installBtn" type="button" data-i18n-title="app.install" hidden>
@@ -97,7 +99,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
       </button>
       <label class="select-wrap">
-        <span class="sr-only" data-i18n="lang.label">اللغة</span>
+        <span class="sr-only" data-i18n="lang.label">Language</span>
         <select id="langSelect"></select>
       </label>
     </div>
@@ -124,11 +126,11 @@
       <p class="rl-note" data-i18n="rel.note"></p>
     </section>
     <div class="cmp-bar" id="cmpBar" hidden>
-      <label for="cmpYear" data-i18n="compare.with">قارن بخريطة</label>
+      <label for="cmpYear" data-i18n="compare.with">Compare with the map of</label>
       <select id="cmpYear"></select>
       <button type="button" class="cmp-close" id="cmpClose" data-i18n-title="compare.close">×</button>
     </div>
-    <div class="map-loading" id="mapLoading" hidden><span class="spinner"></span><span data-i18n="map.loading">جارٍ تحميل الحدود…</span></div>
+    <div class="map-loading" id="mapLoading" hidden><span class="spinner"></span><span data-i18n="map.loading">Loading borders…</span></div>
 
     <section class="tour" id="tour" hidden data-i18n-aria="tour.open">
       <div class="tour-head">
@@ -142,10 +144,10 @@
           <p class="tour-text" id="tourText"></p>
         </div>
         <div class="tour-nav">
-          <button type="button" class="tour-prev" id="tourPrev" data-i18n="tour.prev">السابق</button>
+          <button type="button" class="tour-prev" id="tourPrev" data-i18n="tour.prev">Back</button>
           <span class="tour-count" id="tourCount"></span>
           <button type="button" class="speak tour-speak" id="tourSpeak" aria-pressed="false" hidden data-i18n-title="speak.tourHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="spk-waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect class="spk-stop" x="14.5" y="8.5" width="7" height="7" rx="1.2" fill="currentColor"/></svg><span data-i18n="speak.tour"></span></button>
-          <button type="button" class="tour-next" id="tourNext" data-i18n="tour.next">التالي</button>
+          <button type="button" class="tour-next" id="tourNext" data-i18n="tour.next">Next</button>
         </div>
       </div>
     </section>
@@ -157,15 +159,15 @@
         <button class="close" type="button" id="quizClose" data-i18n-title="quiz.close">×</button>
       </div>
       <div class="quiz-body" id="quizSetup" hidden>
-        <h2 class="quiz-label" id="quizLevelLabel" data-i18n="quiz.level">المستوى</h2>
+        <h2 class="quiz-label" id="quizLevelLabel" data-i18n="quiz.level">Level</h2>
         <div class="quiz-choice" id="quizLevels" role="group" aria-labelledby="quizLevelLabel"></div>
         <p class="quiz-hint" id="quizLevelHint"></p>
-        <h2 class="quiz-label" id="quizEraLabel" data-i18n="quiz.era">الحقبة</h2>
+        <h2 class="quiz-label" id="quizEraLabel" data-i18n="quiz.era">Era</h2>
         <div class="quiz-choice" id="quizEras" role="group" aria-labelledby="quizEraLabel"></div>
         <p class="quiz-hint" id="quizBest"></p>
         <div class="tour-nav">
           <span></span>
-          <button type="button" class="tour-next" id="quizStart" data-i18n="quiz.start">ابدأ</button>
+          <button type="button" class="tour-next" id="quizStart" data-i18n="quiz.start">Start</button>
         </div>
       </div>
       <div class="quiz-body" id="quizPlay" hidden>
@@ -173,7 +175,7 @@
         <ol class="quiz-options" id="quizOptions"></ol>
         <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
         <div class="tour-nav">
-          <button type="button" id="quizSettings" hidden data-i18n="quiz.settings">تغيير المستوى أو الحقبة</button>
+          <button type="button" id="quizSettings" hidden data-i18n="quiz.settings">Change level or era</button>
           <button type="button" class="tour-next" id="quizNext" hidden></button>
         </div>
       </div>
@@ -182,12 +184,12 @@
     <aside class="side-panel" id="sidePanel">
       <div class="panel-head">
         <div class="panel-tabs" role="tablist">
-          <button type="button" role="tab" class="panel-tab" id="tabEra" aria-selected="true" aria-controls="itemList"><h2 data-i18n="panel.title">في هذه الحقبة</h2></button>
+          <button type="button" role="tab" class="panel-tab" id="tabEra" aria-selected="true" aria-controls="itemList"><h2 data-i18n="panel.title">In this era</h2></button>
           <button type="button" role="tab" class="panel-tab" id="tabDay" aria-selected="false" aria-controls="dayPane" tabindex="-1">
-            <span data-i18n="day.tab">في مثل هذا اليوم</span> <span class="fav-count" id="dayCount"></span>
+            <span data-i18n="day.tab">On this day</span> <span class="fav-count" id="dayCount"></span>
           </button>
           <button type="button" role="tab" class="panel-tab" id="tabFav" aria-selected="false" aria-controls="favPane" tabindex="-1">
-            <span class="panel-tab-star" aria-hidden="true">★</span><span data-i18n="fav.tab">المفضلة</span> <span class="fav-count" id="favCount"></span>
+            <span class="panel-tab-star" aria-hidden="true">★</span><span data-i18n="fav.tab">Favourites</span> <span class="fav-count" id="favCount"></span>
           </button>
         </div>
         <details class="era-note" id="eraNote" hidden>
@@ -202,18 +204,18 @@
           <p class="bc-note" data-i18n="big.note"></p>
         </details>
         <div class="filters" role="group" data-i18n-aria="panel.filters">
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="person" data-i18n="filter.persons">شخصيات</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="event" data-i18n="filter.events">أحداث</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="labels" data-i18n="filter.labels">أسماء الدول</button>
-          <button type="button" class="chip is-on" aria-pressed="true" data-filter="places" data-i18n="filter.places">المدن والطرق</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="living" data-i18n="filter.living">الأحياء فقط</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="women" data-i18n="filter.women">النساء فقط</button>
-          <button type="button" class="chip chip-more" id="moreLayersBtn" aria-expanded="false" aria-controls="moreLayers"><span data-i18n="filter.more">طبقات أخرى</span></button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter="person" data-i18n="filter.persons">People</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter="event" data-i18n="filter.events">Events</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter="labels" data-i18n="filter.labels">State names</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter="places" data-i18n="filter.places">Cities &amp; routes</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="living" data-i18n="filter.living">Living people only</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="women" data-i18n="filter.women">Women only</button>
+          <button type="button" class="chip chip-more" id="moreLayersBtn" aria-expanded="false" aria-controls="moreLayers"><span data-i18n="filter.more">More layers</span></button>
         </div>
         <div class="more-layers" id="moreLayers" hidden>
-          <h3 id="layersKinds" data-i18n="layers.kinds">أنواع الشخصيات والأحداث</h3>
+          <h3 id="layersKinds" data-i18n="layers.kinds">Kinds of people and events</h3>
           <div class="legend-cats" id="legendCats" role="group" aria-labelledby="layersKinds"></div>
-          <h3 id="layersAlso" data-i18n="layers.also">على الخريطة أيضًا</h3>
+          <h3 id="layersAlso" data-i18n="layers.also">Also on the map</h3>
           <div class="layer-chips" id="layerChips" role="group" aria-labelledby="layersAlso"></div>
         </div>
       </div>
@@ -222,40 +224,40 @@
         <div class="fav-shared" id="favShared" hidden>
           <p id="favSharedText"></p>
           <div class="fav-shared-actions">
-            <button type="button" class="btn" id="favKeep" data-i18n="fav.keep">أضفها إلى مفضلتي</button>
-            <button type="button" class="link-btn" id="favBack" data-i18n="fav.back">العودة إلى قائمتي</button>
+            <button type="button" class="btn" id="favKeep" data-i18n="fav.keep">Add them to my favourites</button>
+            <button type="button" class="link-btn" id="favBack" data-i18n="fav.back">Back to my list</button>
           </div>
         </div>
         <ul class="item-list fav-list" id="favList"></ul>
-        <p class="empty" id="favEmpty" data-i18n="fav.empty">لا شيء هنا بعد. اضغط النجمة في أي بطاقة لتحفظها هنا.</p>
-        <div class="fav-actions" id="favActions"><button type="button" class="btn" id="favShare" data-i18n="fav.share">مشاركة هذه القائمة</button></div>
+        <p class="empty" id="favEmpty" data-i18n="fav.empty">Nothing here yet. Tap the star on any card to keep it here.</p>
+        <div class="fav-actions" id="favActions"><button type="button" class="btn" id="favShare" data-i18n="fav.share">Share this list</button></div>
       </div>
       <div class="fav-pane day-pane" id="dayPane" role="tabpanel" aria-labelledby="tabDay">
-        <p class="day-none" id="dayNone" hidden data-i18n="day.none">لا شيء في الأطلس في مثل هذا اليوم. هذا أقرب يوم بعده:</p>
+        <p class="day-none" id="dayNone" hidden data-i18n="day.none">Nothing in the atlas happened on this day. The next day that has something:</p>
         <p class="day-date" id="dayDate"></p>
-        <button type="button" class="day-back" id="dayBack" hidden data-i18n="day.backToday">عودة إلى اليوم</button>
+        <button type="button" class="day-back" id="dayBack" hidden data-i18n="day.backToday">Back to today</button>
         <ul class="item-list fav-list" id="dayList"></ul>
-        <p class="day-note" data-i18n="day.note">التواريخ بالتقويم الميلادي، من ويكي بيانات.</p>
+        <p class="day-note" data-i18n="day.note">Dates from Wikidata: Julian before 15 October 1582, Gregorian after.</p>
       </div>
-      <p class="empty" id="emptyList" hidden data-i18n="panel.empty">لا توجد شخصيات أو أحداث مسجّلة قرب هذا التاريخ.</p>
+      <p class="empty" id="emptyList" hidden data-i18n="panel.empty">No people or events recorded near this date.</p>
       <details class="legend" id="legend">
-        <summary data-i18n="legend.title">مفتاح الخريطة</summary>
+        <summary data-i18n="legend.title">Map key</summary>
         <div class="legend-keys">
-          <span class="lk"><span class="lk-person" aria-hidden="true"></span><span data-i18n="legend.person">شخصية (صورة أو أول حرف)</span></span>
-          <span class="lk"><span class="lk-event" aria-hidden="true">◆</span><span data-i18n="legend.event">حدث</span></span>
-          <span class="lk"><span class="lk-state" aria-hidden="true"></span><span data-i18n="legend.state">دولة أو حضارة (اضغط لمعرفة المزيد)</span></span>
-          <span class="lk"><span class="lk-people" aria-hidden="true"></span><span data-i18n="legend.people">شعب أو ثقافة (اسم بخط أخف)</span></span>
-          <span class="lk"><span class="lk-city" aria-hidden="true"></span><span data-i18n="legend.city">مدينة كبرى</span></span>
-          <span class="lk"><span class="lk-route" aria-hidden="true"></span><span data-i18n="type.route.trade">طريق تجاري</span></span>
-          <span class="lk"><span class="lk-route route-sea" aria-hidden="true"></span><span data-i18n="type.route.sea">طريق بحري</span></span>
-          <span class="lk"><span class="lk-route route-pilgrimage" aria-hidden="true"></span><span data-i18n="type.route.pilgrimage">طريق الحج</span></span>
-          <span class="lk"><span class="lk-journey journey-journey" aria-hidden="true"></span><span data-i18n="type.journey.journey">رحلة</span></span>
-          <span class="lk"><span class="lk-journey journey-campaign" aria-hidden="true"></span><span data-i18n="type.journey.campaign">حملة عسكرية</span></span>
-          <span class="lk"><span class="lk-modern" aria-hidden="true"></span><span data-i18n="legend.modern">حدود اليوم (عند تفعيلها من زر الطبقات)</span></span>
-          <span class="lk"><span class="lk-region region-crusader" aria-hidden="true"></span><span data-i18n="type.region.crusader">دولة صليبية</span></span>
-          <span class="lk"><span class="lk-region region-state" aria-hidden="true"></span><span data-i18n="legend.region">دولة لا ترسمها خرائط الحدود</span></span>
-          <span class="lk"><span class="lk-region region-occupied" aria-hidden="true"></span><span data-i18n="type.region.occupied">أرض محتلة (القانون الدولي)</span></span>
-          <span class="lk"><span class="lk-region region-nsgt" aria-hidden="true"></span><span data-i18n="type.region.nsgt">إقليم غير متمتع بالحكم الذاتي (الأمم المتحدة)</span></span>
+          <span class="lk"><span class="lk-person" aria-hidden="true"></span><span data-i18n="legend.person">Person (picture or initial)</span></span>
+          <span class="lk"><span class="lk-event" aria-hidden="true">◆</span><span data-i18n="legend.event">Event</span></span>
+          <span class="lk"><span class="lk-state" aria-hidden="true"></span><span data-i18n="legend.state">State or civilization (click for details)</span></span>
+          <span class="lk"><span class="lk-people" aria-hidden="true"></span><span data-i18n="legend.people">People or culture (lighter name)</span></span>
+          <span class="lk"><span class="lk-city" aria-hidden="true"></span><span data-i18n="legend.city">Major city</span></span>
+          <span class="lk"><span class="lk-route" aria-hidden="true"></span><span data-i18n="type.route.trade">Trade route</span></span>
+          <span class="lk"><span class="lk-route route-sea" aria-hidden="true"></span><span data-i18n="type.route.sea">Sea route</span></span>
+          <span class="lk"><span class="lk-route route-pilgrimage" aria-hidden="true"></span><span data-i18n="type.route.pilgrimage">Hajj route</span></span>
+          <span class="lk"><span class="lk-journey journey-journey" aria-hidden="true"></span><span data-i18n="type.journey.journey">Journey</span></span>
+          <span class="lk"><span class="lk-journey journey-campaign" aria-hidden="true"></span><span data-i18n="type.journey.campaign">Military campaign</span></span>
+          <span class="lk"><span class="lk-modern" aria-hidden="true"></span><span data-i18n="legend.modern">Today’s borders (turn on under “More layers”)</span></span>
+          <span class="lk"><span class="lk-region region-crusader" aria-hidden="true"></span><span data-i18n="type.region.crusader">Crusader state</span></span>
+          <span class="lk"><span class="lk-region region-state" aria-hidden="true"></span><span data-i18n="legend.region">State the border maps leave out</span></span>
+          <span class="lk"><span class="lk-region region-occupied" aria-hidden="true"></span><span data-i18n="type.region.occupied">Occupied territory (international law)</span></span>
+          <span class="lk"><span class="lk-region region-nsgt" aria-hidden="true"></span><span data-i18n="type.region.nsgt">Non-self-governing territory (UN)</span></span>
         </div>
       </details>
     </aside>
@@ -289,8 +291,8 @@
         <div class="info-life" id="infoLife" hidden>
           <p id="infoLifeText"></p>
           <div class="info-life-nav">
-            <button type="button" id="lifePrev"><span class="chev chev-start" aria-hidden="true"></span><span data-i18n="life.prev">الخريطة السابقة</span></button>
-            <button type="button" id="lifeNext"><span data-i18n="life.next">الخريطة التالية</span><span class="chev chev-end" aria-hidden="true"></span></button>
+            <button type="button" id="lifePrev"><span class="chev chev-start" aria-hidden="true"></span><span data-i18n="life.prev">Earlier map</span></button>
+            <button type="button" id="lifeNext"><span data-i18n="life.next">Later map</span><span class="chev chev-end" aria-hidden="true"></span></button>
           </div>
           <div class="life-area" id="lifeArea" hidden>
             <p class="life-shapes-title" data-i18n="area.title"></p>
@@ -343,7 +345,7 @@
           <ul class="rel-list" id="infoRelList"></ul>
         </section>
         <p class="info-extract" id="infoExtract"></p>
-        <a class="info-link" id="infoLink" target="_blank" rel="noopener" hidden data-i18n="info.readMore">اقرأ المزيد في ويكيبيديا</a>
+        <a class="info-link" id="infoLink" target="_blank" rel="noopener" hidden data-i18n="info.readMore">Read more on Wikipedia</a>
         <button class="info-herebtn" type="button" id="infoHereBtn" hidden><span aria-hidden="true">⌖</span> <span data-i18n="here.cardBtn"></span></button>
         <p class="info-credit" id="infoCredit" hidden></p>
         <p class="info-source" id="infoSource" hidden></p>
@@ -354,9 +356,9 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
   <div class="export-menu" id="exportMenu" role="menu" hidden>
-    <button type="button" role="menuitem" id="exportSave" data-i18n="export.save">حفظ صورة للخريطة</button>
-    <button type="button" role="menuitem" id="exportPrint" data-i18n="export.print">طباعة الخريطة</button>
-    <button type="button" role="menuitem" id="exportPoster" data-i18n="export.poster">حفظ ملصق للطباعة</button>
+    <button type="button" role="menuitem" id="exportSave" data-i18n="export.save">Save as a picture</button>
+    <button type="button" role="menuitem" id="exportPrint" data-i18n="export.print">Print the map</button>
+    <button type="button" role="menuitem" id="exportPoster" data-i18n="export.poster">Save a poster for printing</button>
   </div>
   <img class="print-picture" id="printPicture" alt="" hidden>
 
@@ -381,7 +383,7 @@
 
   <dialog class="about" id="about" aria-labelledby="aboutTitle">
     <div class="about-head">
-      <h2 id="aboutTitle" data-i18n="about.title">عن الأطلس</h2>
+      <h2 id="aboutTitle" data-i18n="about.title">About the atlas</h2>
       <button class="close" type="button" id="aboutClose" data-i18n-title="common.close">×</button>
     </div>
     <div class="about-body">
@@ -419,10 +421,10 @@
         <li><a href="https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f" target="_blank" rel="noopener">historical-basemaps</a> <bdi>(GPL-3.0)</bdi>: <span data-i18n="about.srcBorders"></span></li>
         <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> <bdi>(public domain)</bdi>: <span data-i18n="about.srcNE"></span></li>
         <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener" data-i18n="about.wikipedia"></a> <bdi>(CC BY-SA 4.0)</bdi>: <span data-i18n="about.srcWiki"></span></li>
-        <li><a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> (with GEBCO, NOAA and National Geographic): <span data-i18n="about.srcTiles"></span></li>
         <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> <bdi>(BSD-2-Clause)</bdi>: <span data-i18n="about.srcLeaflet"></span></li>
         <li><a href="https://github.com/aliftype/amiri" target="_blank" rel="noopener">Amiri</a>, <a href="https://github.com/IBM/plex" target="_blank" rel="noopener">IBM Plex Sans Arabic</a> <bdi>(SIL OFL 1.1)</bdi>: <span data-i18n="about.srcFonts"></span></li>
       </ul>
+      <p><a href="privacy.html" data-i18n="about.privacy">Privacy</a></p>
     </div>
   </dialog>
   <dialog class="about family-tree" id="familyTree" aria-labelledby="ftTitle">
@@ -484,7 +486,7 @@
   </dialog>
   <dialog class="about help-dlg" id="helpDlg" aria-labelledby="helpTitle">
     <div class="about-head">
-      <h2 id="helpTitle" data-i18n="help.title">كيف تستخدم الأطلس</h2>
+      <h2 id="helpTitle" data-i18n="help.title">How to use the atlas</h2>
       <button class="close" type="button" id="helpClose" data-i18n-title="common.close">×</button>
     </div>
     <div class="about-body">
@@ -575,29 +577,38 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
       <form class="year-jump" id="yearForm" autocomplete="off">
-        <input id="yearInput" type="text" inputmode="numeric" data-i18n-placeholder="tl.yearPlaceholder" data-i18n-aria="tl.yearPlaceholder" placeholder="سنة">
+        <input id="yearInput" type="text" inputmode="numeric" data-i18n-placeholder="tl.yearPlaceholder" data-i18n-aria="tl.yearPlaceholder" placeholder="Year">
         <select id="eraSelect" data-i18n-aria="tl.era"></select>
         <select id="calSelect" data-i18n-aria="tl.calendar"></select>
-        <button type="submit" class="btn" data-i18n="tl.go">انتقال</button>
+        <button type="submit" class="btn" data-i18n="tl.go">Go</button>
+        <button class="icon-btn cal-btn" id="calBtn" type="button" data-i18n-title="cal.title" aria-expanded="false" aria-controls="calOpts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19.5H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V12M4 10h16M8.5 3.5v4M15.5 3.5v4M18 15v6M15 18h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </form>
     </div>
 
     <div class="play-opts" id="playOpts" role="group" data-i18n-aria="play.options" hidden>
-      <div class="po-head" id="poSpeedHead" data-i18n="play.speed">السرعة</div>
+      <div class="po-head" id="poSpeedHead" data-i18n="play.speed">Speed</div>
       <div class="po-chips" id="poSpeed" role="group" aria-labelledby="poSpeedHead">
-        <button type="button" data-speed="smooth" data-i18n="play.smooth">انسيابي</button>
-        <button type="button" data-speed="1" data-i18n="play.year">سنة سنة</button>
-        <button type="button" data-speed="10" data-i18n="play.decade">عقدًا عقدًا</button>
-        <button type="button" data-speed="100" data-i18n="play.century">قرنًا قرنًا</button>
+        <button type="button" data-speed="smooth" data-i18n="play.smooth">Smooth</button>
+        <button type="button" data-speed="1" data-i18n="play.year">Year by year</button>
+        <button type="button" data-speed="10" data-i18n="play.decade">Decade by decade</button>
+        <button type="button" data-speed="100" data-i18n="play.century">Century by century</button>
       </div>
-      <label class="po-check"><input type="checkbox" id="poPause"> <span data-i18n="play.pause">توقّف قليلًا عند كل خريطة حدود جديدة</span></label>
-      <div class="po-head" data-i18n="play.span">المدة</div>
+      <label class="po-check"><input type="checkbox" id="poPause"> <span data-i18n="play.pause">Pause at each new border map</span></label>
+      <div class="po-head" data-i18n="play.span">Span</div>
       <p class="po-span" id="poSpanText" aria-live="polite"></p>
       <div class="po-chips">
-        <button type="button" id="poFrom" data-i18n="play.from">ابدأ من هنا</button>
-        <button type="button" id="poTo" data-i18n="play.to">انتهِ هنا</button>
-        <button type="button" id="poClear" data-i18n="play.clear">الخط الزمني كله</button>
+        <button type="button" id="poFrom" data-i18n="play.from">Start here</button>
+        <button type="button" id="poTo" data-i18n="play.to">End here</button>
+        <button type="button" id="poClear" data-i18n="play.clear">Whole timeline</button>
       </div>
+    </div>
+
+    <div class="play-opts cal-opts" id="calOpts" role="group" aria-labelledby="calHead" hidden>
+      <div class="po-head" id="calHead" data-i18n="cal.title"></div>
+      <div id="calList"></div>
+      <p class="po-span" data-i18n="cal.hint"></p>
     </div>
 
     <div class="tl-track-wrap">
@@ -610,8 +621,7 @@
         <div class="tl-snaps" id="snaps"></div>
         <div class="tl-thumb" id="thumb"><span class="tl-thumb-label" id="thumbLabel"></span></div>
       </div>
-      <div class="tl-dyns" id="tlDyn" role="group" data-i18n-aria="dyn.caption"></div>
-      <div class="tl-ruler tl-ruler-hijri" id="rulerHijri"></div>
+      <div id="rulersAlt"></div>
     </div>
   </footer>
 

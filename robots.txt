@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://malogaily.github.io/historical-atlas/sitemap.xml
