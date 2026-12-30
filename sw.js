@@ -8,7 +8,7 @@
 // The list and version between the markers are written by tools/update_sw.py.
 
 // <precache>
-const VERSION = 'a68819eba7';
+const VERSION = 'ea79e790b5';
 const PRECACHE = [
   './',
   'assets/favicon.svg',

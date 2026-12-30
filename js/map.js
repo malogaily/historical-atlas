@@ -8,6 +8,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 
 // Portraits (42px and their ring) closer than this share one marker while the zoom is below 5.
 const CLUSTER_PX = 52;
+const CLUSTER_PX_PHONE = 58; // there events share a marker too, not only people
 const CLUSTER_BELOW = 5;
 
 const PHONE = matchMedia('(max-width: 600px)');
@@ -234,6 +235,12 @@ export class AtlasMap {
 
     this.baseKey = localStorage.getItem('atlas.base') || 'physical';
     this.bases = {};
+    this.setBase = (key) => {
+      for (const [k, layer] of Object.entries(this.bases)) if (k !== key) layer.remove();
+      this.bases[key].addTo(this.map);
+      this.baseKey = key;
+      try { localStorage.setItem('atlas.base', key); } catch { /* private mode */ }
+    };
     for (const [k, b] of Object.entries(BASES)) this.bases[k] = L.tileLayer(b.url, { ...b.opts, crossOrigin: 'anonymous', className: `base-${k}` });
     this.bases[this.baseKey]?.addTo(this.map) || this.bases.physical.addTo(this.map);
     this.map.on('baselayerchange', (e) => {
@@ -268,7 +275,7 @@ export class AtlasMap {
     // Battles and monuments: overlays with nothing of their own; the page shows the points (setPlaces).
     // A first visit starts with fewer layers on the map; whoever has been here keeps theirs.
     try {
-      if (['atlas.helpSeen', 'atlas.visits'].every((k) => localStorage.getItem(k) == null)) {
+      if (PHONE.matches || ['atlas.helpSeen', 'atlas.visits'].every((k) => localStorage.getItem(k) == null)) {
         for (const k of ['monuments', 'discoveries', 'literature']) if (localStorage.getItem(`atlas.${k}`) == null) localStorage.setItem(`atlas.${k}`, '0');
       }
     } catch { /* private mode */ }
@@ -314,7 +321,7 @@ export class AtlasMap {
     for (const [key, layer] of Object.entries(this.pointLayers)) if (this.show[key]) layer.addTo(this.map);
     this.bindKeys();
     this.setControls();
-    PHONE.addEventListener('change', () => this.leadCtl?.setPosition(this.leadPos()));
+    PHONE.addEventListener('change', () => { this.leadCtl?.setPosition(this.leadPos()); this.layoutItems(); });
   }
 
   /**
@@ -403,6 +410,7 @@ export class AtlasMap {
       this.onExport && { key: 'exportBtn', cls: 'export-btn', title: t('export.open'), on: this.onExport, pressed: null,
         svg: '<rect x="3.5" y="5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 15.5l4.6-4.4 3.4 3.1 2.6-2.3 5.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="8.8" r="1.4" fill="currentColor"/>' },
     ].filter(Boolean);
+    this.toolList = tools;
     const bar = (list, cls, position = pos) => {
       if (!list.length) return null;
       const Ctl = L.Control.extend({
@@ -1050,13 +1058,16 @@ export class AtlasMap {
   // card's person if they are among them, else the first. The rest are tucked away.
   clusterPeople(z) {
     const open = this.openItemId?.();
-    const people = [...this.markers.values()].filter((m) => m.person)
-      .sort((a, b) => (b.itemId === open) - (a.itemId === open))
+    const phone = PHONE.matches;
+    const px = phone ? CLUSTER_PX_PHONE : CLUSTER_PX;
+    const people = [...this.markers.values()].filter((m) => m.person || phone || m.tucked || m.cluster)
+      .sort((a, b) => (b.itemId === open) - (a.itemId === open) || b.person - a.person)
       .map((m) => ({ m, p: this.map.project(m.getLatLng(), z) }));
     const taken = new Set();
     for (const a of people) {
       if (taken.has(a.m)) continue;
-      const near = z >= CLUSTER_BELOW ? [a] : people.filter((b) => !taken.has(b.m) && a.p.distanceTo(b.p) < CLUSTER_PX);
+      const near = z >= CLUSTER_BELOW || !(a.m.person || phone) ? [a]
+        : people.filter((b) => !taken.has(b.m) && (b.m.person || phone) && a.p.distanceTo(b.p) < px);
       near.forEach((b) => { taken.add(b.m); b.m.tucked = b !== a; b.m.cluster = null; });
       if (near.length > 1) a.m.cluster = near.map((b) => b.m);
     }

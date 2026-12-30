@@ -210,11 +210,15 @@ export class Timeline {
     const placed = [];
     ticks.slice().sort((a, b) => a.pr - b.pr).forEach((tk) => {
       const x = tk.p * width;
-      if (placed.every((q) => Math.abs(q.p * width - x) >= minGap)) placed.push(tk);
+      // the labels at the ends are drawn inwards, so they need half a label more
+      const edge = (q) => (q.p < 0.04 || q.p > 0.96 ? minGap * 0.25 : 0);
+      if (placed.every((q) => Math.abs(q.p * width - x) >= minGap + Math.max(edge(q), edge(tk)))) placed.push(tk);
     });
     el.replaceChildren(...placed.map((tk) => {
       const d = document.createElement('div');
-      d.className = `tick${tk.mark ? ' tick-mark' : ''}`;
+      // a label at either end stays inside the screen
+      const end = this.css(tk.p);
+      d.className = `tick${tk.mark ? ' tick-mark' : ''}${parseFloat(end) < 4 ? ' tick-first' : parseFloat(end) > 96 ? ' tick-last' : ''}`;
       d.style.left = this.css(tk.p);
       d.innerHTML = `<span class="tick-n"></span> <span class="tick-era"></span>`;
       d.firstChild.textContent = tk.label;

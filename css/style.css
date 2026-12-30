@@ -1787,3 +1787,104 @@ html { scrollbar-color: var(--line) transparent; }
 @media (max-width: 600px) {
   body:is(.touring, .quizzing) .lead-ctl { display: none; }
 }
+
+/* ---------------------------------------------------------------- the calmer phone layout */
+.dock-btn { display: none; }
+.tick-first { transform: none; }
+.tick-last { transform: translateX(-100%); }
+.tick-first::after { left: 0 !important; }
+.tick-last::after { left: 100% !important; }
+.tool-sheet, .help-phone { display: none; }
+@media (max-width: 600px) {
+  /* header: the year (a tap types another), search and the language; the rest is in the tools sheet */
+  .top-actions :is(#themeBtn, #helpBtn, #panelToggle) { display: none; }
+  .cy-primary { font-size: 23px; }
+  .current-year { cursor: pointer; padding: 6px 4px; }
+  .top-actions { gap: 10px; }
+  .search input { width: 40px; height: 40px; }
+  .search-icon { inset-inline-start: 12px; }
+  .select-wrap select { max-width: 132px; height: 40px; padding-inline: 10px 6px; }
+
+  /* the map: the list in one corner, the tools in the other, zoom above them */
+  .dock-btn {
+    position: absolute; z-index: 1001; bottom: 28px; display: inline-flex; align-items: center; gap: 8px;
+    max-width: calc(50% - 16px); min-height: 46px; padding: 0 16px 0 13px; border: 1px solid var(--line); border-radius: 99px;
+    background: var(--paper); color: var(--ink); box-shadow: var(--shadow); font: 600 14.5px/1.15 var(--font-ui); cursor: pointer;
+    --focus: var(--accent-ink);
+  }
+  [dir="rtl"] .dock-btn { padding: 0 13px 0 16px; }
+  .dock-btn svg { flex: none; width: 21px; height: 21px; color: var(--accent-ink); }
+  .dock-list { inset-inline-start: 10px; }
+  .dock-tools { inset-inline-end: 10px; }
+  body:is(.touring, .quizzing) .dock-list, body.quizzing .dock-tools,
+  main:has(> .cmp-bar:not([hidden])) .dock-btn, main:has(> .welcome:not([hidden])) .dock-btn { display: none; }
+  .leaflet-control-container :is(.lead-ctl, .leaflet-control-layers) { display: none; }
+  /* a tool that is on keeps its button, to switch it off */
+  .leaflet-bar.tools-ctl:not(:has([aria-pressed="true"])), .tools-ctl button:not([aria-pressed="true"]) { display: none; }
+  .leaflet-bar.tools-ctl .cmp-btn { display: none; } /* the compare bar has its own */
+  .leaflet-bar.tools-ctl { grid-template-columns: auto; }
+  .help-phone { display: flex; }
+  main:has(~ .timeline.is-jumping) .dock-btn { display: none; }
+  .leaflet-bar.tools-ctl button { border: 0; border-radius: 8px; }
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-bottom: 64px; }
+  .leaflet-bottom.leaflet-left .leaflet-control-zoom.leaflet-control { margin-bottom: 84px; }
+  /* and stands between the tools and the zoom buttons */
+  .leaflet-bottom .leaflet-bar.tools-ctl:has(:is(.globe-btn, .here-btn, .tour-btn, .dyn-btn)[aria-pressed="true"]) { margin-bottom: 64px; }
+  .leaflet-bottom.leaflet-left .leaflet-bar.tools-ctl:has(:is(.globe-btn, .here-btn, .dyn-btn)[aria-pressed="true"]) { margin-bottom: 84px; }
+  .leaflet-bottom:has(.tools-ctl :is(.globe-btn, .here-btn, .dyn-btn)[aria-pressed="true"]) .leaflet-control-zoom.leaflet-control { margin-bottom: 10px; }
+  .leaflet-bar.tools-ctl:not(:has(:not(.cmp-btn)[aria-pressed="true"])) { display: none; }
+  main:has(> .welcome:not([hidden])) .leaflet-control-zoom { display: none; }
+  .map-badge { top: 10px; bottom: auto; }
+  .map-badge.is-same { display: none; }
+
+  /* smaller markers; small towns wait until you zoom in */
+  .mk-person .mk-dot { width: 38px; height: 38px; }
+  .leaflet-container.z-low .city:not(.pt, [data-size="2"], [data-size="3"], [data-size="4"]) { display: none; }
+  .leaflet-container.z-low .is-selected.city { display: block !important; }
+
+  /* the timeline: larger buttons, and only what can be read or used at this size */
+  .tl-controls { gap: 14px; }
+  .tl-controls > .icon-btn { width: 44px; height: 44px; }
+  .tl-controls > .icon-btn.play { width: 50px; height: 50px; }
+  .tl-marks, .tl-snaps { display: none; }
+  .tl-track:not(.is-dragging) .tl-thumb-label { display: none; }
+  .tl-track.is-dragging .tl-thumb-label { padding: 3px 12px; font-size: 16px; }
+  .tl-thumb::after { width: 28px; height: 28px; left: -14px; margin-top: -14px; }
+
+  .tool-sheet {
+    width: 100%; max-width: none; max-height: 85dvh; margin: auto 0 0; padding: 0 14px calc(16px + env(safe-area-inset-bottom));
+    border: 0; border-radius: 18px 18px 0 0; background: var(--paper); color: var(--ink); overflow-y: auto; --focus: var(--accent-ink);
+  }
+  .tool-sheet[open] { display: block; animation: sheet-in .2s ease; }
+  .tool-sheet::backdrop { background: rgba(20, 14, 8, .45); }
+  .tool-sheet .about-head { padding: 12px 4px 8px; border: 0; }
+  .tool-sheet .about-head .close { width: 40px; height: 40px; }
+  .tool-sheet h3 { margin: 16px 4px 8px; font-size: 14px; color: var(--ink-2); }
+  .ts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ts-grid button, .ts-bases button {
+    border: 1px solid var(--paper-3); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 600 13px/1.25 var(--font-ui); cursor: pointer;
+  }
+  .ts-grid button {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px; min-width: 0; min-height: 86px;
+    padding: 12px 5px 9px; text-align: center; overflow-wrap: anywhere; hyphens: auto;
+  }
+  .ts-grid svg { flex: none; width: 25px; height: 25px; color: var(--accent-ink); }
+  .ts-bases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ts-bases button { min-height: 44px; padding: 4px 6px; }
+  .tool-sheet button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+  .tool-sheet button[aria-pressed="true"] svg { color: inherit; }
+}
+@media (max-width: 600px) {
+  .toast { bottom: 250px; width: max-content; max-width: calc(100vw - 32px); border-radius: 18px; text-align: center; }
+  .side-panel .panel-tabs { gap: 10px; }
+  .side-panel #tabEra h2 { font-size: 17.5px; }
+  .side-panel :is(#tabDay, #tabFav) { font-size: 13.5px; }
+}
+@media (max-width: 370px) {
+  .ts-grid button, .ts-bases button { font-size: 12px; padding-inline: 3px; }
+  .side-panel .panel-tabs { gap: 7px; }
+  .side-panel #tabEra h2 { font-size: 16px; }
+  .side-panel :is(#tabDay, #tabFav) { font-size: 12.5px; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .tool-sheet[open] { animation: none; } }
+@media print { .dock-btn { display: none !important; } }

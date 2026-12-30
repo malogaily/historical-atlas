@@ -291,10 +291,16 @@ async function updateBorders() {
   }
 }
 
+// On a phone the note on the map's year shows only when it isn't the year shown.
+function syncBadge() {
+  $('bordersBadge').classList.toggle('is-same', state.borderYear === state.year);
+}
+
 function renderBadge() {
   const badge = $('bordersBadge');
   if (state.borderYear == null) return;
   badge.textContent = t('map.bordersAsOf', { year: fmtGreg(state.borderYear) });
+  syncBadge();
   badge.hidden = Boolean(state.compare); // the divider's tags say it in compare mode
   if (state.compare != null) updateCompare();
 }
@@ -1911,6 +1917,7 @@ function renderYear() {
   const lead = calLead(g, alt);
   $('cyPrimary').textContent = lead;
   $('cySecondary').textContent = calText(g, alt).split(' · ').filter((x) => x !== lead).join(' · ');
+  syncBadge();
   renderEra();
   renderBigCities();
   if (state.open?.kind === 'polity') { renderRulers().catch(console.error); renderPolityMedia().catch(console.error); renderPolityReligion(); }
@@ -3716,9 +3723,56 @@ async function printPicture() {
   window.print();
 }
 
+const isPhone = () => matchMedia('(max-width: 600px)').matches;
+
+/** The phone's tools sheet: every map tool with its name, then the night theme, the guide and the base map. */
+function openToolSheet() {
+  const dlg = $('toolSheet');
+  const tile = ({ svg, title, pressed, on }) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span></span>`;
+    b.lastChild.textContent = title;
+    if (pressed != null) b.setAttribute('aria-pressed', String(pressed));
+    b.addEventListener('click', () => { dlg.close(); on(); });
+    return b;
+  };
+  const own = (id, title) => ({
+    svg: [...$(id).querySelectorAll('svg')].find((s) => getComputedStyle(s).display !== 'none')?.innerHTML || '', title, on: () => $(id).click(),
+  });
+  $('toolGrid').replaceChildren(...[
+    ...atlas.toolList.map((x) => ({
+      ...x,
+      // "What happened here? (click a spot on the map)": the hint comes when it is chosen
+      title: x.title.replace(/\s*[(（].*$/, ''),
+      // only a tool that stays on says so
+      pressed: ['compareBtn', 'globeBtn', 'hereBtn'].includes(x.key) ? atlas[x.key]?.getAttribute('aria-pressed') === 'true' : null,
+    })),
+    { ...own('themeBtn', t('theme.night')), pressed: isDark() },
+    own('helpBtn', t('help.open')),
+  ].map(tile));
+  $('toolBases').replaceChildren(...Object.keys(atlas.bases).map((k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t(`base.${k}`);
+    b.setAttribute('aria-pressed', String(atlas.baseKey === k));
+    b.addEventListener('click', () => { atlas.setBase(k); dlg.close(); });
+    return b;
+  }));
+  dlg.showModal();
+}
+
+function bindDock() {
+  const dlg = $('toolSheet');
+  $('dockTools').addEventListener('click', openToolSheet);
+  $('dockList').addEventListener('click', () => $('panelToggle').click());
+  $('toolSheetClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+}
+
 function setExportMenu(open) {
   const menu = $('exportMenu');
-  const btn = atlas.exportBtn;
+  const btn = isPhone() ? $('dockTools') : atlas.exportBtn;
   if (open) {
     const b = btn.getBoundingClientRect();
     menu.hidden = false;
@@ -3726,6 +3780,10 @@ function setExportMenu(open) {
     const rtl = dir() === 'rtl';
     menu.style.top = `${Math.max(8, Math.min(b.top + b.height / 2 - m.height / 2, innerHeight - m.height - 8))}px`;
     menu.style.left = `${rtl ? b.right + 8 : b.left - m.width - 8}px`;
+    if (isPhone()) { // above its button, not beside it
+      menu.style.top = `${Math.max(8, b.top - m.height - 8)}px`;
+      menu.style.left = `${rtl ? b.left : b.right - m.width}px`;
+    }
     menu.querySelector('button').focus();
   } else {
     if (menu.contains(document.activeElement)) btn?.focus();
@@ -3735,6 +3793,7 @@ function setExportMenu(open) {
 }
 
 function initExport() {
+  bindDock();
   const menu = $('exportMenu');
   $('exportSave').addEventListener('click', () => { setExportMenu(false); savePicture(); });
   $('exportPrint').addEventListener('click', () => { setExportMenu(false); printPicture(); });
@@ -4136,6 +4195,8 @@ function bindControls() {
     else $('jumpBtn').focus({ preventScroll: true });
   };
   $('jumpBtn').addEventListener('click', () => setJump(!jumpOpen()));
+  // the year in a phone's header opens it too
+  document.querySelector('.current-year').addEventListener('click', () => { if (isPhone()) setJump(!jumpOpen()); });
   // On a phone the map credits fold into one line: the first tap opens them, a tap outside a link folds them.
   document.addEventListener('click', (e) => {
     const box = e.target.closest?.('.leaflet-control-attribution');
