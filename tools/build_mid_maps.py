@@ -8,7 +8,7 @@ maps share one set of base shapes, so a map for a year in between is put togethe
 each state takes its shape from the map whose borders it had in that year (merging or splitting
 where needed) and the name and ruling power it had then (SUBJECTO, shown on the card as "part of").
 
-It writes world_1950, 1956, 1961 to 1967, 1976, 1983, 1992, 2006 and 2008 and adds them to data/snapshots.json. It also
+It writes world_1950, 1956, 1961 to 1976, 1983, 1992, 2006 and 2008 and adds them to data/snapshots.json. It also
 corrects the 1960 map, which shows that year's colonies as independent. Two lines are drawn here,
 roughly: North/South Vietnam along the 17th parallel and the 1967-90 border between the two Yemens.
 Run tools/patch_borders.py first (the 1960 and 1994 maps it fixes are used here) and build_1945_map.py, whose lists of
@@ -411,6 +411,7 @@ def late_names_1967(m1967, w):
     setgeom(m, tanzania, unary_union([m.geom(tanzania), *[g for g in getattr(islands, 'geoms', [islands]) if g.area > 0.01]]))
     add(m, 'Spanish Morocco', take(m, w.geom('Spanish Morocco').buffer(0.01), ['Morocco']), ES)     # Ifni, Spanish until 1969
     for old, new, power, title in [('Namibia', 'South West Africa', 'South Africa', 'South West Africa'),  # renamed 1968
+                                   ('French Somaliland', AFARS, FR, AFARS),
                                    ('Belize', 'British Honduras', UK, 'British Honduras')]:                 # renamed 1973
         m.rename(old, new, power)
         article(m, new, title)
@@ -451,12 +452,209 @@ def islands_and_rulers(m, year, w):
             m.subject(power, *names)
     own_the_nameless(m, w, {})
     if 1992 <= year < 2006:                                 # one state until June 2006, called Serbia and Montenegro from 2003
-        m.merge('Federal Republic of Yugoslavia', ['Serbia', 'Montenegro'])
-        article(m, 'Federal Republic of Yugoslavia', 'Serbia and Montenegro')
+        name = 'Serbia and Montenegro' if year >= 2003 else 'Federal Republic of Yugoslavia'
+        m.merge(name, ['Serbia', 'Montenegro'])
+        article(m, name, 'Serbia and Montenegro')
     return m
 
 
+AFARS = 'French Territory of the Afars and the Issas'        # French Somaliland from July 1967 to 1977
+
+
+def maps_1968_1975(m1967, m1976):
+    """(year, map) at the end of each year from 1968 to 1975, each made from the year before.
+    Shapes that change (Bangladesh, Cyprus) come from the finished 1976 map."""
+    from build_1914_map import add
+    from build_late_1800s_maps import tidy
+    m = Map(m1967.gj)
+
+    def free(*names):
+        m.free(*names)
+        for f in m.named(*names):                           # no longer the article on the colony
+            f['properties'].pop('wikipedia', None)
+
+    free('Swaziland')
+    m.rename('Spanish Guinea', 'Equatorial Guinea')
+    m.rename('South West Africa', 'Namibia', 'South Africa')    # renamed by the United Nations
+    yield 1968, Map(m.gj)
+
+    m.merge('Morocco', ['Morocco', 'Spanish Morocco'])      # Ifni
+    tidy(m)
+    yield 1969, Map(m.gj)
+
+    free('Tonga', 'Fiji')
+    m.rename('Muscat and Oman', 'Oman')
+    yield 1970, Map(m.gj)
+
+    land = m.geom('Pakistan')
+    m.drop('Pakistan')
+    east = m1976.geom('Bangladesh')
+    add(m, 'Bangladesh', east)
+    add(m, 'Pakistan', land.difference(east.buffer(0.02)))
+    free('Qatar')
+    m.rename('Trucial States', 'United Arab Emirates')
+    m.rename('Democratic Republic of the Congo', 'Zaire')
+    tidy(m)
+    yield 1971, Map(m.gj)
+
+    m.rename('Ceylon', 'Sri Lanka')
+    yield 1972, Map(m.gj)
+
+    free('Bahamas')
+    m.rename('British Honduras', 'Belize', UK)
+    yield 1973, Map(m.gj)
+
+    free('Grenada', 'Niue')
+    m.rename('Portuguese Guinea', 'Guinea-Bissau')          # declared 1973, recognised by Portugal in 1974
+    m.drop('Cyprus')                                        # divided since the summer of 1974
+    m.feats.extend(copy.deepcopy(m1976.named('Cyprus', 'Turkish Cypriot-administered area')))
+    tidy(m)
+    yield 1974, Map(m.gj)
+
+    # Timor stays Portuguese under Indonesian occupation (December), Western Sahara Spanish until February 1976
+    free('Angola', 'Mozambique', 'Papua New Guinea', 'Suriname')
+    m.rename('Dahomey', 'Benin')
+    yield 1975, Map(m.gj)
+
+
+# ---- the years between the maps above: each year in which a border, a name or a ruling power changed, made from
+# the map before it. Shapes that change are taken from the finished map that follows, so nothing is drawn anew.
+
+def bring(m, source, names, power=None, instead=()):
+    """Take states over from another map, in place of the ones named in `instead`."""
+    m.drop(*names, *instead)
+    for n in names:
+        found = copy.deepcopy(source.named(n))
+        if not found:
+            raise SystemExit(f'no state named {n} to take over')
+        m.feats.extend(found)
+    if power:
+        m.subject(power, *names)
+
+
+def release(m, *names):
+    """Independent from now on: its own ruler, and no longer the article on the colony."""
+    for n in names:
+        if not m.named(n):
+            raise SystemExit(f'no state named {n}')
+    m.free(*names)
+    for f in m.named(*names):
+        f['properties'].pop('wikipedia', None)
+
+
+def maps_1946_1949(m1945, m1950):
+    from build_1914_map import add
+    from build_late_1800s_maps import article, setgeom, tidy
+    m = Map(m1945.gj)
+    release(m, 'Philippines', 'Transjordan')
+    yield 1946, Map(m.gj)
+
+    bring(m, m1950, ['India', 'Pakistan'], instead=['British Raj'])
+    bring(m, m1950, ['Greece'], instead=['Dodecanese Islands'])
+    saar = m1950.geom('Saar Protectorate')
+    setgeom(m, 'Germany (France)', m.geom('Germany (France)').difference(saar))
+    bring(m, m1950, ['Saar Protectorate'])
+    tidy(m)
+    yield 1947, Map(m.gj)
+
+    bring(m, m1950, ['Burma', 'Ceylon'])
+    bring(m, m1950, ['Korea, Republic of', "Korea, Democratic People's Republic of"], instead=['Korea (USA)', 'Korea (USSR)'])
+    # the lines of the armistice of 1949; Transjordan held the West Bank
+    bring(m, m1950, ['Israel', 'Gaza Strip', 'Jordan'], instead=['Mandatory Palestine', 'Transjordan'])
+    m.rename('Jordan', 'Transjordan')
+    article(m, 'Transjordan', 'Emirate of Transjordan')
+    tidy(m)
+    yield 1948, Map(m.gj)
+
+    m.rename('Transjordan', 'Jordan')
+    article(m, 'Jordan', 'Jordan')
+    bring(m, m1950, ['Canada'], instead=['Dominion of Newfoundland'])
+    bring(m, m1950, ['East Germany', 'West Germany'], instead=['Germany (Soviet)', 'Germany (UK)', 'Germany (USA)', 'Germany (France)'])
+    mainland = m.geom('Republic of China (1912–1949)' if m.named('Republic of China (1912–1949)') else 'Republic of China')
+    bring(m, m1950, ['Taiwan'], instead=['Republic of China'])
+    add(m, 'China', mainland.difference(m1950.geom('Taiwan').buffer(0.02)), None, 'China')      # Tibet until 1950
+    bring(m, m1950, ['Vietnam'], instead=['Tonkin', 'Annam', 'Cochin China'])
+    tidy(m)
+    yield 1949, Map(m.gj)
+
+
+def maps_1951_1954(m1950, m1956):
+    m = Map(m1950.gj)
+    bring(m, m1956, ['China'], instead=['Tibet'])
+    bring(m, m1956, ['Libya'], instead=['Cyrenaica', 'Tripolitania', 'Fezzan'])
+    bring(m, m1956, ['Mozambique'], instead=['Portuguese East Africa'])
+    yield 1951, Map(m.gj)
+    bring(m, m1956, ['Japan', 'Eritrea'])
+    yield 1952, Map(m.gj)
+    bring(m, m1956, ['Laos', 'Cambodia'])
+    yield 1953, Map(m.gj)
+    bring(m, m1956, ['North Vietnam', 'South Vietnam'], instead=['Vietnam'])
+    bring(m, m1956, ['Suriname', 'Netherlands Antilles'], instead=['Dutch Guiana', 'Curaçao and Dependencies'])
+    yield 1954, Map(m.gj)
+
+
+def maps_1957_1959(m1956, m1960):
+    from build_1914_map import add
+    from build_late_1800s_maps import setgeom, tidy
+    m = Map(m1956.gj)
+    bring(m, m1960, ['Ghana'], instead=['Gold Coast'])
+    bring(m, m1960, ['Malaya'])
+    bring(m, m1960, ['West Germany'], instead=['Saar Protectorate'])
+    yield 1957, Map(m.gj)
+
+    bring(m, m1960, ['United Arab Republic'], instead=['Egypt', 'Syria'])
+    west = m.geom('French West Africa').difference(m1960.geom('Guinea').buffer(0.01))
+    bring(m, m1960, ['Guinea'])
+    setgeom(m, 'French West Africa', west)
+    tidy(m)
+    yield 1958, Map(m.gj)
+
+    # republics of the French Community; Senegal and the Sudanese Republic formed the Mali Federation
+    bring(m, m1960, ['Mauritania', 'Niger', 'Upper Volta', 'Dahomey', 'Ivory Coast'], FR, ['French West Africa'])
+    add(m, 'Mali Federation', m1960.geom('Senegal', 'Mali'), FR, 'Mali Federation')
+    bring(m, m1960, ['Chad', 'Central African Republic', 'Congo', 'Gabon'], FR, ['French Equatorial Africa'])
+    tidy(m)
+    yield 1959, Map(m.gj)
+
+
+def maps_1977_1981(m1976):
+    m = Map(m1976.gj)
+    m.rename(AFARS, 'Djibouti')
+    yield 1977, Map(m.gj)
+    release(m, 'Dominica')
+    yield 1978, Map(m.gj)
+    release(m, 'Saint Lucia', 'Saint Vincent and the Grenadines')
+    yield 1979, Map(m.gj)
+    m.rename('Rhodesia', 'Zimbabwe')
+    yield 1980, Map(m.gj)
+    release(m, 'Belize', 'Antigua and Barbuda')
+    yield 1981, Map(m.gj)
+
+
+def maps_1984_1991(m1983, m1992):
+    from build_1914_map import add
+    from build_late_1800s_maps import tidy
+    m = Map(m1983.gj)
+    release(m, 'Brunei')
+    m.rename('Upper Volta', 'Burkina Faso')
+    yield 1984, Map(m.gj)
+    bring(m, m1992, ['Palestine'], instead=['Palestinian territories'])     # the name used at the UN from December 1988
+    yield 1988, Map(m.gj)
+    yield 1989, Map(m.gj)                                                   # Burma is Myanmar (data/corrections.json)
+    release(m, 'Namibia')
+    bring(m, m1992, ['Yemen'], instead=['North Yemen', 'South Yemen'])
+    bring(m, m1992, ['Germany'], instead=['East Germany', 'West Germany'])
+    yield 1990, Map(m.gj)
+    m = Map(m1992.gj)                                       # end of 1991: no Soviet Union; Bosnia left Yugoslavia in 1992
+    rest = m.geom('Federal Republic of Yugoslavia', 'Bosnia and Herzegovina')
+    m.drop('Federal Republic of Yugoslavia', 'Bosnia and Herzegovina')
+    add(m, 'Yugoslavia', rest)
+    tidy(m)
+    yield 1991, Map(m.gj)
+
+
 def main():
+    from build_late_1800s_maps import article
     ORIG.mkdir(exist_ok=True)
     for y in (1960, 1994, 2000, 2010, 2011):                # kept as they were before this script changed them
         if not (ORIG / f'world_{y}.geojson').exists():
@@ -488,7 +686,11 @@ def main():
     m.rename('Tripolitana (UK Lybia)', 'Tripolitania', UK)
     m.rename('Fezzan (Frech Lybia)', 'Fezzan', FR)
     m.carve('Indonesia', timor, 'Portuguese Timor', PT)
-    fix_1950s(m, 1950).save(1950)
+    as_1950 = fix_1950s(m, 1950)
+    tibet = Map(load(BORDERS / 'world_1945.geojson'))       # joined to China by the agreement of May 1951
+    as_1950.split('China', tibet.geom('Tibet'), 'Tibet', 'China')
+    bring(as_1950, tibet, ['Tibet'])
+    as_1950.save(1950)
 
     # ---- 1956: Indochina divided, Libya, Sudan, Morocco and Tunisia independent
     m1950 = Map(m.gj)
@@ -499,7 +701,8 @@ def main():
     m.free('Laos', 'Cambodia', 'Sudan', 'Tunisia', 'Morocco')
     m.merge('Libya', ['Cyrenaica', 'Tripolitania', 'Fezzan'])
     m.subject('Ethiopia', 'Eritrea')                        # federated with Ethiopia 1952
-    fix_1950s(m, 1956).save(1956)
+    as_1956 = fix_1950s(m, 1956)
+    as_1956.save(1956)
     del m1950
 
     # ---- 1960: as it was that year
@@ -546,10 +749,14 @@ def main():
     common_cold_war(m, m1960)
     m.subject('South Africa', 'Namibia')
     m.rename('Zimbabwe', 'Rhodesia', UK)
-    m.subject(FR, 'Djibouti')                               # 1977
+    m.rename('Djibouti', AFARS, FR)                         # independent 1977
+    article(m, AFARS, AFARS)
     m.subject(UK, 'Belize', 'Brunei')
     m.rename('Burkina Faso', 'Upper Volta')
-    islands_and_rulers(m, 1976, as_1967).save(1976)
+    as_1976 = islands_and_rulers(m, 1976, as_1967)
+    as_1976.save(1976)
+    for y, between in maps_1968_1975(as_1967, as_1976):
+        between.save(y)
 
     # ---- 1983: Zimbabwe independent; Cold War borders unchanged
     m = Map(m1994.gj)
@@ -557,32 +764,43 @@ def main():
     m.subject('South Africa', 'Namibia')
     m.subject(UK, 'Brunei')                                 # January 1984
     m.rename('Burkina Faso', 'Upper Volta')                 # renamed August 1984
-    islands_and_rulers(m, 1983, as_1967).save(1983)
+    as_1983 = islands_and_rulers(m, 1983, as_1967)
+    as_1983.save(1983)
 
     # ---- 1992: Soviet Union and Yugoslavia gone; Czechoslovakia and Ethiopia still whole
     m = Map(m1994.gj)
     m.merge('Czechoslovakia', ['Czech Republic', 'Slovakia'])
     m.merge('Ethiopia', ['Ethiopia', 'Eritrea'])
-    islands_and_rulers(m, 1992, as_1967).save(1992)
+    as_1992 = islands_and_rulers(m, 1992, as_1967)
+    as_1992.save(1992)
 
     # ---- the dataset's own late maps (from their untouched copies)
     islands_and_rulers(Map(m1994.gj), 1994, as_1967).save(1994)
     # 2006 is the 2000 map with Montenegro apart (3 June 2006), 2008 the 2010 map with Kosovo (17 February 2008)
-    for y, source in ((2000, 2000), (2006, 2000), (2008, 2010), (2010, 2010), (2011, 2011)):
+    # 1993 is the 1994 map, 1997 the same with Hong Kong returned, 1999 the 2000 map with East Timor under the UN
+    for y, source in ((1993, 1994), (1997, 1994), (1999, 2000), (2000, 2000), (2003, 2000), (2006, 2000), (2008, 2010), (2010, 2010), (2011, 2011)):
         islands_and_rulers(Map(load(ORIG / f'world_{source}.geojson')), y, as_1967).save(y)
+
+    # ---- the years between, back to 1945
+    as_1945 = Map(load(BORDERS / 'world_1945.geojson'))     # corrected before by build_1945_map.py
+    between = [*maps_1946_1949(as_1945, as_1950), *maps_1951_1954(as_1950, as_1956), *maps_1957_1959(as_1956, as_1960),
+               *maps_1977_1981(as_1976), *maps_1984_1991(as_1983, as_1992)]
+    for y, made in between:
+        made.save(y)
 
     snaps_path = ROOT / 'data' / 'snapshots.json'
     snaps = load(snaps_path)
     have = {s['year'] for s in snaps['snapshots']}
-    for y in (1950, 1956, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1976, 1983, 1992, 2006, 2008):
+    for y in (*[y for y, _ in between], 1950, 1956, *range(1961, 1977), 1983, 1992, 1993, 1997, 1999, 2003, 2006, 2008):
         if y not in have:
             snaps['snapshots'].append({'year': y, 'file': f'world_{y}.geojson'})
     snaps['snapshots'].sort(key=lambda s: s['year'])
     for s in snaps['snapshots']:                            # drawn like the map before it: playing says nothing
-        if s['year'] == 2010:
+        if s['year'] in (1994, 2000, 2010):
             s['same'] = True
     snaps_path.write_text(json.dumps(snaps, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('maps written: 1950 1956 1960-1967 1976 1983 1992 1994 2000 2006 2008 2010 2011')
+    print('maps written:', *sorted({y for y, _ in between} | {1950, 1956, 1983, 1992, 1993, 1994, 1997, 1999, 2000, 2003, 2006, 2008, 2010, 2011}
+                                   | set(range(1960, 1977))))
 
 
 if __name__ == '__main__':

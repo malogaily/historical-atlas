@@ -4647,7 +4647,7 @@ async function boot() {
 
 // Every card says where what it shows comes from: the Wikipedia article for the text and picture,
 // the border map for a state, and our own changes to that map where there are any.
-const BUILT_MAPS = new Set([1950, 1956, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1976, 1983, 1992, 2006, 2008, 2011]); // tools/build_mid_maps.py, patch_borders.py
+const BUILT_MAPS = new Set([1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1958, 1959, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1983, 1984, 1988, 1989, 1990, 1991, 1992, 1993, 1997, 1999, 2003, 2006, 2008, 2011]); // tools/build_mid_maps.py, patch_borders.py
 const PATCHED_MAPS = new Set([1960, 1994, 2000, 2010]); // tools/patch_borders.py, Natural Earth
 const REDRAWN_MAPS = new Set([1880, 1900, 1914, 1920, 1930, 1938, 1945]); // tools/build_africa_maps.py, build_1914_map.py, build_1920_map.py, build_1930s_maps.py, build_late_1800s_maps.py, build_1945_map.py
 const DATASET_URL = 'https://github.com/aourednik/historical-basemaps';
