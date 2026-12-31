@@ -121,6 +121,11 @@
      "file": "Flag of the Second Spanish Republic.svg"
     },
     {
+     "start": 1939,
+     "end": 1945,
+     "file": "Flag of Spain (1938–1945).svg"
+    },
+    {
      "start": 1945,
      "end": 1977,
      "file": "Flag of Spain (1945–1977).svg"
@@ -232,6 +237,11 @@
      "start": 1919,
      "end": 1933,
      "file": "Flag of Germany.svg"
+    },
+    {
+     "start": 1933,
+     "end": 1935,
+     "file": "Flag of Germany (1933–1935).svg"
     },
     {
      "start": 1949,
@@ -795,6 +805,26 @@
      "start": 1941,
      "end": 1974,
      "file": "Flag of Ethiopia (1897–1974).svg"
+    },
+    {
+     "start": 1974,
+     "end": 1975,
+     "file": "Flag of Ethiopia (1974–1975).svg"
+    },
+    {
+     "start": 1975,
+     "end": 1987,
+     "file": "Flag of Ethiopia (1975–1987).svg"
+    },
+    {
+     "start": 1987,
+     "end": 1991,
+     "file": "Flag of Ethiopia (1987–1991).svg"
+    },
+    {
+     "start": 1991,
+     "end": 1996,
+     "file": "Flag of Ethiopia (1991–1996).svg"
     },
     {
      "start": 1996,

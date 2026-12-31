@@ -8,7 +8,7 @@ maps share one set of base shapes, so a map for a year in between is put togethe
 each state takes its shape from the map whose borders it had in that year (merging or splitting
 where needed) and the name and ruling power it had then (SUBJECTO, shown on the card as "part of").
 
-It writes world_1950, 1956, 1961, 1967, 1976, 1983 and 1992 and adds them to data/snapshots.json. It also
+It writes world_1950, 1956, 1961 to 1967, 1976, 1983, 1992, 2006 and 2008 and adds them to data/snapshots.json. It also
 corrects the 1960 map, which shows that year's colonies as independent. Two lines are drawn here,
 roughly: North/South Vietnam along the 17th parallel and the 1967-90 border between the two Yemens.
 Run tools/patch_borders.py first (the 1960 and 1994 maps it fixes are used here) and build_1945_map.py, whose lists of
@@ -321,6 +321,11 @@ def late_names_1960(m):
         if n and p.get('SUBJECTO') != n and not has(m, n) and make_valid(shape(f['geometry'])).intersection(everything).area < 1e-3:
             m.feats.append(copy.deepcopy(f))
     setgeom(m, 'Greece', unary_union([m.geom('Greece'), w.geom('Greece').difference(everything.buffer(0.01))]))
+    drawn = everything.buffer(0.03)
+    for n in ('Sweden', 'USSR'):                            # Gotland and the Kuril Islands
+        g = w.geom(n)
+        lost = [p for p in getattr(g, 'geoms', [g]) if p.intersection(drawn).area < p.area * 0.1]
+        setgeom(m, n, unary_union([m.geom(n), *lost]))
     own_the_nameless(m, w, {})
     tidy(m)
     return m
@@ -347,14 +352,118 @@ def map_1961(m1960, before):
     return m
 
 
+def maps_1962_1966(m1961, m1967):
+    """(year, map) at the end of each year from 1962 to 1966, each made from the year before."""
+    from build_1914_map import add
+    from build_late_1800s_maps import article, tidy
+    m = Map(m1961.gj)
+
+    def become(old, new, title, power=None):
+        m.rename(old, new, power)
+        article(m, new, title)
+
+    m.free('Algeria', 'Rwanda', 'Burundi', 'Uganda', 'Jamaica', 'Trinidad')
+    become('Western Samoa', 'Samoa', 'Samoa')
+    become('Kingdom of Yemen', 'North Yemen', 'Yemen Arab Republic')    # a republic from September
+    m.merge('Ethiopia', ['Ethiopia', 'Eritrea'])                        # annexed in November
+    article(m, 'Ethiopia', 'Ethiopian Empire')
+    # the Dutch handed it to the United Nations on 1 October, which gave it to Indonesia on 1 May 1963
+    become('Netherlands New Guinea', 'West New Guinea', 'United Nations Temporary Executive Authority')
+    tidy(m)
+    yield 1962, Map(m.gj)
+
+    m.free('Kenya', 'Sultanate of Zanzibar')
+    m.merge('Malaysia', ['Malaya', 'North Borneo', 'Sarawak'])
+    article(m, 'Malaysia', 'Malaysia')
+    m.merge('Indonesia', ['Indonesia', 'West New Guinea'])
+    article(m, 'Indonesia', 'Indonesia')
+    tidy(m)
+    yield 1963, Map(m.gj)
+
+    m.merge('Tanzania, United Republic of', ['Tanganyika', 'Sultanate of Zanzibar'])
+    article(m, 'Tanzania, United Republic of', 'Tanzania')
+    become('Nyasaland', 'Malawi', 'Malawi')
+    become('Northern Rhodesia', 'Zambia', 'Zambia')
+    become('Southern Rhodesia', 'Rhodesia', 'Rhodesia', UK)             # its own independence (1965) was not recognised
+    add(m, 'Malta', m1967.geom('Malta'), None, 'Malta')
+    tidy(m)
+    yield 1964, Map(m.gj)
+
+    become('Gambia', 'Gambia, The', 'The Gambia')
+    tidy(m)
+    yield 1965, Map(m.gj)
+
+    become('British Guiana', 'Guyana', 'Guyana')
+    become('Bechuanaland Protectorate', 'Botswana', 'Botswana')
+    become('Basutoland', 'Lesotho', 'Lesotho')
+    m.free('Barbados')
+    tidy(m)
+    yield 1966, Map(m.gj)
+
+
+def late_names_1967(m1967, w):
+    """What the 1994 shapes leave wrong for the end of 1967, put right from the finished 1966 map (w)."""
+    from build_1914_map import add
+    from build_late_1800s_maps import article, own_the_nameless, setgeom, take, tidy
+    m = Map(m1967.gj)
+    tanzania = 'Tanzania, United Republic of'
+    islands = w.geom(tanzania).difference(m.geom(tanzania).buffer(0.05))    # Zanzibar and Pemba
+    setgeom(m, tanzania, unary_union([m.geom(tanzania), *[g for g in getattr(islands, 'geoms', [islands]) if g.area > 0.01]]))
+    add(m, 'Spanish Morocco', take(m, w.geom('Spanish Morocco').buffer(0.01), ['Morocco']), ES)     # Ifni, Spanish until 1969
+    for old, new, power, title in [('Namibia', 'South West Africa', 'South Africa', 'South West Africa'),  # renamed 1968
+                                   ('Belize', 'British Honduras', UK, 'British Honduras')]:                 # renamed 1973
+        m.rename(old, new, power)
+        article(m, new, title)
+    ruled = {f['properties']['NAME']: f['properties']['SUBJECTO'] for f in w.feats if f['properties'].get('NAME')}
+    for f in m.feats:                                       # Puerto Rico, Greenland, French Guiana ...
+        n = f['properties'].get('NAME')
+        if n and f['properties'].get('SUBJECTO') == n and ruled.get(n, n) != n:
+            m.subject(ruled[n], n)
+    # Taiwan is there twice, once finer and without a name; Gotland is Swedish
+    own_the_nameless(m, w, {}, [(box(17.8, 56.7, 19.6, 58.2), 'Sweden')])
+    tidy(m)
+    return m
+
+
+# Who a territory belonged to from 1976 on, where the dataset leaves it out (until: the year it became independent)
+RULED_SINCE_1976 = [
+    ('United States', ['American Samoa', 'Puerto Rico', 'United States Virgin Islands'], None),
+    (FR, ['French Guiana', 'Guadeloupe', 'Martinique', 'Saint Barthelemy', 'Saint Martin', 'Wallis and Futuna Islands'], None),
+    ('Netherlands', ['Netherlands Antilles'], None),
+    ('Denmark', ['Greenland'], None),
+    (UK, ['Anguilla', 'Montserrat', 'Turks and Caicos Islands'], None),
+    (UK, ['Dominica'], 1978), (UK, ['Saint Lucia', 'Saint Vincent and the Grenadines'], 1979),
+    (UK, ['Antigua and Barbuda'], 1981), (UK, ['Saint Kitts and Nevis'], 1983),
+    ('China', ['Hong Kong'], None)]
+
+
+def islands_and_rulers(m, year, w):
+    """Maps from 1976 on: Zanzibar, the rulers of small territories, and islands without an owner,
+    the last two taken from the finished 1967 map (w)."""
+    from build_late_1800s_maps import article, own_the_nameless, setgeom
+    tanzania = 'Tanzania, United Republic of'
+    lost = w.geom(tanzania).difference(m.geom(tanzania).buffer(0.05))
+    lost = [g for g in getattr(lost, 'geoms', [lost]) if g.area > 0.01]
+    if lost:
+        setgeom(m, tanzania, unary_union([m.geom(tanzania), *lost]))
+    for power, names, until in RULED_SINCE_1976:
+        if (until is None or year < until) and not (power == 'China' and year < 1997):
+            m.subject(power, *names)
+    own_the_nameless(m, w, {})
+    if 1992 <= year < 2006:                                 # one state until June 2006, called Serbia and Montenegro from 2003
+        m.merge('Federal Republic of Yugoslavia', ['Serbia', 'Montenegro'])
+        article(m, 'Federal Republic of Yugoslavia', 'Serbia and Montenegro')
+    return m
+
+
 def main():
     ORIG.mkdir(exist_ok=True)
-    src1960 = ORIG / 'world_1960.geojson'
-    if not src1960.exists():
-        src1960.write_text((BORDERS / 'world_1960.geojson').read_text(encoding='utf-8'), encoding='utf-8')
+    for y in (1960, 1994, 2000, 2010, 2011):                # kept as they were before this script changed them
+        if not (ORIG / f'world_{y}.geojson').exists():
+            (ORIG / f'world_{y}.geojson').write_text((BORDERS / f'world_{y}.geojson').read_text(encoding='utf-8'), encoding='utf-8')
     m1945 = Map(load(ORIG / 'world_1945.geojson'))
-    m1960 = Map(load(src1960))
-    m1994 = Map(load(BORDERS / 'world_1994.geojson'))
+    m1960 = Map(load(ORIG / 'world_1960.geojson'))
+    m1994 = Map(load(ORIG / 'world_1994.geojson'))
     timor = east_timor_cut()
 
     # ---- 1950: partition of India, Israel, two Germanys, two Koreas, the People's Republic of China
@@ -401,7 +510,8 @@ def main():
     as_1960.save(1960)
 
     # ---- 1961: the union of Egypt and Syria is over
-    map_1961(as_1960, m).save(1961)
+    as_1961 = map_1961(as_1960, m)
+    as_1961.save(1961)
 
     # ---- 1967: after most of decolonisation, before the Gulf and Portuguese independences
     m = Map(m1994.gj)
@@ -426,7 +536,10 @@ def main():
     m.rename('Benin', 'Dahomey')
     m.rename('Burkina Faso', 'Upper Volta')
     m.rename('Sri Lanka', 'Ceylon')
-    m.save(1967)
+    for y, later in maps_1962_1966(as_1961, m):
+        later.save(y)
+    as_1967 = late_names_1967(m, later)
+    as_1967.save(1967)
 
     # ---- 1976: after Bangladesh, the Gulf states, the Portuguese colonies and Vietnam's reunification
     m = Map(m1994.gj)
@@ -436,7 +549,7 @@ def main():
     m.subject(FR, 'Djibouti')                               # 1977
     m.subject(UK, 'Belize', 'Brunei')
     m.rename('Burkina Faso', 'Upper Volta')
-    m.save(1976)
+    islands_and_rulers(m, 1976, as_1967).save(1976)
 
     # ---- 1983: Zimbabwe independent; Cold War borders unchanged
     m = Map(m1994.gj)
@@ -444,23 +557,32 @@ def main():
     m.subject('South Africa', 'Namibia')
     m.subject(UK, 'Brunei')                                 # January 1984
     m.rename('Burkina Faso', 'Upper Volta')                 # renamed August 1984
-    m.save(1983)
+    islands_and_rulers(m, 1983, as_1967).save(1983)
 
     # ---- 1992: Soviet Union and Yugoslavia gone; Czechoslovakia and Ethiopia still whole
     m = Map(m1994.gj)
     m.merge('Czechoslovakia', ['Czech Republic', 'Slovakia'])
     m.merge('Ethiopia', ['Ethiopia', 'Eritrea'])
-    m.save(1992)
+    islands_and_rulers(m, 1992, as_1967).save(1992)
+
+    # ---- the dataset's own late maps (from their untouched copies)
+    islands_and_rulers(Map(m1994.gj), 1994, as_1967).save(1994)
+    # 2006 is the 2000 map with Montenegro apart (3 June 2006), 2008 the 2010 map with Kosovo (17 February 2008)
+    for y, source in ((2000, 2000), (2006, 2000), (2008, 2010), (2010, 2010), (2011, 2011)):
+        islands_and_rulers(Map(load(ORIG / f'world_{source}.geojson')), y, as_1967).save(y)
 
     snaps_path = ROOT / 'data' / 'snapshots.json'
     snaps = load(snaps_path)
     have = {s['year'] for s in snaps['snapshots']}
-    for y in (1950, 1956, 1961, 1967, 1976, 1983, 1992):
+    for y in (1950, 1956, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1976, 1983, 1992, 2006, 2008):
         if y not in have:
             snaps['snapshots'].append({'year': y, 'file': f'world_{y}.geojson'})
     snaps['snapshots'].sort(key=lambda s: s['year'])
+    for s in snaps['snapshots']:                            # drawn like the map before it: playing says nothing
+        if s['year'] == 2010:
+            s['same'] = True
     snaps_path.write_text(json.dumps(snaps, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('maps written: 1950 1956 1960 1961 1967 1976 1983 1992')
+    print('maps written: 1950 1956 1960-1967 1976 1983 1992 1994 2000 2006 2008 2010 2011')
 
 
 if __name__ == '__main__':

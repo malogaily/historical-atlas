@@ -436,6 +436,74 @@
     }
    }
   },
+  "2006": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   },
+   "Zaire": {
+    "NAME": "Democratic Republic of the Congo",
+    "wiki": "Democratic Republic of the Congo",
+    "why": {
+     "ar": "غيّرت زائير اسمها إلى جمهورية الكونغو الديمقراطية في أيار/مايو 1997.",
+     "en": "Zaire took the name Democratic Republic of the Congo in May 1997.",
+     "fr": "Le Zaïre a pris le nom de République démocratique du Congo en mai 1997.",
+     "tr": "Zaire, Mayıs 1997’de Kongo Demokratik Cumhuriyeti adını aldı.",
+     "fa": "زئیر در مه ۱۹۹۷ نام جمهوری دموکراتیک کنگو را گرفت.",
+     "ur": "زائر نے مئی 1997 میں جمہوری جمہوریہ کانگو کا نام اختیار کیا۔",
+     "es": "Zaire adoptó el nombre de República Democrática del Congo en mayo de 1997.",
+     "de": "Zaire nahm im Mai 1997 den Namen Demokratische Republik Kongo an.",
+     "id": "Zaire berganti nama menjadi Republik Demokratik Kongo pada Mei 1997.",
+     "ru": "Заир принял название Демократическая Республика Конго в мае 1997 года."
+    }
+   }
+  },
+  "2008": {
+   "Burma": {
+    "NAME": "Myanmar",
+    "wiki": "Myanmar",
+    "why": {
+     "ar": "غيّرت بورما اسمها الرسمي إلى ميانمار سنة 1989، وهو الاسم المعتمد في الأمم المتحدة.",
+     "en": "Burma took the official name Myanmar in 1989, the name used at the UN.",
+     "fr": "La Birmanie a pris le nom officiel de Myanmar en 1989, nom utilisé à l’ONU.",
+     "tr": "Burma 1989’da resmî olarak Myanmar adını aldı; BM’de bu ad kullanılır.",
+     "fa": "برمه در ۱۹۸۹ نام رسمی میانمار را گرفت که در سازمان ملل به کار می‌رود.",
+     "ur": "برما نے 1989 میں سرکاری نام میانمار اختیار کیا، جو اقوام متحدہ میں استعمال ہوتا ہے۔",
+     "es": "Birmania adoptó el nombre oficial de Myanmar en 1989, el que usa la ONU.",
+     "de": "Birma nahm 1989 den offiziellen Namen Myanmar an, den die UN verwenden.",
+     "id": "Burma mengambil nama resmi Myanmar pada 1989, nama yang dipakai di PBB.",
+     "ru": "Бирма в 1989 году приняла официальное название Мьянма, которое используется в ООН."
+    }
+   },
+   "Zaire": {
+    "NAME": "Democratic Republic of the Congo",
+    "wiki": "Democratic Republic of the Congo",
+    "why": {
+     "ar": "غيّرت زائير اسمها إلى جمهورية الكونغو الديمقراطية في أيار/مايو 1997.",
+     "en": "Zaire took the name Democratic Republic of the Congo in May 1997.",
+     "fr": "Le Zaïre a pris le nom de République démocratique du Congo en mai 1997.",
+     "tr": "Zaire, Mayıs 1997’de Kongo Demokratik Cumhuriyeti adını aldı.",
+     "fa": "زئیر در مه ۱۹۹۷ نام جمهوری دموکراتیک کنگو را گرفت.",
+     "ur": "زائر نے مئی 1997 میں جمہوری جمہوریہ کانگو کا نام اختیار کیا۔",
+     "es": "Zaire adoptó el nombre de República Democrática del Congo en mayo de 1997.",
+     "de": "Zaire nahm im Mai 1997 den Namen Demokratische Republik Kongo an.",
+     "id": "Zaire berganti nama menjadi Republik Demokratik Kongo pada Mei 1997.",
+     "ru": "Заир принял название Демократическая Республика Конго в мае 1997 года."
+    }
+   }
+  },
   "2010": {
    "Burma": {
     "NAME": "Myanmar",

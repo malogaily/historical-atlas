@@ -54,7 +54,7 @@ layers on and an invitation to a guided tour.
   1938; the parts of China that Japan occupied are not. On the 1914 map Kars and Bessarabia
   are Russian, Eastern Thrace Ottoman and Lorraine German. Portuguese Timor is drawn on every map from 1880 to 1967.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
-  `tools/build_mid_maps.py` adds maps for 1950, 1956, 1961, 1967, 1976, 1983 and 1992, put together from
+  `tools/build_mid_maps.py` adds maps for 1950, 1956, 1961 to 1967, 1976, 1983 and 1992, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Germanys and two Koreas (1950), North
   and South Vietnam (1956–67), North and South Yemen (1967–83), Bangladesh (1976 on), the Soviet
   Union and Yugoslavia until 1983, Czechoslovakia and a united Ethiopia until 1992. Colonies show
@@ -63,8 +63,12 @@ layers on and an invitation to a guided tour.
   are drawn roughly by hand.
   The 1950, 1956 and 1960 maps have the names and ruling powers of the end of those years (Belgian Congo until
   1960, Tanganyika, Malaya without Borneo, Netherlands New Guinea,
-  Egypt and Syria joined in the United Arab Republic). The 1961 map
-  is there to end that union on time.
+  Egypt and Syria joined in the United Arab Republic). From
+  1961 to 1967 there is a map for every year, so that the union ends and each new state (Algeria 1962, Kenya
+  1963, Zambia 1964, Botswana 1966) begins on time. On the 1967 map Ifni is still Spanish and dependencies show their ruling power.
+  From 1976 on, `tools/build_mid_maps.py` also gives small territories their ruling power, puts Zanzibar back and
+  gives islands without an owner to their countries. Serbia and Montenegro are one state on the 1992,
+  1994 and 2000 maps; the 2006 map has Montenegro apart and the 2008 map Kosovo.
 - **Occupied territories:** hatched in red over the state they belong to under international law,
   for the years of the occupation, with the occupier and the legal basis (Security Council and
   General Assembly resolutions, the International Court of Justice) on each card: the West Bank and
@@ -271,7 +275,7 @@ layers on and an invitation to a guided tour.
   the timeline highlighted. A tap on a ruler moves the timeline into the reign. The links are made
   by `tools/build_ruler_family.py`.
 - **Flags by era:** a state's card shows the flag it used in the year on the timeline, with its
-  years, from `data/flags.json` (97 flags of 50 states, all on Wikimedia Commons). States that had
+  years, from `data/flags.json` (133 flags of 50 states, all on Wikimedia Commons). States that had
   no flag then show no flag, never a later one: the Ottoman card in 1600 has none, in 1900 it has
   the 1844 star and crescent.
 - **City names by era:** a city is labelled with the name it had in the year shown, in every
@@ -434,7 +438,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `data/journeys.json` | Journeys and campaigns: their years, names, descriptions and dated stops (a city id, a named place or an unnamed waypoint) |
 | `data/tours.json` | The guided tours: each stop's year, view, card and text in ten languages |
 | `data/snapshots.json` | Which border map exists for which year, and where to load it from |
-| `data/borders/` | The 56 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
+| `data/borders/` | The 63 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
 | `data/borders/lo/` | Light copies of them for the world view, made by `tools/build_lo_borders.py` |
 | `data/modern.json` | Present-day borders and country names for the Today's borders layer (from the 2011 border map) |
 | `data/corrections.json` | Our fixes to wrong labels in the border maps, each with its reason |
@@ -472,7 +476,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 
 Borders come from the open project
 [historical-basemaps](https://github.com/aourednik/historical-basemaps)
-(GPL-3.0): 48 world snapshots from 3000 BCE to 2010, six Cold War maps made from them (1950–1992) and a present-day map for 2011 on. The map shows the latest
+(GPL-3.0): 48 world snapshots from 3000 BCE to 2010, fourteen maps made from them (twelve for 1950–1992, 2006 and 2008) and a present-day map for 2011 on. The map shows the latest
 snapshot at or before the selected year, and the badge at the bottom of the map
 names that year.
 

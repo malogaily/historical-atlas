@@ -198,6 +198,26 @@
    "file": "world_1961.geojson"
   },
   {
+   "year": 1962,
+   "file": "world_1962.geojson"
+  },
+  {
+   "year": 1963,
+   "file": "world_1963.geojson"
+  },
+  {
+   "year": 1964,
+   "file": "world_1964.geojson"
+  },
+  {
+   "year": 1965,
+   "file": "world_1965.geojson"
+  },
+  {
+   "year": 1966,
+   "file": "world_1966.geojson"
+  },
+  {
    "year": 1967,
    "file": "world_1967.geojson"
   },
@@ -222,8 +242,17 @@
    "file": "world_2000.geojson"
   },
   {
+   "year": 2006,
+   "file": "world_2006.geojson"
+  },
+  {
+   "year": 2008,
+   "file": "world_2008.geojson"
+  },
+  {
    "year": 2010,
-   "file": "world_2010.geojson"
+   "file": "world_2010.geojson",
+   "same": true
   },
   {
    "year": 2011,
