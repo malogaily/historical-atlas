@@ -266,6 +266,7 @@
   "export.busy": "Bild wird erstellt…",
   "export.saved": "Bild gespeichert",
   "export.noTiles": "Ohne Grundkarte gespeichert: ihr Server erlaubt kein Kopieren",
+  "export.photos": "Fotos von Wikimedia Commons, zugeschnitten",
   "export.failed": "Das Bild konnte nicht erstellt werden",
   "about.title": "Über den Atlas",
   "about.intro": "Eine Weltkarte von 3000 v. Chr. bis heute. Bewegen Sie die Zeitleiste, um zu sehen, wie sich Staaten und Kulturen verändern, mit den wichtigsten Personen und Ereignissen dort, wo sie stattfanden.",

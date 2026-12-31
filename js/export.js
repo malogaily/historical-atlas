@@ -42,9 +42,13 @@ function loadImage(src) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.referrerPolicy = 'no-referrer';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
+      // a picture that fails or hangs is left out this time, and tried again for the next picture
+      const giveUp = () => { images.delete(src); resolve(null); };
+      const timer = setTimeout(giveUp, 8000);
+      img.onload = () => { clearTimeout(timer); resolve(img); };
+      img.onerror = () => { clearTimeout(timer); giveUp(); };
+      // Wikimedia lets a browser copy its thumbnails only at the plain address, without ?utm_…
+      img.src = /^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(src) ? src.split('?')[0] : src;
     }));
   }
   return images.get(src);
@@ -56,8 +60,18 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
 }
 
+const pictureOf = (cs) => /url\("?([^")]+)"?\)/.exec(cs.backgroundImage || '')?.[1];
+
+/** Whether any part of a marker is on the map's visible area (its wrapper itself has no size). */
+function onMap(el, box) {
+  return [el, ...el.querySelectorAll('*')].some((n) => {
+    const r = n.getBoundingClientRect();
+    return (r.width || r.height) && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom;
+  });
+}
+
 /** Draw one page element (a marker, a label or a part of one) and then its children. */
-async function drawElement(ctx, el, origin, stop) {
+async function drawElement(ctx, el, origin, stop, photos) {
   if (!visible(el)) return;
   const cs = getComputedStyle(el);
   const r = el.getBoundingClientRect();
@@ -66,7 +80,7 @@ async function drawElement(ctx, el, origin, stop) {
   const w = el.offsetWidth || r.width, h = el.offsetHeight || r.height;
   const bg = cs.backgroundColor;
   const hasBg = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg);
-  const url = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage || '')?.[1];
+  const url = pictureOf(cs);
   const borderTop = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none';
 
   if (hasBg || url || borderTop) {
@@ -88,7 +102,8 @@ async function drawElement(ctx, el, origin, stop) {
       ctx.fill();
     }
     if (url) {
-      const img = await loadImage(url);
+      // a portrait is drawn only if it is among those credited under the map
+      const img = el.classList.contains('has-img') ? photos.get(url) : await loadImage(url);
       if (img) {
         ctx.save();
         roundRect(ctx, -w / 2, -h / 2, w, h, radius);
@@ -136,7 +151,33 @@ async function drawElement(ctx, el, origin, stop) {
     }
     ctx.restore();
   }
-  for (const child of el.children) await drawElement(ctx, child, origin, stop);
+  for (const child of el.children) await drawElement(ctx, child, origin, stop, photos);
+}
+
+/** A striped fill (the <pattern>s of index.html) for a canvas, which cannot use url(#id) itself. */
+function hatchFill(ctx, url) {
+  const el = document.getElementById(url.match(/#([\w-]+)/)?.[1]);
+  const line = el?.querySelector('line');
+  if (!line) return 'transparent';
+  const K = 4; // drawn larger, so the stripes stay sharp in a big picture
+  const w = el.width.baseVal.value; const h = el.height.baseVal.value;
+  const tile = Object.assign(document.createElement('canvas'), { width: w * K, height: h * K });
+  const g = tile.getContext('2d');
+  const rect = el.querySelector('rect');
+  if (rect) {
+    const rs = getComputedStyle(rect);
+    g.globalAlpha = Number(rs.fillOpacity);
+    g.fillStyle = rs.fill;
+    g.fillRect(0, 0, tile.width, tile.height);
+  }
+  const ls = getComputedStyle(line);
+  g.globalAlpha = Number(ls.strokeOpacity);
+  g.fillStyle = ls.stroke;
+  g.fillRect(0, 0, (parseFloat(ls.strokeWidth) / 2) * K, tile.height); // the half of the line inside the tile
+  const pat = ctx.createPattern(tile, 'repeat');
+  const turn = el.patternTransform.baseVal.consolidate()?.matrix;
+  pat.setTransform(new DOMMatrix(turn ? [turn.a, turn.b, turn.c, turn.d, turn.e, turn.f] : undefined).scale(1 / K));
+  return pat;
 }
 
 function drawSvg(ctx, svg, origin, stop) {
@@ -157,7 +198,7 @@ function drawSvg(ctx, svg, origin, stop) {
     const opacity = paneAlpha * Number(cs.opacity || 1);
     if (cs.fill !== 'none' && Number(cs.fillOpacity) > 0) {
       ctx.globalAlpha = opacity * Number(cs.fillOpacity);
-      ctx.fillStyle = cs.fill;
+      ctx.fillStyle = cs.fill.startsWith('url(') ? hatchFill(ctx, cs.fill) : cs.fill;
       ctx.fill(p, cs.fillRule === 'evenodd' ? 'evenodd' : 'nonzero');
     }
     if (cs.stroke !== 'none' && Number(cs.strokeOpacity) > 0 && parseFloat(cs.strokeWidth) > 0) {
@@ -183,7 +224,29 @@ function drawGlobe(ctx, g, W, H) {
   ctx.drawImage(g.canvas, 0, 0, W, H);
 }
 
-async function drawMap(ctx, mapEl) {
+const marksOnMap = (mapEl) => {
+  const box = mapEl.getBoundingClientRect();
+  return [...mapEl.querySelectorAll('.leaflet-map-pane .leaflet-marker-icon')].filter((el) => onMap(el, box));
+};
+
+/** The portraits in view, asked for all at once: a Map of address to image, and whose each one is. */
+async function portraits(mapEl) {
+  const names = new Map();
+  for (const el of marksOnMap(mapEl)) {
+    for (const n of el.querySelectorAll('.has-img')) {
+      const url = visible(n) && pictureOf(getComputedStyle(n));
+      if (url && !names.has(url) && onMap(n, mapEl.getBoundingClientRect())) names.set(url, el.querySelector('.mk-name')?.textContent.trim() || '');
+    }
+  }
+  const photos = new Map();
+  await Promise.all([...names.keys()].map(async (url) => {
+    const img = await loadImage(url);
+    if (img) photos.set(url, img);
+  }));
+  return { photos, names };
+}
+
+async function drawMap(ctx, mapEl, photos) {
   const origin = mapEl.getBoundingClientRect();
   ctx.fillStyle = getComputedStyle(mapEl).backgroundColor;
   ctx.fillRect(0, 0, origin.width, origin.height);
@@ -192,6 +255,7 @@ async function drawMap(ctx, mapEl) {
     .map((p, i) => ({ p, z: Number(getComputedStyle(p).zIndex) || 0, i }))
     .sort((a, b) => a.z - b.z || a.i - b.i)
     .map((x) => x.p);
+  const marks = new Set(marksOnMap(mapEl));
   for (const pane of panes) {
     if (!visible(pane)) continue;
     if (pane.classList.contains('leaflet-tile-pane')) {
@@ -219,8 +283,8 @@ async function drawMap(ctx, mapEl) {
         ctx.restore();
       } else if (el.tagName === 'svg') {
         drawSvg(ctx, el, origin, mapEl);
-      } else if (el.classList.contains('leaflet-marker-icon')) {
-        await drawElement(ctx, el, origin, mapEl);
+      } else if (marks.has(el)) {
+        await drawElement(ctx, el, origin, mapEl, photos);
       }
     }
   }
@@ -287,7 +351,26 @@ export async function mapPicture(mapEl, info, { withTiles = true } = {}) {
     const itemRows = Math.ceil(poster.items.length / cols);
     posterH = 20 + (poster.heading ? 28 : 0) + textLines.length * 21 + (itemRows ? 20 + 26 + itemRows * 22 : 0) + 8;
   }
-  const footH = keyH + 26 + posterH;
+  // who took the portraits, as their licences ask: under the map's credit, in small letters
+  const { photos, names } = info.globe ? { photos: new Map(), names: new Map() } : await portraits(mapEl);
+  const PHOTO = 9.5;
+  let photoLines = [];
+  if (photos.size && info.creditsFor) {
+    const by = await info.creditsFor([...photos.keys()]);
+    const list = [...photos.keys()].filter((u) => !by.get(u).unknown)
+      .map((u) => `${names.get(u) ? `${names.get(u)}: ` : ''}\u2068${by.get(u).text}\u2069`);
+    measure.font = `400 ${PHOTO}px ${info.fonts.ui}`;
+    if (list.length) photoLines = wrapLines(measure, `${info.photosLabel}: ${list.join(' · ')}`, W - pad * 2, Infinity);
+  }
+  // a credit is kept in its own reading direction; one that runs over two lines, on both
+  let inside = false;
+  photoLines = photoLines.map((l) => {
+    const line = inside ? `\u2068${l}` : l;
+    inside = line.lastIndexOf('\u2068') > line.lastIndexOf('\u2069');
+    return inside ? `${line}\u2069` : line;
+  });
+  const photoH = photoLines.length ? photoLines.length * 13 + 6 : 0;
+  const footH = keyH + 26 + posterH + photoH;
 
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(W * s);
@@ -321,11 +404,11 @@ export async function mapPicture(mapEl, info, { withTiles = true } = {}) {
   ctx.rect(0, 0, W, H);
   ctx.clip();
   if (info.globe) drawGlobe(ctx, info.globe, W, H);
-  else if (withTiles) await drawMap(ctx, mapEl);
+  else if (withTiles) await drawMap(ctx, mapEl, photos);
   else {
     const tiles = mapEl.querySelector('.leaflet-tile-pane');
     tiles.style.visibility = 'hidden';
-    try { await drawMap(ctx, mapEl); } finally { tiles.style.visibility = ''; }
+    try { await drawMap(ctx, mapEl, photos); } finally { tiles.style.visibility = ''; }
   }
   ctx.restore();
 
@@ -411,7 +494,12 @@ export async function mapPicture(mapEl, info, { withTiles = true } = {}) {
   ctx.fillStyle = c.ink2;
   ctx.textAlign = rtl ? 'right' : 'left';
   ctx.textBaseline = 'middle';
+  // the credit is always whole: smaller letters where the picture is narrow
+  const cw = ctx.measureText(info.credit).width;
+  if (cw > W - pad * 2) ctx.font = ctx.font.replace(/([\d.]+)px/, (m, px) => `${Math.max(7, (px * (W - pad * 2)) / cw - 0.05).toFixed(2)}px`);
   ctx.fillText(wrapLine(ctx, info.credit, W - pad * 2), rtl ? W - pad : pad, headH + H + keyH + 10 + posterH);
+  ctx.font = `400 ${PHOTO}px ${info.fonts.ui}`;
+  photoLines.forEach((line, k) => ctx.fillText(line, rtl ? W - pad : pad, headH + H + keyH + posterH + 28 + k * 13));
 
   return new Promise((resolve, reject) => {
     try {

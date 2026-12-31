@@ -7,7 +7,7 @@ import { Timeline, yearToPos, posToYear, yearsPerFrac, MIN_YEAR, MAX_YEAR } from
 import { AtlasMap, CAT_GLYPH, featureSpot, polityHue } from './map.js';
 import { Globe } from './globe.js';
 import { loadNames, polityName, resolveMissing } from './names.js';
-import { summary, localizedSummary, imagePage } from './wiki.js';
+import { summary, localizedSummary, imagePage, imageCredits } from './wiki.js';
 import { initSearch } from './search.js';
 import { makeSheet } from './sheet.js';
 import { isDark, toggleTheme, onTheme } from './theme.js';
@@ -3663,10 +3663,11 @@ function pictureInfo() {
   const credit = (document.querySelector('.leaflet-control-attribution')?.textContent || '').replace(/^\s*Leaflet\s*\|\s*/, '');
   return {
     title: t('app.title'), year: $('cyPrimary').textContent, sub, credit, dir: dir(), keys,
+    photosLabel: t('export.photos'), creditsFor: imageCredits,
     fonts: { ui: v('--font-ui'), display: v('--font-display') },
     colours: {
       paper: v('--paper'), ink: v('--ink'), ink2: v('--ink-3'), line: v('--line'),
-      night: v('--night'), cream: v('--cream'), gold: v('--gold'), accent: v('--accent'),
+      night: v('--night'), cream: v('--cream'), gold: v('--gold'), accent: v('--accent-ink'),
     },
   };
 }
@@ -4647,7 +4648,8 @@ async function boot() {
 
 // Every card says where what it shows comes from: the Wikipedia article for the text and picture,
 // the border map for a state, and our own changes to that map where there are any.
-const BUILT_MAPS = new Set([1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1958, 1959, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1983, 1984, 1988, 1989, 1990, 1991, 1992, 1993, 1997, 1999, 2003, 2006, 2008, 2011]); // tools/build_mid_maps.py, patch_borders.py
+const BUILT_MAPS = new Set([1881, 1883, 1884, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899,
+  1901, 1902, 1903, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1916, 1917, 1918, 1919, 1921, 1922, 1923, 1924, 1925, 1926, 1929, 1932, 1933, 1935, 1936, 1937, 1939, 1940, 1941, 1942, 1943, 1944, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1958, 1959, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1983, 1984, 1988, 1989, 1990, 1991, 1992, 1993, 1997, 1999, 2003, 2006, 2008, 2011]); // tools/build_mid_maps.py, patch_borders.py
 const PATCHED_MAPS = new Set([1960, 1994, 2000, 2010]); // tools/patch_borders.py, Natural Earth
 const REDRAWN_MAPS = new Set([1880, 1900, 1914, 1920, 1930, 1938, 1945]); // tools/build_africa_maps.py, build_1914_map.py, build_1920_map.py, build_1930s_maps.py, build_late_1800s_maps.py, build_1945_map.py
 const DATASET_URL = 'https://github.com/aourednik/historical-basemaps';
@@ -4696,7 +4698,7 @@ function sourcesFor(open, loc) {
   if (open.kind === 'here') return bordersSource(state.borderYear) ? [{ label: t('source.borders'), text: 'historical-basemaps', href: DATASET_URL }, { label: t('source.places'), text: t('source.placesText') }] : [];
   const place = open.place;
   const extra = open.kind === 'city' && place.pop ? { label: t('source.pop'), text: t('source.popText') }
-    : open.kind === 'region' && place.kind === 'occupied' ? { label: t('source.law'), text: t('source.lawText') }
+    : open.kind === 'region' && place.kind === 'occupied' && place.start > 1946 ? { label: t('source.law'), text: t('source.lawText') }
     : open.kind === 'region' && place.kind === 'nsgt' ? { label: t('source.law'), text: t('source.nsgtText') }
     : null;
   return [wikiSource(place?.wiki, loc), extra];
@@ -5123,6 +5125,7 @@ function makeGlobe() {
       if (ev) openItem(ev, { focus: true });
       else openPlace(p, kind, { focus: true, at });
     },
+    openPlace: () => state.open?.place || null,
     picking: () => state.herePick,
     onTourStop: (i) => goTourStop(i),
     hidePoints: () => document.body.classList.contains('quiz-nomarks'),

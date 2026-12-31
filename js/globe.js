@@ -703,27 +703,53 @@ export class Globe {
     return seen;
   }
 
+  /**
+   * Closed rings for filling: points behind the globe are moved to its edge, so an area half out of
+   * sight is filled up to the edge. False when no part of it is in front.
+   */
+  traceArea(ctx, rings) {
+    const { cx, cy, r } = this.view;
+    const p0 = this.lat * RAD;
+    let any = false;
+    for (const ring of rings) {
+      const pts = ring.map(([lat, lng]) => this.project(lat, lng));
+      if (!pts.some(Boolean)) continue;
+      any = true;
+      pts.forEach((p, i) => {
+        let q = p;
+        if (!q) {
+          const phi = ring[i][0] * RAD; const dl = (ring[i][1] - this.lng) * RAD;
+          const x = Math.cos(phi) * Math.sin(dl);
+          const y = Math.cos(p0) * Math.sin(phi) - Math.sin(p0) * Math.cos(phi) * Math.cos(dl);
+          const d = Math.hypot(x, y) || 1;
+          q = { x: cx + (r * x) / d, y: cy - (r * y) / d };
+        }
+        if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y);
+      });
+      ctx.closePath();
+    }
+    return any;
+  }
+
   drawRegions(ctx, col) {
-    const { dpr } = this.view;
+    const { dpr, r } = this.view;
     this.regionHits = [];
+    const thin = clamp(r / dpr / 450, 0.4, 1); // on a small globe thick outlines would hide narrow areas
     for (const x of this.places || []) {
       if (x.kind !== 'region' || !x.shape) continue;
       const c = col.region[x.place.kind] || col.region.state;
+      const hatched = x.place.kind === 'occupied' || x.place.kind === 'nsgt';
       ctx.beginPath();
-      let whole = true;
-      for (const ring of x.shape.rings) {
-        const seen = this.tracePath(ctx, ring);
-        if (seen.some((q) => !q)) whole = false;
-        else ctx.closePath();
-      }
-      if (whole) {
-        ctx.fillStyle = x.place.kind === 'occupied' || x.place.kind === 'nsgt' ? this.hatch(ctx, c) : c;
-        ctx.globalAlpha = x.place.kind === 'occupied' || x.place.kind === 'nsgt' ? 0.9 : 0.28;
-        ctx.fill('evenodd');
-        ctx.globalAlpha = 1;
-      }
+      if (!this.traceArea(ctx, x.shape.rings)) continue; // all of it is behind the globe
+      ctx.fillStyle = hatched ? this.hatch(ctx, c) : c;
+      ctx.globalAlpha = hatched ? 0.9 : 0.28;
+      ctx.fill('evenodd');
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      for (const ring of x.shape.rings) this.tracePath(ctx, ring);
       ctx.strokeStyle = c;
-      ctx.lineWidth = 1.6 * dpr;
+      // the open card's area stands out, as on the flat map
+      ctx.lineWidth = (x.place === this.opts.openPlace?.() ? 3.5 : 1.6) * dpr * thin;
       ctx.stroke();
       this.regionHits.push(x);
     }
@@ -982,7 +1008,8 @@ export class Globe {
     if (best || !ll) return best;
     for (const x of this.regionHits || []) {
       const rings = x.shape.rings.map((ring) => ring.map(([la, ln]) => [ln, la]));
-      if (rings.some((ring) => inRing(ll.lng, ll.lat, ring))) return x;
+      // inside an odd number of rings, as it is filled: a hole in the area is not part of it
+      if (rings.filter((ring) => inRing(ll.lng, ll.lat, ring)).length % 2) return x;
     }
     return null;
   }

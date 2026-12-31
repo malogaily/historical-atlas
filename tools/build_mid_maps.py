@@ -20,7 +20,7 @@ import json
 import pathlib
 import sys
 
-from shapely.geometry import shape, Polygon, box
+from shapely.geometry import shape, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.validation import make_valid
 
@@ -148,7 +148,23 @@ class Map:
         self.add(host, g.difference(piece), found[0], found[0]['properties'].get('SUBJECTO'))
         self.add(name, piece, found[0], subject)
 
+    def missing_isles(self):
+        """Islands that several of the dataset's maps leave out go to the state on the mainland beside them."""
+        gj = load(ORIG / 'world_1938.geojson')
+        for around, mainland in ((box(21.5, 57.8, 23.6, 59.3), Point(25.5, 58.8)),     # Saaremaa and Hiiumaa
+                                 (box(14.5, 54.9, 15.3, 55.4), Point(9.2, 56.0)),        # Bornholm
+                                 (box(1.0, 38.5, 4.5, 40.3), Point(-3.7, 40.4))):        # the Balearic Islands
+            isles = unary_union([p for f in gj['features'] if f.get('geometry') for g in [make_valid(shape(f['geometry']))]
+                                 for p in getattr(g, 'geoms', [g]) if around.contains(p)])
+            land = [(f, make_valid(shape(f['geometry']))) for f in self.feats if f.get('geometry')]
+            if isles.is_empty or any(g.intersection(isles).area > isles.area / 5 for _, g in land):
+                continue
+            owner = next((f for f, g in land if f['properties'].get('NAME') and g.contains(mainland)), None)
+            if owner:
+                owner['geometry'] = rounded(unary_union([make_valid(shape(owner['geometry'])), isles]))
+
     def save(self, year):
+        self.missing_isles()
         for f in self.feats:
             if f.get('geometry'):
                 f['geometry'] = rounded(make_valid(shape(f['geometry'])))

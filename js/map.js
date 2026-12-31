@@ -1296,7 +1296,7 @@ export class AtlasMap {
     // The name sits on the area and is the keyboard way in.
     const name = L.marker(shape.label, {
       pane: 'cities', keyboard: true,
-      icon: L.divIcon({ className: 'region-wrap', iconSize: [0, 0], html: `<div class="region-name region-${region.kind}"></div>` }),
+      icon: L.divIcon({ className: 'region-wrap', iconSize: [0, 0], html: `<div class="region-name region-${region.kind}${region.quiet ? ' is-quiet' : ''}"></div>` }),
     }).addTo(group);
     name.on('click', () => this.onPlaceClick?.(region, 'region'));
     name.on('add', () => {

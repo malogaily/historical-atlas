@@ -266,6 +266,7 @@
   "export.busy": "Préparation de l’image…",
   "export.saved": "Image enregistrée",
   "export.noTiles": "Enregistrée sans le fond de carte : son serveur n’autorise pas la copie",
+  "export.photos": "Photos de Wikimedia Commons, recadrées",
   "export.failed": "Impossible de créer l’image",
   "about.title": "À propos de l’atlas",
   "about.intro": "Une carte du monde de 3000 av. J.-C. à nos jours. Déplacez la frise chronologique pour voir les États et les civilisations changer, avec les grandes personnes et les grands événements là où ils ont eu lieu.",

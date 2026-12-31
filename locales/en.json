@@ -266,6 +266,7 @@
   "export.busy": "Preparing the picture…",
   "export.saved": "Picture saved",
   "export.noTiles": "Saved without the base map: its server doesn’t allow copying",
+  "export.photos": "Photos from Wikimedia Commons, cropped",
   "export.failed": "The picture could not be made",
   "about.title": "About the atlas",
   "about.intro": "A map of the world from 3000 BCE to today. Move the timeline to watch states and civilizations change, with major people and events shown where they happened.",

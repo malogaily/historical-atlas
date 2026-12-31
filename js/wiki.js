@@ -40,6 +40,60 @@ export function imagePage(url) {
   return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : null;
 }
 
+/** The plain text of a snippet of Commons HTML, without the parts it hides. */
+function plain(html) {
+  const doc = new DOMParser().parseFromString(html || '', 'text/html');
+  doc.querySelectorAll('style, script').forEach((n) => n.remove());
+  doc.querySelectorAll('[style]').forEach((n) => { if (/display:\s*none/.test(n.getAttribute('style'))) n.remove(); });
+  return doc.body.textContent.replace(/\s+/g, ' ').trim();
+}
+
+const credits = new Map();
+let creditFile = null; // data/photo_credits.json, made by tools/build_photo_credits.py
+/**
+ * Who made these Commons pictures and under what licence, as Commons gives it: a Map of url to
+ * { text, unknown }. text is "author, licence"; a picture Commons says nothing about (or that could
+ * not be asked about) gets its file name, by which its page can be found. unknown: nobody to name.
+ * Nearly all are in the atlas's own file; Commons is asked only about pictures changed since it was made.
+ */
+export async function imageCredits(urls) {
+  const fileOf = (url) => {
+    const m = url.match(COMMONS);
+    try { return m && decodeURIComponent(m[1]).replace(/_/g, ' '); } catch { return m && m[1]; }
+  };
+  creditFile ??= fetch('data/photo_credits.json').then((r) => (r.ok ? r.json() : {})).then((d) => {
+    for (const [f, text] of Object.entries(d)) credits.set(f, { text, unknown: !text });
+  }).catch(() => { creditFile = null; });
+  await creditFile;
+  const files = [...new Set(urls.map(fileOf))].filter((f) => f && !credits.has(f));
+  const ask = async (chunk) => {
+    const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*'
+      + '&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|Attribution|LicenseShortName'
+      + `&titles=${encodeURIComponent(chunk.map((f) => `File:${f}`).join('|'))}`;
+    const j = await fetch(api, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+    const back = {};
+    (j.query?.normalized || []).forEach((n) => { back[n.to] = n.from; });
+    for (const p of j.query?.pages || []) {
+      const x = p.imageinfo?.[0]?.extmetadata;
+      if (!x) continue;
+      const licence = plain(x.LicenseShortName?.value);
+      const who = plain(x.Attribution?.value) || plain(x.Artist?.value);
+      if (!who && !licence) continue;
+      const free = /public domain|^pd\b|^cc0|no restrictions/i.test(licence);
+      const nobody = !who || /^(unknown|anonymous)( (author|artist|photographer))?\.?$/i.test(who);
+      if (nobody && !free) continue; // a licence that asks for a name, and none given: the file name
+      credits.set((back[p.title] || p.title).replace(/^File:/, ''), {
+        text: licence && !who.toLowerCase().includes(licence.toLowerCase()) ? [who, licence].filter(Boolean).join(', ') : who,
+        unknown: nobody,
+      });
+    }
+  };
+  const chunks = [];
+  for (let i = 0; i < files.length; i += 25) chunks.push(files.slice(i, i + 25));
+  await Promise.all(chunks.map((c) => ask(c).catch(() => {})));
+  return new Map(urls.map((u) => [u, credits.get(fileOf(u)) || { text: `File:${fileOf(u) || u}`, unknown: false }]));
+}
+
 /** Summary of an article in a given language wiki: {title, extract, thumb, image, url}. */
 export function summary(title, lang = 'en') {
   return rawSummary(title, lang).then((s) => s && { ...s, thumb: free(s.thumb), image: free(s.image) });

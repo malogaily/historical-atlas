@@ -266,6 +266,7 @@
   "export.busy": "Resim hazırlanıyor…",
   "export.saved": "Resim kaydedildi",
   "export.noTiles": "Altlık harita olmadan kaydedildi: sunucusu kopyalamaya izin vermiyor",
+  "export.photos": "Fotoğraflar Wikimedia Commons’tan, kırpılmış",
   "export.failed": "Resim oluşturulamadı",
   "about.title": "Atlas hakkında",
   "about.intro": "MÖ 3000'den günümüze bir dünya haritası. Zaman çizelgesini kaydırarak devletlerin ve uygarlıkların değişimini, önemli kişileri ve olayları yaşandıkları yerde görün.",

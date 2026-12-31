@@ -51,8 +51,19 @@ layers on and an invitation to a guided tour.
 - **The world in 1930 and 1938:** `tools/build_1930s_maps.py` puts the two maps at the end of those years. The dataset had
   eastern Turkey in Armenia, Yemen in the Hejaz, Ireland in the United Kingdom (1930), Izmir in Greece and two owners
   on top of each other in Arabia (1938), and many later names. Manchukuo, Italian East Africa and Burma are drawn in
-  1938; the parts of China that Japan occupied are not. On the 1914 map Kars and Bessarabia
+  1938; the parts of China that Japan occupied are hatched (see Occupied territories). On the 1914 map Kars and Bessarabia
   are Russian, Eastern Thrace Ottoman and Lorraine German. Portuguese Timor is drawn on every map from 1880 to 1967.
+- **From 1880 to 1914:** `tools/build_colonial_years_maps.py` adds a map for each year in which a state, a border or a
+  name changed (Tunisia 1881, the Congo Free State and Eastern Rumelia 1885, Brazil 1889, Taiwan 1895, Hawaii and Cuba
+  1898, Panama 1903, Norway 1905, Korea and South Africa 1910, Libya 1912, the Balkan Wars 1913 and so on). The shapes
+  are those of the 1880, 1900 and 1914 maps, and a colony is drawn from the year of the treaty, annexation or conquest
+  usually given; real control of the interior often came later. Egypt stays Ottoman in name until 1914.
+- **The years of the two world wars:** `tools/build_war_years_maps.py` adds a map for each year between 1914 and 1945 in
+  which a state, a border or a name changed (Finland 1917, the new states of 1918, Turkey and the USSR 1922, Manchukuo
+  1932, the partition of Poland 1939, of Yugoslavia 1941 and so on), and corrects 1914 (Corsica), 1920 and 1938
+  (East Prussia, Danzig, Memel, Vilnius, Fiume, Jehol). Annexations, partitions and civil administrations are shown;
+  countries under military occupation keep their own borders and names and are hatched, and Germany's colonies stay German until the
+  Treaty of Versailles took effect in January 1920. The lines of 1939-44 in Poland, Yugoslavia and the Soviet west are rough.
 - **Cold War maps:** the dataset jumps from 1945 to 1960 and from 1960 to 1994, so
   `tools/build_mid_maps.py` adds the maps between 1945 and 2008 that the dataset does not have, put together from
   the 1945, 1960 and 1994 shapes: the partition of India, two Koreas (1948) and two Germanys (1949–89), North
@@ -76,7 +87,11 @@ layers on and an invitation to a guided tour.
   East Jerusalem, Gaza and the Golan (1967 on), Sinai (1967–82), Northern Cyprus (1974 on), East
   Timor (1975–99), Namibia (1966–89), Kuwait (1990–91), Abkhazia and South Ossetia (2008 on), Crimea
   and parts of Donetsk and Luhansk (2014 on). The larger areas Russia has held since 2022 are not
-  drawn, because the front line keeps moving. Western Sahara is hatched in amber as a
+  drawn, because the front line keeps moving. The occupations of the two world wars (`tools/build_wartime.py`) are hatched the same
+  way, with their dates: 1914-20 from Belgium and Serbia to Iraq, Palestine and Germany's colonies, and 1937-46 from
+  China, Poland, Norway and France to the Philippines, the Dutch East Indies and Iran; also Egypt under Britain (1882-1914),
+  Ethiopia under Italy (1936-41), the US occupations of Cuba, Nicaragua, Haiti and the Dominican Republic (1899-1934) and the
+  Allied occupations of Germany, Austria, Japan and Korea after 1945. Front lines are rough. Western Sahara is hatched in amber as a
   non-self-governing territory, the UN's term.
 - **Names of small peoples:** about 1,450 states on the border maps are peoples with no Wikipedia
   article in Arabic, Persian, Urdu or Russian (Australian nations such as the Gurindji and Yorta Yorta,
@@ -424,6 +439,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `js/export.js` | Draws the current map view, a title band and a key into one picture for saving and printing |
 | `data/events.json` | The curated people and events: names and descriptions in all ten languages. This is the file to edit; the site loads what is made from it |
 | `data/stats.json` | The atlas in figures (people, events, states, maps...), counted by `tools/build_site_data.py` for the welcome card and the About window |
+| `data/photo_credits.json` | Who took each portrait and its licence, from Wikimedia Commons: printed under saved pictures and posters. Made by `tools/build_photo_credits.py` |
 | `data/items.json`, `data/desc/*.json` | Made from `data/events.json` by `tools/build_site_data.py`: the entries without descriptions, and the descriptions in each language |
 | `data/rulers.json` | Rulers of 37 major states and dynasties by reign, with the border-map state names each list belongs to, their Wikidata ids and parents, and the relatives who join them in family trees (`people`) |
 | `data/battles.json` | The battles: year, place, the two sides (named in ten languages under `parties`) and the winner; or the id of the event that is the battle |
@@ -439,7 +455,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `data/journeys.json` | Journeys and campaigns: their years, names, descriptions and dated stops (a city id, a named place or an unnamed waypoint) |
 | `data/tours.json` | The guided tours: each stop's year, view, card and text in ten languages |
 | `data/snapshots.json` | Which border map exists for which year, and where to load it from |
-| `data/borders/` | The 96 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
+| `data/borders/` | The 148 border maps (simplified; 2011 is our own present-day map) and their GPL-3.0 licence |
 | `data/borders/lo/` | Light copies of them for the world view, made by `tools/build_lo_borders.py` |
 | `data/modern.json` | Present-day borders and country names for the Today's borders layer (from the 2011 border map) |
 | `data/corrections.json` | Our fixes to wrong labels in the border maps, each with its reason |
@@ -452,6 +468,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_peoples.py` | Writes `data/peoples.json`: the names on the border maps that are peoples and cultures, which the map writes more lightly than states |
 | `tools/simplify_borders.py` | Simplifies the original border maps into `data/borders/` |
 | `tools/update_sw.py` | Updates the offline file list and version in `sw.js`, after running the two tools below |
+| `tools/build_photo_credits.py` | Looks up the author and licence of new people's portraits for `data/photo_credits.json` (needs the internet; `--all` looks all of them up again) |
 | `tools/build_site_data.py` | Writes `data/items.json` and `data/desc/*.json` from `data/events.json`, and counts `data/stats.json` |
 | `tools/build_shapes.py` | Writes `data/shapes/` from the light border maps |
 | `tools/build_lo_borders.py` | Writes the light border maps in `data/borders/lo/` |
@@ -468,8 +485,11 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 | `tools/build_1930s_maps.py` | The same for the 1930 and 1938 maps (run after `build_1920_map.py`) |
 | `tools/build_late_1800s_maps.py` | The same for the 1880 and 1900 maps outside Africa (run after `build_africa_maps.py` and `build_1914_map.py`, with the same Natural Earth file) |
 | `tools/build_1945_map.py` | The same for the 1945 map (run after `build_1930s_maps.py`) |
+| `tools/build_war_years_maps.py` | The maps between 1914 and 1945 and corrections to 1914, 1920, 1930 and 1938 (run after `build_1945_map.py`, before `build_mid_maps.py`) |
+| `tools/build_colonial_years_maps.py` | The maps between 1880 and 1914 and small corrections to 1880 and 1900 (run after `build_war_years_maps.py`) |
 | `tools/build_mid_maps.py` | Makes the 1950, 1956, 1967, 1976, 1983 and 1992 maps and corrects the 1960 one |
 | `tools/build_occupied.py` | Adds the occupied territories to `data/places.json` as regions |
+| `tools/build_wartime.py` | Adds the lands occupied in the two world wars to `data/places.json` as regions, with shapes from the border maps |
 | `tools/build_names.py`, `tools/build_item_names.py` | Fetch state, person, event, city and ruler names in other languages from Wikipedia |
 | `sw.js`, `manifest.webmanifest`, `assets/icons/` | Service worker, app manifest and icons (installable, offline) |
 
@@ -477,7 +497,7 @@ It is a plain static site with no build step: HTML, CSS and JavaScript modules.
 
 Borders come from the open project
 [historical-basemaps](https://github.com/aourednik/historical-basemaps)
-(GPL-3.0): 48 world snapshots from 3000 BCE to 2010, forty-seven maps made from them (for years between 1946 and 2008) and a present-day map for 2011 on. The map shows the latest
+(GPL-3.0): 48 world snapshots from 3000 BCE to 2010, ninety-nine maps made from them (for years between 1881 and 2008) and a present-day map for 2011 on. The map shows the latest
 snapshot at or before the selected year, and the badge at the bottom of the map
 names that year.
 

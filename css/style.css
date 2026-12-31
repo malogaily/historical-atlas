@@ -531,6 +531,10 @@ html[dir="ltr"] .polity-label.is-people { font-style: italic; }
 .region-occupied { --rc: var(--region-occupied); }
 .region-nsgt { --rc: var(--region-nsgt); }
 /* occupied land: diagonal hatching over the state it belongs to, so that state's colour still shows */
+/* the stripes (index.html) take the theme's colour, lighter at night */
+#hatch-occupied { fill: var(--region-occupied); stroke: var(--region-occupied); }
+#hatch-nsgt { fill: var(--region-nsgt); stroke: var(--region-nsgt); }
+#hatch-occupied rect, #hatch-nsgt rect { stroke: none; }
 .region-area.region-occupied { fill: url(#hatch-occupied); fill-opacity: 1; }
 .region-area.region-nsgt { fill: url(#hatch-nsgt); fill-opacity: 1; }
 .region-area.region-occupied:hover, .region-area.region-occupied.is-selected,
@@ -545,7 +549,10 @@ html[dir="ltr"] .polity-label.is-people { font-style: italic; }
   text-shadow: 0 0 2px var(--halo), 0 0 4px var(--halo), 0 0 6px var(--halo);
 }
 .leaflet-container.z-low .region-name { display: none; }
-.leaflet-container.z-low .leaflet-marker-icon:focus-visible .region-name { display: block; }
+.region-name.is-quiet { display: none; } /* the state under it is named already */
+.is-selected .region-name.is-quiet { display: block; }
+.leaflet-container.z-low .region-name.is-quiet { display: none; }
+.leaflet-container .leaflet-marker-icon:focus-visible .region-name { display: block; }
 .is-selected .region-name, .region-name:hover { text-decoration: underline; }
 .leaflet-marker-icon:focus-visible .region-name { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 3px; }
 .lk-region { width: 18px; height: 12px; border: 2px dashed var(--rc); background: color-mix(in srgb, var(--rc) 20%, transparent); border-radius: 2px; }

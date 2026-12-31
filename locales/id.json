@@ -266,6 +266,7 @@
   "export.busy": "Menyiapkan gambar…",
   "export.saved": "Gambar disimpan",
   "export.noTiles": "Disimpan tanpa peta dasar: servernya tidak mengizinkan penyalinan",
+  "export.photos": "Foto dari Wikimedia Commons, dipotong",
   "export.failed": "Gambar tidak dapat dibuat",
   "about.title": "Tentang atlas",
   "about.intro": "Peta dunia dari 3000 SM sampai hari ini. Geser garis waktu untuk melihat negara dan peradaban berubah, dengan tokoh dan peristiwa besar di tempat terjadinya.",

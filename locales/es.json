@@ -266,6 +266,7 @@
   "export.busy": "Preparando la imagen…",
   "export.saved": "Imagen guardada",
   "export.noTiles": "Guardada sin el mapa base: su servidor no permite copiarlo",
+  "export.photos": "Fotos de Wikimedia Commons, recortadas",
   "export.failed": "No se pudo crear la imagen",
   "about.title": "Acerca del atlas",
   "about.intro": "Un mapa del mundo desde el año 3000 a. C. hasta hoy. Mueve la línea del tiempo para ver cómo cambian los estados y las civilizaciones, con los grandes personajes y acontecimientos en el lugar donde ocurrieron.",
