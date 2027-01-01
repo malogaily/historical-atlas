@@ -324,7 +324,7 @@ export async function mapPicture(mapEl, info, { withTiles = true } = {}) {
   const poster = info.poster;
   const { width: W, height: H } = mapEl.getBoundingClientRect();
   // a poster is at least about 1500 pixels wide, so one made on a phone still prints sharp
-  const s = poster ? Math.min(4, Math.max(2, 1500 / W)) : SCALE();
+  const s = poster ? Math.min(4, Math.max(2, 1500 / W)) : info.scale || SCALE();
   const rtl = info.dir === 'rtl';
   const pad = 18;
   const headH = 64;

@@ -1156,6 +1156,7 @@ html[data-theme="dark"] .base-plain { filter: sepia(.12) saturate(1.3) brightnes
 
 @media print {
   @page { margin: 10mm; }
+  html, html[data-theme="dark"] { color-scheme: light; } /* at night too, or the margins print black */
   html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* the print button: only the picture of the map */
@@ -1163,6 +1164,7 @@ html[data-theme="dark"] .base-plain { filter: sepia(.12) saturate(1.3) brightnes
   body.print-picture-on > .print-picture {
     display: block !important; width: 100%; height: auto; max-height: 185mm; object-fit: contain; margin: 0 auto;
   }
+  @media (orientation: portrait) { body.print-picture-on > .print-picture { max-height: 250mm; } }
   /* the browser's own print command: the map without the buttons and panels */
   body:not(.print-picture-on) :is(.top-actions, .tagline, .side-panel, .info-card, .tour, .quiz, .toast, .welcome,
     .export-menu, .skip-link, .leaflet-control-container .leaflet-control:not(.leaflet-control-attribution),
@@ -1622,11 +1624,13 @@ button.goods-chip:hover, button.goods-chip:focus-visible { border-color: var(--a
 }
 .report-form textarea:focus, .report-form input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
 .report-how { margin: 8px 0 0; font-size: 14px; color: var(--ink-3); }
+.report-how.is-error { color: var(--accent); font-weight: 600; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .report-actions button { font: inherit; font-size: 16px; padding: 7px 14px; border-radius: 8px; cursor: pointer; }
 .report-actions .btn-primary { background: var(--accent); color: #fff8e8; border: 1px solid var(--accent); font-weight: 600; }
 .report-actions .btn-primary:hover { filter: brightness(1.08); }
 .report-actions .btn-plain { background: transparent; color: var(--ink-2); border: 1px solid var(--paper-3); }
+.report-actions button:disabled { opacity: .6; cursor: default; }
 .report-actions [hidden] { display: none; }
 
 /* ---------- what happened here? ---------- */

@@ -1,9 +1,20 @@
 {
-  // Cloudflare Workers: the site as plain files, with no code of its own (see "Putting it online" in README.md)
+  // Cloudflare Workers: the site as plain files, and worker/index.js, which emails "Report a mistake"
+  // (see "Putting it online" in README.md)
   "name": "atlas-through-time",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // The address reports go to is the secret REPORT_TO, set in the dashboard: this file is public
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["reports@atlasthroughtime.com"] }],
+  // Reports a minute: from one reader, and from everybody
+  "ratelimits": [
+    { "name": "PER_READER", "namespace_id": "7101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "ALL_READERS", "namespace_id": "7102", "simple": { "limit": 10, "period": 60 } }
+  ]
 }

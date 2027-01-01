@@ -7,7 +7,7 @@ import { Timeline, yearToPos, posToYear, yearsPerFrac, MIN_YEAR, MAX_YEAR } from
 import { AtlasMap, CAT_GLYPH, featureSpot, polityHue } from './map.js';
 import { Globe } from './globe.js';
 import { loadNames, polityName, resolveMissing } from './names.js';
-import { summary, localizedSummary, imagePage, imageCredits } from './wiki.js';
+import { summary, localizedSummary, arabicThumb, imagePage, imageCredits } from './wiki.js';
 import { initSearch } from './search.js';
 import { makeSheet } from './sheet.js';
 import { isDark, toggleTheme, onTheme } from './theme.js';
@@ -392,14 +392,48 @@ const thumbs = new Map();
 
 function thumbFor(it) {
   if (it.noImage || !it.wiki) return Promise.resolve(null);
+  if (it.image) return Promise.resolve(smallThumb(it.image)); // chosen by hand
   if (thumbs.has(it.id)) return thumbs.get(it.id);
   // Without a picture on English Wikipedia, try the Arabic article (many scholars have only a
   // calligraphy panel there).
+  // When Wikipedia does not answer, the marker keeps its letter and is asked about again later: the
+  // Arabic article's picture is not a stand-in for an English one that merely failed to arrive.
   const p = summary(it.wiki, 'en')
-    .then((s) => s?.thumb || localizedSummary(it.wiki, 'ar').then((a) => a?.thumb, () => null))
-    .then((t) => (t ? smallThumb(t) : null));
+    .then((s) => (s === null ? null : s.thumb || arabicThumb(it.wiki)))
+    .then((t) => {
+      if (t === null) { thumbs.delete(it.id); askAgain(it); return null; }
+      retryWait = RETRY_FIRST; // Wikipedia answers
+      return t ? smallThumb(t) : null;
+    });
   thumbs.set(it.id, p);
   return p;
+}
+
+// Pictures Wikipedia did not answer for are asked for again by themselves, if their person is still on
+// the map or in a list: after the pause js/wiki.js makes, then less and less often while it stays silent.
+const RETRY_FIRST = 32000;
+const unanswered = new Map();
+let retryWait = RETRY_FIRST;
+let retryTimer = null;
+function askAgain(it) {
+  unanswered.set(it.id, it);
+  retryTimer ??= setTimeout(retryThumbs, retryWait);
+}
+function retryThumbs() {
+  retryTimer = null;
+  if (document.hidden) { // nobody is looking: wait until the page is shown again
+    document.addEventListener('visibilitychange', () => { retryTimer ??= setTimeout(retryThumbs, 1000); }, { once: true });
+    return;
+  }
+  retryWait = Math.min(retryWait * 2, 300000);
+  const again = [...unanswered.values()];
+  unanswered.clear();
+  again.forEach((it) => {
+    if (!atlas.markers.has(it.id) && !document.querySelector(`.item[data-id="${it.id}"]`)) return;
+    thumbFor(it).then((url) => {
+      if (url) { atlas.setThumb(it.id, url); setListThumb(it.id, url); }
+    });
+  });
 }
 
 // Markers and list rows are about 40px wide: ask Wikimedia for its 120px thumbnail (sharp on
@@ -1325,9 +1359,9 @@ async function openItem(item, { history: h = 'push', focus = false } = {}) {
   const l = lang();
   const [loc, en] = await Promise.all([localizedSummary(item.wiki, l), item.noImage ? null : summary(item.wiki, 'en')]);
   if (state.open?.item !== item) return;
-  let img = item.noImage ? null : (loc?.thumb || en?.thumb);
-  if (!img && !item.noImage && l !== 'ar') {
-    img = (await localizedSummary(item.wiki, 'ar').catch(() => null))?.thumb;
+  let img = item.noImage ? null : (item.image || loc?.thumb || en?.thumb);
+  if (!img && !item.noImage && l !== 'ar' && en !== null) { // null: Wikipedia did not answer
+    img = await arabicThumb(item.wiki);
     if (state.open?.item !== item) return;
   }
   if (img) setMedia(img, pick(item.name));
@@ -3619,12 +3653,12 @@ function syncFilterButtons() {
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, ms = 1800) {
   const el = $('toast');
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
 }
 
 // ---------- saving and printing the map
@@ -3678,7 +3712,7 @@ function pictureName() {
 }
 
 let picturing = false;
-async function makePicture({ poster = false } = {}) {
+async function makePicture({ poster = false, print = false } = {}) {
   if (picturing) return null;
   picturing = true;
   toast(t('export.busy'));
@@ -3688,10 +3722,13 @@ async function makePicture({ poster = false } = {}) {
     await new Promise((r) => setTimeout(r, 150));
     const info = pictureInfo();
     if (poster) info.poster = posterInfo();
+    // paper shows more detail than a screen: at least twice the size, and about 1500 pixels wide
+    const wide = $('map').getBoundingClientRect().width || 1;
+    const big = Math.min(4, Math.max(2, 1500 / wide));
+    if (print) info.scale = big;
     // the globe view saves the globe, as sharp as the flat map's picture (a poster sharper still)
     if (globe?.on) {
-      const w = $('map').getBoundingClientRect().width || 1;
-      info.globe = globe.snapshot(poster ? Math.min(4, Math.max(2, 1500 / w)) : Math.min(2, Math.max(1, devicePixelRatio || 1)));
+      info.globe = globe.snapshot(poster || print ? big : Math.min(2, Math.max(1, devicePixelRatio || 1)));
     }
     return await mapPictureSafe($('map'), info);
   } catch (e) {
@@ -3741,7 +3778,7 @@ async function printPicture() {
   }
   let made;
   try {
-    made = await makePicture();
+    made = await makePicture({ print: true });
   } finally {
     if (night) {
       document.documentElement.dataset.theme = 'dark';
@@ -4708,7 +4745,8 @@ const renderSource = (loc) => setSource(sourcesFor(state.open, loc));
 
 // ------------------------------------------------------------------ report a mistake
 
-// A reader who finds a mistake on a card can say so. The report opens as a new issue of the GitHub
+// A reader who finds a mistake on a card can say so. On Cloudflare the report is emailed to the
+// atlas's owner (worker/index.js). Where that is not set up it opens as a new issue of the GitHub
 // project named by <meta name="atlas-issues"> in index.html (the reader sees it first and sends it
 // from GitHub, with their own account). Without that tag, GitHub Pages names its own repository
 // and anywhere else the report is copied, ready to paste.
@@ -4758,15 +4796,62 @@ async function copyText(text) {
   return ok;
 }
 
+/** Can this host email reports? Asked when the window opens; only a yes is remembered. */
+let canMail = false;
+async function askMail() {
+  if (canMail) return true;
+  try {
+    const r = await fetch('/api/report', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
+    canMail = r.ok && (await r.json()).on === true;
+  } catch { /* no such address, or no connection */ }
+  return canMail;
+}
+
+/** Emails the report; gives null when it went, else the message to show. */
+async function mailReport() {
+  const s = reportSubject();
+  try {
+    const r = await fetch('/api/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        text: $('reportText').value.trim(), source: $('reportSrc').value.trim(), extra: $('reportExtra').value,
+        kind: s.kind.slice(0, 200), what: s.what.slice(0, 300), year: s.year.slice(0, 200), link: s.link.slice(0, 1000), lang: lang(),
+      }),
+    });
+    if (r.ok && (await r.json()).ok) return null;
+    return t(r.status === 429 ? 'report.tooMany' : 'report.sendFailed');
+  } catch {
+    return t('report.sendFailed');
+  }
+}
+
 function bindReport() {
   const dlg = $('reportDlg');
+  const how = (text, error = false) => {
+    $('reportHow').textContent = text;
+    $('reportHow').classList.toggle('is-error', error);
+  };
+  let sending = false;
   $('infoReport').addEventListener('click', () => {
     const s = reportSubject();
     $('reportAbout').textContent = `${s.kind} — ${s.what} · ${s.year}`;
-    const repo = reportRepo();
-    $('reportHow').textContent = t(repo ? 'report.howGithub' : 'report.howCopy');
-    $('reportSend').textContent = t(repo ? 'report.send' : 'report.copySend');
-    $('reportCopy').hidden = !repo;
+    const show = (mail) => {
+      const repo = reportRepo();
+      how(t(mail ? 'report.howMail' : repo ? 'report.howGithub' : 'report.howCopy'));
+      $('reportSend').textContent = t(mail ? 'report.sendMail' : repo ? 'report.send' : 'report.copySend');
+      $('reportCopy').hidden = !mail && !repo;
+      $('reportSend').disabled = sending;
+    };
+    if (sending || canMail) show(canMail);
+    else {
+      // until the host has answered, the reader can already write
+      how('');
+      $('reportSend').textContent = t('report.sendMail');
+      $('reportSend').disabled = true;
+      askMail().then(show);
+    }
     dlg.showModal();
     $('reportText').focus();
   });
@@ -4780,6 +4865,21 @@ function bindReport() {
   });
   $('reportForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
+    if (canMail) {
+      sending = true;
+      $('reportSend').disabled = true;
+      how(t('report.sending'));
+      const problem = await mailReport();
+      sending = false;
+      $('reportSend').disabled = false;
+      if (problem) { how(problem, true); if (!dlg.open) toast(problem, 4000); return; } // the text stays, to try again or copy
+      $('reportText').value = '';
+      $('reportSrc').value = '';
+      dlg.close();
+      toast(t('report.sent'), 4000);
+      return;
+    }
     const repo = reportRepo();
     const body = reportText();
     if (!repo) {

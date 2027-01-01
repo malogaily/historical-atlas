@@ -81,6 +81,10 @@ def check_events():
                 warn(f'{where}: {k}.ar contains Latin letters')
         if 'noImage' in it and it['noImage'] is not True:
             err(f'{where}: noImage should be true or left out')
+        # a picture chosen by hand, for a person whose article has none that may be reused
+        if 'image' in it and (it.get('noImage') or not re.fullmatch(
+                r'https://upload\.wikimedia\.org/wikipedia/commons/thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/330px-\1', str(it['image']))):
+            err(f'{where}: image must be the 330px thumbnail of a Commons picture, without noImage')
     return items
 
 

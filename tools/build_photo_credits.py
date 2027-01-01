@@ -1,7 +1,7 @@
 """Who took the portraits: data/photo_credits.json, printed under saved pictures and posters.
 
 For every person in data/items.json, asks Wikipedia for the article's lead picture (as the page does:
-the English article, else the Arabic one) and Wikimedia Commons for that file's author and licence.
+the English article, else the Arabic one; both are kept here, and so are pictures chosen by hand, "image") and Wikimedia Commons for that file's author and licence.
 Run it after adding people:
 
     python tools/build_photo_credits.py          only pictures not in the file yet
@@ -142,11 +142,10 @@ def main():
     items = items if isinstance(items, list) else items['items']
     wiki = sorted({x['wiki'].replace('_', ' ') for x in items if x.get('type') == 'person' and x.get('wiki') and not x.get('noImage')})
     files = lead('en.wikipedia.org', wiki)
-    rest = [t for t in wiki if t not in files]
-    links = pages('en.wikipedia.org', rest, prop='langlinks', lllang='ar', lllimit='max', redirects=1) if rest else {}
+    links = pages('en.wikipedia.org', wiki, prop='langlinks', lllang='ar', lllimit='max', redirects=1)
     arabic = {p['langlinks'][0]['title']: t for t, p in links.items() if p.get('langlinks')}
-    files.update({arabic[a]: f for a, f in lead('ar.wikipedia.org', arabic).items()} if arabic else {})
-    names = sorted(set(files.values()))
+    chosen = {urllib.parse.unquote(COMMONS.search(x['image'])[1]).replace('_', ' ') for x in items if x.get('image')}
+    names = sorted(set(files.values()) | set(lead('ar.wikipedia.org', arabic).values()) | chosen)
     out = {f: old[f] for f in names if f in old}
     todo = [f for f in names if f not in out]
     print(f'{len(wiki)} people, {len(names)} pictures, {len(todo)} to look up', flush=True)

@@ -221,8 +221,8 @@ layers on and an invitation to a guided tour.
   `data/here/` (quarter-degree grid, 10° tiles fetched as needed; `tools/build_here.py`).
 - **Sources and corrections:** every card names its sources (the Wikipedia article, the border map
   and whether the atlas built or corrected it, ruler lists, population estimates, the UN and ICJ
-  texts for occupied territories) and has a **Report a mistake** button. The report opens as a
-  new issue of the GitHub project named by `<meta name="atlas-issues" content="owner/repo">` in
+  texts for occupied territories) and has a **Report a mistake** button. On Cloudflare the report is emailed
+  to the owner (see "Emailed reports" below); where that is not set up it opens as a new issue of the GitHub project named by `<meta name="atlas-issues" content="owner/repo">` in
   `index.html`, whatever the site's address. Without that tag it is copied for pasting, except on GitHub Pages.
 - **Today's borders:** “More layers” in the side panel can draw present-day country borders (as of the 2011
   map) as thin dashed lines over any historical map, with country names from zoom level 4, so you
@@ -636,6 +636,15 @@ The `CNAME` file names the domain for GitHub Pages; leave it out for another hos
 
 The atlas at https://atlasthroughtime.com/ is set up for this: `wrangler.jsonc` describes the site, `.assetsignore`
 lists what is not uploaded, and `_headers` says how long browsers keep the base maps and fonts.
+
+*Emailed reports.* `worker/index.js` receives "Report a mistake" at `/api/report` and emails it. Until both steps
+are done, the button opens GitHub instead:
+1. Compute → Email Service → Email Sending → Onboard Domain, and under Email Routing → Destination addresses add
+   and confirm the address that should get the reports. Sending to a confirmed address is free.
+2. In the Worker's Settings → Variables and Secrets, add a **Secret** named `REPORT_TO` with that address. Deleting it
+   turns emailed reports off. On another domain, change the sender in `worker/index.js` and `wrangler.jsonc`.
+
+It accepts 3 reports a minute from one reader and about 10 in all.
 
 **Option C: your own domain**
 - Point the domain at whichever host you chose. Both options above support custom domains with free HTTPS.

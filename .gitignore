@@ -4,3 +4,4 @@ Thumbs.db
 .claude/
 promo/
 .wrangler/
+.dev.vars

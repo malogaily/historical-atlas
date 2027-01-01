@@ -403,7 +403,8 @@
       <textarea id="reportText" rows="5" required maxlength="3000"></textarea>
       <label for="reportSrc" data-i18n="report.source"></label>
       <input id="reportSrc" type="text" inputmode="url" maxlength="500" dir="ltr" placeholder="https://">
-      <p class="report-how" id="reportHow"></p>
+      <input id="reportExtra" name="extra" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="report-how" id="reportHow" aria-live="polite"></p>
       <div class="report-actions">
         <button type="submit" class="btn-primary" id="reportSend"></button>
         <button type="button" class="btn-plain" id="reportCopy" data-i18n="report.copy"></button>

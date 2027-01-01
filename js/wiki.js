@@ -18,11 +18,22 @@ function persist() {
   }, 800);
 }
 
+// A producer gives false for "there is none", which is remembered. When Wikipedia does not answer (too
+// many requests, no connection) the result is null and nothing is remembered, so it is asked again
+// later. (Null in an older saved store came from such failures too.)
+let failures = 0;
+let restUntil = 0;
 function cached(key, producer) {
-  if (key in store) return Promise.resolve(store[key]);
+  if (store[key] != null) return Promise.resolve(store[key]);
   if (mem.has(key)) return mem.get(key);
-  const p = producer().then((v) => { store[key] = v; persist(); mem.delete(key); return v; })
-    .catch(() => { mem.delete(key); return null; });
+  if (Date.now() < restUntil) return Promise.resolve(null);
+  const p = producer().then((v) => { failures = 0; store[key] = v; persist(); mem.delete(key); return v; })
+    .catch(() => {
+      mem.delete(key);
+      // refused several times in a row: leave Wikipedia alone for a while
+      if (++failures >= 5) { failures = 0; restUntil = Date.now() + 30000; }
+      return null;
+    });
   mem.set(key, p);
   return p;
 }
@@ -94,7 +105,10 @@ export async function imageCredits(urls) {
   return new Map(urls.map((u) => [u, credits.get(fileOf(u)) || { text: `File:${fileOf(u) || u}`, unknown: false }]));
 }
 
-/** Summary of an article in a given language wiki: {title, extract, thumb, image, url}. */
+/**
+ * Summary of an article in a given language wiki: {title, extract, thumb, image, url}; false if there
+ * is no such article, null if Wikipedia did not answer.
+ */
 export function summary(title, lang = 'en') {
   return rawSummary(title, lang).then((s) => s && { ...s, thumb: free(s.thumb), image: free(s.image) });
 }
@@ -103,9 +117,10 @@ function rawSummary(title, lang) {
   return cached(`s:${lang}:${title}`, async () => {
     const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`;
     const r = await fetch(url);
-    if (!r.ok) return null;
+    if (r.status === 404) return false;
+    if (!r.ok) throw new Error(`Wikipedia: ${r.status}`);
     const j = await r.json();
-    if (j.type === 'disambiguation') return null;
+    if (j.type === 'disambiguation') return false;
     return {
       title: j.title,
       extract: j.extract || '',
@@ -131,6 +146,7 @@ export async function langTitles(enTitles, lang) {
       const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*'
         + `&prop=langlinks&lllang=${lang}&lllimit=max&redirects=1&titles=${encodeURIComponent(chunk.join('|'))}`;
       const j = await fetch(url).then((r) => r.json());
+      if (!j.query) continue; // an error message, not an answer
       // Follow normalisation and redirects back to the titles we asked for.
       const back = {};
       (j.query?.normalized || []).forEach((n) => { back[n.to] = n.from; });
@@ -149,6 +165,14 @@ export async function langTitles(enTitles, lang) {
     } catch { /* offline: leave names in English */ }
   }
   return out;
+}
+
+/** The Arabic article's picture, for an English title: false if there is none, null if Wikipedia did not answer. */
+export async function arabicThumb(enTitle) {
+  const ar = (await langTitles([enTitle], 'ar'))[enTitle];
+  if (!ar) return `l:ar:${enTitle}` in store ? false : null;
+  const s = await summary(ar, 'ar');
+  return s && (s.thumb || false);
 }
 
 /** Localized summary for an English article title, falling back to English. */

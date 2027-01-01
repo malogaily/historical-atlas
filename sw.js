@@ -8,7 +8,7 @@
 // The list and version between the markers are written by tools/update_sw.py.
 
 // <precache>
-const VERSION = '9447f4fba2';
+const VERSION = '6a0f998e0b';
 const PRECACHE = [
   './',
   'assets/favicon.svg',
@@ -175,6 +175,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return; // worker/index.js: never saved
 
   if (url.pathname.endsWith('.geojson') || /\/assets\/relief(-2k)?\.jpg$/.test(url.pathname)) {
     event.respondWith(cacheFirst(req, BORDERS_CACHE));
