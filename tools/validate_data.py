@@ -83,7 +83,7 @@ def check_events():
             err(f'{where}: noImage should be true or left out')
         # a picture chosen by hand, for a person whose article has none that may be reused
         if 'image' in it and (it.get('noImage') or not re.fullmatch(
-                r'https://upload\.wikimedia\.org/wikipedia/commons/(?:thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/330px-\1|[0-9a-f]/[0-9a-f]{2}/[^/?#]+\.(?:jpe?g|png))', str(it['image']), re.I)):
+                r'https://upload\.wikimedia\.org/wikipedia/commons/(?:thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/330px-(?:\1|thumbnail\.jpg)|[0-9a-f]/[0-9a-f]{2}/[^/?#]+\.(?:jpe?g|png))', str(it['image']), re.I)):
             err(f'{where}: image must be the 330px thumbnail of a Commons picture (or the picture itself, if it is smaller), without noImage')
     return items
 
